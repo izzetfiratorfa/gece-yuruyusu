@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gece Yürüyüşü</title>
 <meta name="claude:search" content="Gece Yürüyüşü, İstanbul'un arka sokaklarında geçen, seçimlere göre dallanan kısa bir edebî gece yolculuğu oyunu. Oyuncu gece ikiden şafağa kadar yürür, her sahnede yolunu seçer, sonunda seçimlerine göre paylaşılabilir bir Gece Raporu kartı alır. Siyah beyaz, grenli, kâğıt kolaj görünümlü; tarayıcıda üretilen yağmur ve gece sesleriyle çalışır. Metin macerası, interaktif hikâye, seçmeli oyun.">
+<meta name="description" content="İstanbul sokaklarında geçen edebî ve interaktif bir gece yürüyüşü. Seçimlerin, karşılaşmaların ve hatırladıkların gecenin sonunu değiştirecek.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Gece Yürüyüşü">
+<meta property="og:title" content="Gece Yürüyüşü — İstanbul'da bir gece, kendine doğru bir yolculuk.">
+<meta property="og:description" content="İstanbul sokaklarında geçen edebî ve interaktif bir gece yürüyüşü. Seçimlerin, karşılaşmaların ve hatırladıkların gecenin sonunu değiştirecek.">
+<meta property="og:url" content="https://izzetfiratorfa.github.io/gece-yuruyusu/">
+<meta property="og:image" content="https://izzetfiratorfa.github.io/gece-yuruyusu/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Siyah beyaz kâğıt kolaj: gece bir pencere, kırmızı bir bant ve kesik harflerle GECE YÜRÜYÜŞÜ yazısı.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gece Yürüyüşü — İstanbul'da bir gece, kendine doğru bir yolculuk.">
+<meta name="twitter:description" content="İstanbul sokaklarında geçen edebî ve interaktif bir gece yürüyüşü. Seçimlerin, karşılaşmaların ve hatırladıkların gecenin sonunu değiştirecek.">
+<meta name="twitter:image" content="https://izzetfiratorfa.github.io/gece-yuruyusu/og.png">
+<link rel="canonical" href="https://izzetfiratorfa.github.io/gece-yuruyusu/">
 <meta name="theme-color" content="#0b0b0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -66,6 +82,7 @@ h2.rn{margin:6px 0 14px;line-height:1.05;display:flex;flex-wrap:wrap;gap:3px 2px
 .row button{min-height:46px;padding:0 18px;border:0;cursor:pointer;background:var(--paper);color:#111;font-size:15px}
 .row button.p{background:var(--red);color:#fff}
 #msg{text-align:center;min-height:1.6em;color:var(--dim);font-size:14px;margin-top:8px}
+.kunye{text-align:center;font-size:13px;color:var(--dim);margin-top:22px;line-height:1.6}
 .hide{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){#txt .cur{animation:none}.ch{transition:none}}
@@ -76,7 +93,6 @@ h2.rn{margin:6px 0 14px;line-height:1.05;display:flex;flex-wrap:wrap;gap:3px 2px
   <span class="nm">Gece Yürüyüşü</span>
   <button id="bSound" type="button" aria-pressed="false">Ses: kapalı</button>
   <button id="bHome" type="button">Kapak</button>
-  <claude-comment></claude-comment><claude-share></claude-share>
 </header>
 <main>
   <div id="stage"><canvas id="art" aria-hidden="true"></canvas><canvas id="grain" aria-hidden="true"></canvas></div>
@@ -111,11 +127,13 @@ h2.rn{margin:6px 0 14px;line-height:1.05;display:flex;flex-wrap:wrap;gap:3px 2px
     <div id="rsong"></div>
     <img id="rimg" alt="Gece Raporu kartı">
     <div class="row">
+      <button class="p hide" id="bShare" type="button">Kartı paylaş</button>
       <button class="p" id="bSave" type="button">Kartı PNG olarak kaydet</button>
       <button id="bCopy" type="button">Raporu metin olarak kopyala</button>
       <button id="bAgain" type="button">Yeniden yürü</button>
     </div>
     <div id="msg" role="status"></div>
+    <p class="kunye">Gece Yürüyüşü · <a href="https://izzetfiratorfa.github.io/gece-yuruyusu/" target="_blank" rel="noopener">izzetfiratorfa.github.io/gece-yuruyusu</a><br>İrfan Alış'ın anısına, Peyk'e bağımsız bir saygı duruşu. Norajans26A · Nora Kitap Evi, İstanbul</p>
   </section>
 </main>
 
@@ -446,8 +464,10 @@ const store = {
   get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
-const fresh = () => ({node:"baslangic",s:{y:0,h:0,d:0,k:0},items:[],word:"",route:[],last:null,end:null,started:Date.now()});
+const fresh = () => ({v:2,clock:0,endClock:0,node:"baslangic",s:{y:0,h:0,d:0,k:0},items:[],word:"",route:[],last:null,end:null,started:Date.now()});
 let S = null;
+/* Eski (v1) kayıtları yeni alanlarla tamamlar; hiçbir alanı silmez. */
+function migrate(o){const f=fresh();if(!o||typeof o!=="object")return f;const m={...f,...o};m.s={...f.s,...(o.s||{})};m.items=Array.isArray(o.items)?o.items:[];m.route=Array.isArray(o.route)?o.route:[];m.v=2;return m}
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => S ? JSON.parse(JSON.stringify(S)) : {});
 
@@ -680,11 +700,12 @@ function applyAudio(au,ramp=2.5){
   if(au?.horn)horn();
 }
 function setMaster(){const ac=A.ctx;if(!ac)return;const p=A.nodes.master.gain,t=ac.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(A.on?.9*A.duck:0,t+.8)}
+function soundLabel(){$("bSound").textContent=A.on?"Ses: açık":"Ses: kapalı";$("bSound").setAttribute("aria-pressed",String(A.on))}
 function soundToggle(force){
   audioInit();if(!A.ctx){msgSound("Bu tarayıcı ses üretemiyor");return}
   A.on=force??!A.on;A.ctx.resume?.().catch(()=>{});
   setMaster();store.set(KEY_SND,A.on);
-  $("bSound").textContent=A.on?"Ses: açık":"Ses: kapalı";$("bSound").setAttribute("aria-pressed",String(A.on));
+  soundLabel();
 }
 function msgSound(t){$("bSound").textContent=t}
 
@@ -692,6 +713,11 @@ function msgSound(t){$("bSound").textContent=t}
 let typing=null;
 function show(id){for(const s of ["cover","play","report"])$(s).classList.toggle("hide",s!==id)}
 function has(item){return S.items.includes(item)}
+const toMin=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+const fmtMin=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+/* Sahne saati sahnenin kendi saatidir; oyuncu oraya daha geç bir yoldan geldiyse
+   saat geri gitmez, önceki saatin birkaç dakika sonrası gösterilir. */
+function nextClock(base){const b=toMin(base);return S.clock&&b<=S.clock?S.clock+3:b}
 function typeText(el,text,done){
   clearInterval(typing);el.textContent="";
   if(reduce){el.textContent=text;done();return}
@@ -720,13 +746,14 @@ function go(id,fromChoice){
   if(id==="son"){finish();return}
   if(!N[id]){S=fresh();id="baslangic"}
   const n=N[id];
+  if(S.node!==id||!S.clock)S.clock=nextClock(n.t);
   S.node=id;
   if(S.route[S.route.length-1]!==n.yer)S.route.push(n.yer);
   store.set(KEY,S);
   show("play");
   artKind=n.art;artSeed=id;drawArt();
   A.duck=1;setMaster();applyAudio(n.au);
-  $("clk").textContent=n.t;$("yer").textContent=n.yer;
+  $("clk").textContent=fmtMin(S.clock);$("yer").textContent=n.yer;
   ransom($("ttl"),n.ttl,id);
   const ch=$("choices");ch.innerHTML="";
   $("songBox").innerHTML="";
@@ -760,95 +787,128 @@ function endingKey(){
   return lastKeys.find(k=>cand.includes(k))||cand[0];
 }
 function finish(){
-  const k=endingKey();S.end=k;S.node="son";
+  const k=S.end&&S.node==="son"?S.end:endingKey();
+  if(S.node!=="son"){S.endClock=Math.max(toMin(ENDS[k].t),(S.clock||0)+15)}
+  S.end=k;S.node="son";
   if(S.route[S.route.length-1]!=="Şafak")S.route.push("Şafak");
   store.set(KEY,S);
   const found=store.get(KEY_END)||[];if(!found.includes(k)){found.push(k);store.set(KEY_END,found)}
   const e=ENDS[k];
   show("report");artKind="safak";artSeed="safak"+k;drawArt();
   A.duck=1;setMaster();applyAudio({hum:.25,water:.5,wind:.2});
-  $("rclk").textContent=e.t;ransom($("rttl"),e.ttl,"son"+k);
+  $("rclk").textContent=endTime();ransom($("rttl"),e.ttl,"son"+k);
   $("rsong").innerHTML=songHTML(e.song);bindSong($("rsong"));
   $("msg").textContent="";
   const rt=$("rtxt");
   typeText(rt,e.x,()=>{});
   window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
-  makeCard().then(url=>{$("rimg").src=url}).catch(()=>{});
+  $("bShare").classList.add("hide");
+  makeCard().then(url=>{$("rimg").src=url;$("bShare").classList.toggle("hide",!canShareCard())}).catch(()=>{});
 }
+function endTime(){return fmtMin(S.endClock||toMin(ENDS[S.end].t))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 /* ---------- Gece Raporu kartı (1080x1920) ---------- */
+const GAME_URL="https://izzetfiratorfa.github.io/gece-yuruyusu/";
 function todayTR(){return new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}
-function wrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="",yy=y;for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}if(line){ctx.fillText(line,x,yy);yy+=lh}return yy}
+function lines(ctx,text,maxW){const words=String(text).split(/\s+/).filter(Boolean),out=[];let line="";for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+/* Bir listeyi en fazla maxL satıra sığdırır: sığmazsa baştan ve sondan durak bırakıp ortayı "…" ile kısaltır. */
+function fitList(ctx,arr,sep,maxW,maxL){
+  if(lines(ctx,arr.join(sep),maxW).length<=maxL)return lines(ctx,arr.join(sep),maxW);
+  for(let keep=arr.length-1;keep>=2;keep--){const a=Math.ceil(keep/2),b=keep-a;const t=[...arr.slice(0,a),"…",...arr.slice(arr.length-b)].join(sep);const L=lines(ctx,t,maxW);if(L.length<=maxL)return L}
+  const L=lines(ctx,arr.join(sep),maxW).slice(0,maxL);L[maxL-1]=L[maxL-1].replace(/\s*\S*$/,"")+" …";return L;
+}
+const CARD={panelTop:420,panelBottom:1650,x:110,w:860};
+function cardBlocks(ctx,sc){
+  /* İçeriği ölçüp satırlara böler; sc (ölçek) küçüldükçe yazı ve aralıklar küçülür. */
+  const e=ENDS[S.end],so=SONGS[e.song],f=n=>Math.round(n*sc),B=[];
+  const add=(font,txt,lh,gap,maxL,list,sep)=>{ctx.font=font;const L=list?fitList(ctx,list,sep,CARD.w,maxL):lines(ctx,txt,CARD.w).slice(0,maxL);B.push({font,L,lh,gap})};
+  add(`${f(30)}px 'Courier Prime'`,`Çıkış 02:14  ·  Varış ${endTime()}`,f(42),f(18),1);
+  add(`${f(84)}px Anton`,e.ttl.toLocaleUpperCase("tr"),f(92),f(14),2);
+  add(`${f(32)}px 'Courier Prime'`,e.v,f(44),f(26),5);
+  B.push({bars:true,h:f(52)*4,gap:f(22),sc});
+  const head=(t)=>add(`bold ${f(28)}px 'Courier Prime'`,t,f(40),0,1);
+  head("Güzergâh");add(`${f(30)}px 'Courier Prime'`,"",f(42),f(18),3,S.route," → ");
+  const kept=cardItems();
+  if(kept.length){head("Cebinde kalanlar");add(`${f(30)}px 'Courier Prime'`,"",f(42),f(18),2,kept,", ")}
+  if(S.word){head("Duvara yazdığın");add(`italic ${f(40)}px 'Courier Prime'`,"“"+S.word+"”",f(52),f(18),2)}
+  head("Gecenin şarkısı");add(`${f(30)}px 'Courier Prime'`,`Peyk · ${so.t} (${so.al})`,f(42),0,2);
+  return B;
+}
+function cardItems(){return S.items.slice()}
+function blocksHeight(B){return B.reduce((h,b)=>h+(b.bars?b.h:b.L.length*b.lh)+b.gap,0)}
 async function makeCard(){
-  try{await Promise.all(["48px Anton","40px 'Courier Prime'","bold 40px 'Courier Prime'","40px 'Abril Fatface'","40px 'Archivo Black'"].map(f=>document.fonts.load(f)))}catch(e){}
+  try{await Promise.all(["48px Anton","40px 'Courier Prime'","bold 40px 'Courier Prime'","italic 40px 'Courier Prime'","40px 'Abril Fatface'","40px 'Archivo Black'"].map(f=>document.fonts.load(f)))}catch(e){}
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");
-  const k=S.end,e=ENDS[k],r=rng("kart"+k+S.route.join());
+  const k=S.end,r=rng("kart"+k+S.route.join());
   ctx.fillStyle="#050505";ctx.fillRect(0,0,W,H);
   for(let i=0;i<10;i++)torn(0,ctx,r()*W-100,r()*H-100,300+r()*500,200+r()*500,["#141413","#1c1b19","#222120"][i%3],r,(r()-.5)*.5);
   halftone(ctx,0,0,W,520,16,(u,v)=>.8-v,"rgba(232,230,223,.14)");
-  // başlık
   label(ctx,r,"GECE",70,190,130,-.03);
   label(ctx,r,"RAPORU",230,340,130,.02);
   torn(0,ctx,640,90,340,54,RED,r,.06);
   ctx.fillStyle="#fff";ctx.font="bold 30px 'Courier Prime'";ctx.save();ctx.translate(810,118);ctx.rotate(.06);ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(todayTR(),0,0);ctx.restore();
-  // kâğıt panel
-  torn(0,ctx,60,420,960,1260,P,r,-.008);
-  ctx.fillStyle="#111";ctx.textBaseline="alphabetic";
-  ctx.font="30px 'Courier Prime'";ctx.fillText(`Çıkış 02:14  ·  Varış ${e.t}`,110,500);
-  ctx.font="84px Anton";ctx.fillText(e.ttl.toLocaleUpperCase("tr"),110,610);
-  ctx.font="32px 'Courier Prime'";let y=wrap(ctx,e.v,110,680,860,44)+20;
-  // barlar
-  const mx=Math.max(1,...Object.values(S.s));
-  for(const key of ["y","h","d","k"]){
-    ctx.font="bold 28px 'Courier Prime'";ctx.fillStyle="#111";ctx.fillText(STAT_NAMES[key],110,y+28);
-    ctx.fillStyle="#cfccc3";ctx.fillRect(360,y+6,600,26);
-    ctx.fillStyle=key===k?RED:"#111";ctx.fillRect(360,y+6,600*(S.s[key]/mx),26);
-    y+=52;
+  torn(0,ctx,60,CARD.panelTop,960,CARD.panelBottom-CARD.panelTop,P,r,-.006);
+  // yerleşim: sığana kadar ölçeği küçült
+  const room=CARD.panelBottom-CARD.panelTop-110;let sc=1,B=cardBlocks(ctx,sc);
+  while(blocksHeight(B)>room&&sc>.62){sc-=.04;B=cardBlocks(ctx,sc)}
+  ctx.textBaseline="alphabetic";let y=CARD.panelTop+70;
+  for(const b of B){
+    if(b.bars){const mx=Math.max(1,...Object.values(S.s)),rowH=b.h/4;
+      for(const key of ["y","h","d","k"]){ctx.font=`bold ${Math.round(28*b.sc)}px 'Courier Prime'`;ctx.fillStyle="#111";ctx.fillText(STAT_NAMES[key],CARD.x,y+rowH*.55);
+        ctx.fillStyle="#cfccc3";ctx.fillRect(360,y+rowH*.12,600,rowH*.5);ctx.fillStyle=key===k?RED:"#111";ctx.fillRect(360,y+rowH*.12,600*(Math.max(0,S.s[key])/mx),rowH*.5);y+=rowH}
+      y+=b.gap;continue}
+    ctx.font=b.font;ctx.fillStyle="#111";for(const l of b.L){ctx.fillText(l,CARD.x,y);y+=b.lh}y+=b.gap;
   }
-  y+=24;
-  ctx.fillStyle="#111";ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Güzergâh",110,y);y+=42;
-  ctx.font="30px 'Courier Prime'";y=wrap(ctx,S.route.join(" → "),110,y,860,42)+16;
-  if(S.items.length){ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Cebinde kalanlar",110,y);y+=42;ctx.font="30px 'Courier Prime'";y=wrap(ctx,S.items.join(", "),110,y,860,42)+16}
-  if(S.word){ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Duvara yazdığın",110,y);y+=46;ctx.font="italic 40px 'Courier Prime'";ctx.fillText("“"+S.word+"”",110,y);y+=58}
-  const so=SONGS[e.song];
-  ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Gecenin şarkısı",110,y);y+=42;ctx.font="30px 'Courier Prime'";y=wrap(ctx,`Peyk · ${so.t} (${so.al})`,110,y,860,42);
-  // alt bilgi
-  ctx.fillStyle="#e8e6df";ctx.font="30px 'Courier Prime'";ctx.textAlign="center";
-  ctx.fillText("İrfan Alış'ın anısına · Peyk'e saygıyla",W/2,1770);
-  ctx.font="40px Anton";ctx.fillText("NORAJANS26A",W/2,1830);
-  ctx.font="26px 'Courier Prime'";ctx.fillStyle="#9c9a93";ctx.fillText("Sabah olunca bir kitapçıya uğra · Nora Kitap Evi, İstanbul",W/2,1878);
+  // alt bilgi: oyunun adı ve adresi
+  ctx.textAlign="center";
+  torn(0,ctx,300,1690,480,64,RED,r,-.02);
+  ctx.fillStyle="#fff";ctx.font="44px Anton";ctx.fillText("GECE YÜRÜYÜŞÜ",W/2,1740);
+  ctx.fillStyle="#e8e6df";ctx.font="bold 32px 'Courier Prime'";ctx.fillText("izzetfiratorfa.github.io/gece-yuruyusu",W/2,1806);
+  ctx.font="26px 'Courier Prime'";ctx.fillStyle="#b9b6ae";ctx.fillText("İrfan Alış'ın anısına · Peyk'e saygıyla",W/2,1852);
+  ctx.fillStyle="#9c9a93";ctx.fillText("Norajans26A · Nora Kitap Evi, İstanbul",W/2,1892);
   ctx.textAlign="start";
-  // gren
   const id=ctx.getImageData(0,0,W,H),a=id.data;for(let i=0;i<a.length;i+=4){const n=(Math.random()-.5)*28;a[i]+=n;a[i+1]+=n;a[i+2]+=n}ctx.putImageData(id,0,0);
   const blob=await new Promise(res=>c.toBlob(res,"image/png"));
-  cardBlob=blob;
-  return URL.createObjectURL(blob);
+  cardBlob=blob;cardScale=sc;
+  if(cardURL)URL.revokeObjectURL(cardURL);
+  cardURL=URL.createObjectURL(blob);
+  return cardURL;
 }
-let cardBlob=null;
+let cardBlob=null,cardURL=null,cardScale=1;
+function cardName(){return `gece-raporu-${new Date().toLocaleDateString("sv")}.png`}
 function reportText(){
-  const e=ENDS[S.end],so=SONGS[e.song];
+  const e=ENDS[S.end],so=SONGS[e.song],kept=cardItems();
   return `GECE RAPORU · ${todayTR()}
-Çıkış 02:14 · Varış ${e.t}
+Çıkış 02:14 · Varış ${endTime()}
 ${e.ttl}
 ${e.v}
-Güzergâh: ${S.route.join(" → ")}${S.items.length?`\nCebinde kalanlar: ${S.items.join(", ")}`:""}${S.word?`\nDuvara yazdığın: "${S.word}"`:""}
+Güzergâh: ${S.route.join(" → ")}${kept.length?`\nCebinde kalanlar: ${kept.join(", ")}`:""}${S.word?`\nDuvara yazdığın: "${S.word}"`:""}
 Gecenin şarkısı: Peyk · ${so.t}
 İrfan Alış'ın anısına · Peyk'e saygıyla
-Norajans26A · Nora Kitap Evi, İstanbul`;
+Gece Yürüyüşü: ${GAME_URL}`;
 }
 let dl=null;
 window.claude?.use?.("downloads").then(x=>{dl=x}).catch(()=>{});
+function cardFile(){try{return new File([cardBlob],cardName(),{type:"image/png"})}catch(e){return null}}
+function canShareCard(){const f=cardBlob&&cardFile();try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}}
+async function shareCard(){
+  const m=$("msg");if(!cardBlob){m.textContent="Kart hazırlanıyor, bir saniye sonra yeniden dene.";return}
+  try{await navigator.share({files:[cardFile()],title:"Gece Yürüyüşü",text:`Bu gece İstanbul'da yürüdüm, sabah olunca yanımda bunlar kaldı. ${GAME_URL}`});m.textContent="Paylaşım ekranı açıldı."}
+  catch(err){if(err?.name==="AbortError"){m.textContent="";return}m.textContent="Paylaşılamadı. Kartı PNG olarak kaydedebilirsin."}
+}
 async function saveCard(){
   const m=$("msg");
   if(!cardBlob){m.textContent="Kart hazırlanıyor, bir saniye sonra yeniden dene.";return}
-  const name=`gece-raporu-${new Date().toLocaleDateString("sv")}.png`;
   if(dl){
-    try{await dl.save({filename:name,data:cardBlob});m.textContent="Kart kaydedildi.";}
+    try{await dl.save({filename:cardName(),data:cardBlob});m.textContent="Kart kaydedildi.";}
     catch(err){m.textContent=err?.code==="declined"?"Kaydetme iptal edildi.":"Kaydedilemedi. Kartın üstüne basılı tutup görseli kaydedebilirsin."}
     return;
   }
-  if(window.top===window.self){const a=document.createElement("a");a.href=URL.createObjectURL(cardBlob);a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent="Kart indirildi.";return}
+  if(window.top===window.self){
+    const a=document.createElement("a"),u=URL.createObjectURL(cardBlob);a.href=u;a.download=cardName();document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+    m.textContent="Kart indirildi. İndirme olmadıysa kartın üstüne basılı tutup görseli kaydedebilirsin.";return}
   m.textContent="Burada indirme yok. Kartın üstüne basılı tutup görseli kaydedebilirsin.";
 }
 async function copyReport(){
@@ -868,18 +928,21 @@ function renderCover(){
 
 /* ---------- Başlat ---------- */
 function start(d){
-  $("bStart").addEventListener("click",()=>{S=fresh();if(!A.ctx)soundToggle(true);go("baslangic",true)});
-  $("bCont").addEventListener("click",()=>{S=store.get(KEY)||fresh();S.s??={y:0,h:0,d:0,k:0};S.items??=[];S.route??=[];if(!A.ctx)soundToggle(true);go(S.node,true)});
+  /* Ses tercihi: ilk kullanımda ses ilk dokunuşla açılır; kullanıcı kapattıysa kapalı kalır. */
+  const wakeSound=()=>{const pref=store.get(KEY_SND);if(!A.ctx&&pref!==false)soundToggle(true)};
+  $("bStart").addEventListener("click",()=>{S=fresh();wakeSound();go("baslangic",true)});
+  $("bCont").addEventListener("click",()=>{S=migrate(store.get(KEY));wakeSound();go(S.node,true)});
   $("bSound").addEventListener("click",()=>soundToggle());
   $("bHome").addEventListener("click",()=>{clearInterval(typing);renderCover()});
   $("bAgain").addEventListener("click",()=>{S=fresh();go("baslangic",true)});
   $("bSave").addEventListener("click",saveCard);
+  $("bShare").addEventListener("click",shareCard);
   $("bCopy").addEventListener("click",copyReport);
   addEventListener("keydown",e=>{if(/^[1-4]$/.test(e.key)&&!$("play").classList.contains("hide")){const b=$("choices").children[+e.key-1];b?.click()}});
   let rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{drawArt();sizeGrain()},120)});ro.observe($("stage"));
   document.fonts?.ready?.then(()=>drawArt());
   startGrain();
-  if(d&&d.node&&(N[d.node]||d.node==="son")){S=d;if(d.node==="son"&&d.end)finish();else go(d.node)}
+  if(d&&d.node&&(N[d.node]||d.node==="son")){S=migrate(d);if(d.node==="son"&&d.end)finish();else go(d.node)}
   else renderCover();
   if(window.top===window.self&&"serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
