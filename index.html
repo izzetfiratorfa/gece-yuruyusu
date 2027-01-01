@@ -794,14 +794,16 @@ async function makeCard(rec){
   torn(0,ctx,60,CARD.panelTop,960,CARD.panelBottom-CARD.panelTop,P,r,-.006);
   const room=CARD.panelBottom-CARD.panelTop-110;let sc=1,B=cardBlocks(ctx,sc,rec);
   while(blocksHeight(B)>room&&sc>.62){sc-=.04;B=cardBlocks(ctx,sc,rec)}
-  ctx.textBaseline="alphabetic";let y=CARD.panelTop+70;
+  ctx.textBaseline="alphabetic";let y=CARD.panelTop+56;
   const ax=rec.eksen||{y:0,h:0,d:0,k:0};
   for(const b of B){
     if(b.bars){const mx=Math.max(1,...Object.values(ax)),rowH=b.h/4;
       for(const key of ["y","h","d","k"]){ctx.font=`bold ${Math.round(28*b.sc)}px 'Courier Prime'`;ctx.fillStyle="#111";ctx.fillText(STAT_NAMES[key],CARD.x,y+rowH*.55);
         ctx.fillStyle="#cfccc3";ctx.fillRect(360,y+rowH*.12,600,rowH*.5);ctx.fillStyle=key===k?RED:"#111";ctx.fillRect(360,y+rowH*.12,600*(Math.max(0,ax[key]||0)/mx),rowH*.5);y+=rowH}
       y+=b.gap;continue}
-    ctx.font=b.font;ctx.fillStyle="#111";for(const l of b.L){ctx.fillText(l,CARD.x,y);y+=b.lh}y+=b.gap;
+    /* y satırın üst kenarıdır; yazı, yazı boyunun 0.82'si kadar aşağıdaki taban çizgisine oturur. */
+    const fs=+(/(\d+)px/.exec(b.font)||[0,30])[1];
+    ctx.font=b.font;ctx.fillStyle="#111";for(const l of b.L){ctx.fillText(l,CARD.x,y+Math.round(fs*.82));y+=b.lh}y+=b.gap;
   }
   ctx.textAlign="center";
   torn(0,ctx,300,1690,480,64,RED,r,-.02);
