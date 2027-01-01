@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gece Yürüyüşü</title>
+<meta name="claude:search" content="Gece Yürüyüşü, İstanbul'un arka sokaklarında geçen, seçimlere göre dallanan kısa bir edebî gece yolculuğu oyunu. Oyuncu gece ikiden şafağa kadar yürür, her sahnede yolunu seçer, sonunda seçimlerine göre paylaşılabilir bir Gece Raporu kartı alır. Siyah beyaz, grenli, kâğıt kolaj görünümlü; tarayıcıda üretilen yağmur ve gece sesleriyle çalışır. Metin macerası, interaktif hikâye, seçmeli oyun.">
+<meta name="theme-color" content="#0b0b0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Abril+Fatface&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0a;--ink:#ecebe6;--dim:#9c9a93;--paper:#e8e6df;--red:#d8261c;--line:#2a2a27}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Courier Prime",ui-monospace,Menlo,monospace;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+a{color:inherit}
+header{height:36px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;font-size:14px}
+header .nm{font-family:Anton,Impact,sans-serif;letter-spacing:.02em;font-size:16px;margin-inline-end:auto}
+header button{height:28px;border:0;background:transparent;padding:0 8px;border-radius:6px;font-size:14px;cursor:pointer}
+header button:hover,header button:focus-visible{background:#1d1d1b}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+#stage{position:relative;margin:14px 0 0;height:clamp(220px,42vh,420px);background:#000;overflow:hidden;border-radius:2px}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#grain{mix-blend-mode:screen;opacity:.55;pointer-events:none}
+.clock{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px;color:var(--dim);font-size:14px}
+.clock b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--ink);letter-spacing:.03em}
+h2.rn{margin:6px 0 14px;line-height:1.05;display:flex;flex-wrap:wrap;gap:3px 2px;font-weight:400}
+.rn span{display:inline-block;padding:2px 5px 0;font-size:clamp(26px,6.4vw,42px);line-height:1.05}
+.rn .sp{width:12px;padding:0}
+#txt{min-height:9em;white-space:pre-line}
+#txt .cur{display:inline-block;width:.55em;background:var(--ink);animation:bl 1s steps(1) infinite;margin-inline-start:1px}
+@keyframes bl{50%{opacity:0}}
+#choices{display:grid;gap:10px;margin-top:18px}
+.ch{display:block;width:100%;text-align:start;min-height:48px;padding:12px 16px 12px 44px;background:var(--paper);color:#111;border:0;cursor:pointer;position:relative;font-size:16px;line-height:1.4;clip-path:polygon(0 4%,3% 0,22% 3%,41% 0,63% 4%,82% 1%,100% 3%,99% 38%,100% 71%,98% 100%,76% 97%,54% 100%,31% 96%,12% 100%,0 97%,1% 60%);transition:transform .15s}
+.ch:nth-child(2n){background:#d6d4cc;transform:rotate(-.4deg)}
+.ch:nth-child(3n){transform:rotate(.35deg)}
+.ch::before{content:attr(data-n);position:absolute;left:14px;top:11px;font-family:Anton,Impact,sans-serif;font-size:18px;color:var(--red)}
+.ch:hover,.ch:focus-visible{transform:translateX(4px) rotate(0)}
+.ch small{display:block;color:#555;font-size:13px}
+.song{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px dashed #4a4944;font-size:14px;color:var(--dim)}
+.song strong{color:var(--ink);font-weight:700}
+.song a,.song button{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:var(--red);color:#fff;text-decoration:none;border:0;cursor:pointer;font-size:14px}
+.song button{background:#2a2a27}
+.song .sx{flex:1 1 100%}
+.song iframe{flex:1 1 100%;border:0;border-radius:12px;height:80px}
+.bag{margin-top:14px;font-size:14px;color:var(--dim)}
+.bag b{color:var(--ink);font-weight:400}
+#cover{padding:10px 0 30px}
+#cover .kick{color:var(--dim);font-size:15px;margin:16px 0 8px}
+#cover p{margin:0 0 12px;max-width:60ch}
+.big{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--red);color:#fff;border:0;cursor:pointer;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.03em;margin:10px 10px 0 0}
+.big.alt{background:var(--paper);color:#111}
+.fine{font-size:13px;color:var(--dim);margin-top:26px;max-width:62ch;line-height:1.55}
+.log{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.log span{font-size:13px;padding:3px 8px;border:1px solid #3a3935;color:var(--dim)}
+.log span.on{border-color:var(--paper);color:var(--ink)}
+#report{padding-bottom:20px}
+#report img{display:block;width:min(100%,380px);margin:14px auto;box-shadow:0 0 0 1px #2a2a27}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.row button{min-height:46px;padding:0 18px;border:0;cursor:pointer;background:var(--paper);color:#111;font-size:15px}
+.row button.p{background:var(--red);color:#fff}
+#msg{text-align:center;min-height:1.6em;color:var(--dim);font-size:14px;margin-top:8px}
+.hide{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){#txt .cur{animation:none}.ch{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="nm">Gece Yürüyüşü</span>
+  <button id="bSound" type="button" aria-pressed="false">Ses: kapalı</button>
+  <button id="bHome" type="button">Kapak</button>
+  <claude-comment></claude-comment><claude-share></claude-share>
+</header>
+<main>
+  <div id="stage"><canvas id="art" aria-hidden="true"></canvas><canvas id="grain" aria-hidden="true"></canvas></div>
+
+  <section id="cover">
+    <h1 class="rn vh">Gece Yürüyüşü</h1>
+    <h2 class="rn" id="coverTitle" aria-hidden="true"></h2>
+    <p class="kick">İrfan Alış'ın anısına, Peyk'e saygıyla.</p>
+    <p>Saat gece ikiyi on dört geçiyor ve uyku gelmiyor. İstanbul'un arka sokaklarında şafağa kadar sürecek bir yürüyüş. Her sahnede yolunu sen seçersin. Sonunda gecenin sana bıraktığı bir rapor kalır.</p>
+    <p>Yaklaşık on beş dakika sürer. Kulaklık iyi gelir: yağmur ve gece sesleri bu sayfada, anında üretilir.</p>
+    <div>
+      <button class="big" id="bStart" type="button">Yürümeye başla</button>
+      <button class="big alt hide" id="bCont" type="button">Kaldığın yerden</button>
+    </div>
+    <div class="log" id="endLog" aria-label="Bulunan sonlar"></div>
+    <p class="fine">Bu bir hayran işidir. Sayfada şarkı dosyası ya da şarkı sözü yoktur; her sahnenin önerdiği Peyk şarkısı Spotify'da, resmî kaydından açılır. Hikâyedeki kişiler uydurmadır; İrfan Alış'ı ya da sesini taklit eden bir karakter yoktur.</p>
+  </section>
+
+  <section id="play" class="hide" aria-live="polite">
+    <div class="clock"><b id="clk">02:14</b><span id="yer"></span></div>
+    <h2 class="rn" id="ttl"></h2>
+    <div id="txt"></div>
+    <div id="choices"></div>
+    <div class="bag" id="bag"></div>
+    <div id="songBox"></div>
+  </section>
+
+  <section id="report" class="hide">
+    <div class="clock"><b id="rclk">05:47</b><span>Gece Raporu</span></div>
+    <h2 class="rn" id="rttl"></h2>
+    <div id="rtxt"></div>
+    <div id="rsong"></div>
+    <img id="rimg" alt="Gece Raporu kartı">
+    <div class="row">
+      <button class="p" id="bSave" type="button">Kartı PNG olarak kaydet</button>
+      <button id="bCopy" type="button">Raporu metin olarak kopyala</button>
+      <button id="bAgain" type="button">Yeniden yürü</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </section>
+</main>
+
+<script>
+{
+/* ---------- Şarkılar: Spotify kataloğundan doğrulanmış Peyk kayıtları ---------- */
+const SONGS = {
+  istanbul:{t:"İstanbul",al:"Suluşaka",id:"7gKHTLG0WnSV2CvTCcE4MW"},
+  halim:{t:"Halim Yok",al:"Halim Yok",id:"4gNrDMvaOtZMhLAZRnJu4Q"},
+  koleler:{t:"Koleler Ve Kilitler",al:"Koleler Ve Kilitler",id:"1oKC4dau1saBGLn3eC1m2a"},
+  deniz:{t:"Denizdeyim",al:"Lay Lay Lom",id:"6kF6lZX2tanf18ZSxBWwjP"},
+  derdini:{t:"Derdini Bul",al:"Derdini Bul (Yasin Soyöz ile)",id:"54XgIq26qkDDWu7bkIsKF2"},
+  buyukanne:{t:"Büyükanne",al:"Suluşaka",id:"11CAS98NtkMdLmLcP9ijTC"},
+  acinin:{t:"Acının Şarkısı",al:"İçimdeki İz",id:"2sa9GAjulVHi3kCf6kPzpN"},
+  paydos:{t:"Paydos",al:"Paydos",id:"2DcecU5d74eTbU9jc0XeiX"},
+  gidin:{t:"Gidin",al:"Suluşaka",id:"4RNuCCsvfGF03sfmboHwlT"},
+  sarilma:{t:"Sarılma",al:"Sarılma",id:"4fWCgaLWwd1hUL9CHU5xOi"},
+  uyan:{t:"Uyan (To Minore Tis Avgis)",al:"Lay Lay Lom",id:"2msldXKVQHjgVsgtssGx5Q"},
+  olumsuzler:{t:"Ölümsüzler",al:"Teslim Olma",id:"0GR2QtLBwWcSq4QhbKSICS"},
+  kaybolmam:{t:"Kaybolmam Lazım",al:"Kaybolmam Lazım",id:"7hN5MWu7ElpgqqCzg9wyTw"}
+};
+
+/* ---------- Hikâye ---------- */
+/* y: yakınlık, h: hafıza, d: direnç, k: kaybolma */
+const N = {
+baslangic:{t:"02:14",yer:"Oda",ttl:"Uykusuz",art:"oda",au:{hum:.35},
+ x:`Saat ikiyi on dört geçiyor ve uyku, kapının önünde ayakkabılarını çıkarmadan bekleyen bir misafir gibi içeri girmiyor.
+
+Tavandaki rutubet lekesi bu gece bir haritaya benziyor: bir koy, bir yokuş, adı konmamış bir sokak. Buzdolabı kendi kendine konuşuyor. Telefonun ekranı çoktan karardı, kimse yazmadı.
+
+Dışarıda şehir, bütün gün bağırmaktan sesi kısılmış biri gibi fısıldıyor.`,
+ c:[{t:"Pencereyi aç, şehri dinle",to:"pencere",fx:{h:1}},
+    {t:"Ceketini al, düşünmeden çık",to:"merdiven",fx:{k:1}}]},
+
+pencere:{t:"02:17",yer:"Pencere",ttl:"Karşı pencere",art:"pencere",au:{hum:.6},
+ x:`Pencere paslı bir iç çekişle açılıyor. Aşağıda bir çöp kamyonu geri geri gidiyor; uyarı sesi boş sokakta yankılanıp bir balkona takılıyor.
+
+Karşı apartmanda tek bir ışık yanıyor. Mutfak penceresinde biri sigara içiyor, dumanı sarı ışığın içinde yavaşça dağılıyor. Bir an göz göze geliyorsunuz.
+
+İkiniz de uyanık olmanın o tuhaf, suçlu huzursuzluğunu taşıyorsunuz.`,
+ c:[{t:"El salla",to:"merdiven",fx:{y:1}},
+    {t:"Perdeyi çek, ceketini al",to:"merdiven",fx:{k:1}}]},
+
+merdiven:{t:"02:21",yer:"Merdiven",ttl:"Otomatik",art:"merdiven",au:{hum:.3},
+ x:`Apartman merdiveninin otomatiği her katta biraz daha erken sönüyor, sanki bina da senin çıkmanı istemiyor.
+
+Kapıcı dairesinin önünde bir çift lastik terlik. Posta kutularından kimsenin almadığı zarflar taşıyor; birinin arasından eski bir kartpostalın köşesi görünüyor.
+
+Dış kapının camında yağmurun ilk damlaları.`,
+ c:[{t:"Kartpostalı al, sonra çık",to:"sokak",fx:{h:1},item:"adı silinmiş bir kartpostal"},
+    {t:"Hiçbir şeye dokunmadan çık",to:"sokak",fx:{k:1}}]},
+
+sokak:{t:"02:26",yer:"Arka sokak",ttl:"Arka sokak",art:"sokak",au:{hum:.45,rain:.55},song:"istanbul",
+ x:`Arka sokak ıslak bir gazete gibi yapışıyor ayakkabılarına. Sokak lambalarından biri yanıp sönüyor, öteki çoktan vazgeçmiş.
+
+Bir çöp konteynerinin üstünde tek gözlü bir kedi seni süzüyor. Karşı duvarda kat kat yapıştırılmış afişler yağmurla kabarmış, köşelerinden sökülmeye başlamış.
+
+Uzakta, ana caddede bir büfenin tüp ışığı titriyor.`,
+ c:[{t:"Duvardaki afişlere yaklaş",to:"afis",fx:{h:1}},
+    {t:"Kediyi takip et",to:"kedi",fx:{k:1}},
+    {t:"Büfenin ışığına yürü",to:"bufe",fx:{y:1}}]},
+
+afis:{t:"02:31",yer:"Afiş duvarı",ttl:"Katmanlar",art:"afis",au:{hum:.35,rain:.65},
+ x:`Bir afişi tırnağınla kaldırınca altından başkası çıkıyor, onun altından başkası.
+
+En üstte bir indirim. Altında bir konser ilanı; grubun adı yırtılmış, yalnızca iki harf kalmış. Daha altta bir kayıp ilanı: yüzü solmuş bir genç, "Görenler" diye başlayan cümlenin sonu yok. En dipte, duvarın kendisine karışmış bir miting tarihi.
+
+Şehir unutmuyor. Yalnızca üstüne yenisini yapıştırıyor.`,
+ c:[{t:"Kayıp ilanından bir parça kopar, cebine koy",to:"bufe",fx:{h:1},item:"kayıp ilanından bir parça"},
+    {t:"Hepsini olduğu gibi bırak, kediye dön",to:"kedi",fx:{k:1}}]},
+
+kedi:{t:"02:34",yer:"Kedinin yolu",ttl:"Tek göz",art:"kedi",au:{hum:.3,rain:.4},
+ x:`Kedi acele etmiyor ama seni beklemiyor da.
+
+İki apartmanın arasındaki daracık geçitten, bir bahçe duvarının üstünden, kepenkleri inik bir dükkânın önünden geçiyorsunuz. Her köşede şehir biraz daha eskiyor.
+
+Sonunda kedi demir bir kapının önünde durup oturuyor. Kapının üstünde solmuş harflerle bir pasaj adı. Kapı aralık.`,
+ c:[{t:"Pasaja gir",to:"pasaj",fx:{k:1}},
+    {t:"Kediyi sev, sonra büfeye dön",to:"bufe",fx:{y:1}}]},
+
+bufe:{t:"02:40",yer:"Gece büfesi",ttl:"Tüp ışığı",art:"bufe",au:{hum:.65,rain:.3},song:"halim",
+ x:`Büfenin içi bir akvaryum gibi: tüp ışığı, sıra sıra paketler, asılı duran dünkü simitler.
+
+Büfeci elli yaşlarında. Radyoyu kısık açmış, bir bulmacanın son kelimesini arıyor. Seni görünce başını kaldırıyor.
+
+"Bu saatte gelen ya sigara arar ya dert," diyor. "Sigara bitti."
+
+Bulmacayı sana çeviriyor. Beş harf: "Gece bekçisi de olabilir."`,
+ c:[{t:"Çay iste, bulmacaya yardım et",to:"bufe_cay",fx:{y:2}},
+    {t:"Bir kutu kibrit al, yoluna devam et",to:"kopru",fx:{k:1},item:"bir kutu kibrit"}]},
+
+bufe_cay:{t:"02:48",yer:"Gece büfesi",ttl:"Beş harf",art:"bufe",au:{hum:.65,rain:.25},
+ x:`Çay demlenmekten çok beklemiş ama sıcak.
+
+Kelimeyi birlikte arıyorsunuz. "UYANIK" diyorsun; altı harf, sığmıyor. Büfeci gülüyor: "Önemli değil. Doğru kelime her zaman kutuya sığmaz."
+
+Sonra oğlundan bahsediyor. Almanya'da, iki yıldır gelmedi. Telefonunu açıp bir fotoğraf gösteriyor, ekran çatlak.
+
+Ayrılırken eline bir simit tutuşturuyor: "Sabah olunca yersin."`,
+ c:[{t:"Köprüye, denize in",to:"kopru",fx:{y:1},item:"büfecinin simidi"},
+    {t:"Yokuşa, eski mahalleye çık",to:"yokus",fx:{h:1},item:"büfecinin simidi"}]},
+
+pasaj:{t:"02:52",yer:"Pasaj",ttl:"Kepenkler",art:"pasaj",au:{hum:.25,rain:.1},song:"koleler",
+ x:`Pasajın içi kuru ve soğuk. Kepenkler sıra sıra inik; üstlerinde tebeşirle yazılmış borçlar, telefon numaraları, bir kalp.
+
+Yalnızca bir dükkânda ışık var. Camında "Anahtar yapılır, radyo tamir edilir" yazıyor. İçeride yaşlı bir adam, gözlüğü alnında, bir radyonun içini kurcalıyor.
+
+Duvarda yüzlerce anahtar asılı. Hepsinin bir kapısı olmalı.`,
+ c:[{t:"Dükkâna gir",to:"tamirci",fx:{y:1}},
+    {t:"Pasajın öbür ucundan çık",to:"yokus",fx:{k:1}}]},
+
+tamirci:{t:"03:01",yer:"Anahtarcı",ttl:"Sahipsiz anahtar",art:"tamirci",au:{hum:.3},
+ x:`Adam başını kaldırmadan "Gel," diyor. "Kapıyı kapatma, hava girsin."
+
+Elindeki radyo cızırdıyor, bir an uzak bir istasyonu yakalıyor, sonra yine kaybediyor.
+
+"Kırk yıldır anahtar kesiyorum," diyor. "İnsanlar kapılarını kaybeder, anahtarlarını değil."
+
+Duvardan bir anahtar alıp tezgâha koyuyor. "Bunu yıllar önce biri yaptırdı, almaya gelmedi. Belki senin kapındır."`,
+ c:[{t:"Anahtarı al, yokuşa çık",to:"yokus",fx:{h:1},item:"sahipsiz anahtar"},
+    {t:"Radyoyu onarmasına yardım et",to:"tamirci_radyo",fx:{y:1}}]},
+
+tamirci_radyo:{t:"03:09",yer:"Anahtarcı",ttl:"Net sinyal",art:"tamirci",au:{hum:.3},
+ x:`Lehim kokusu, ince kablolar, adamın titremeyen elleri. Sen lambayı tutuyorsun, o küçük bir parçayı değiştiriyor.
+
+Radyo birden açılıyor, net, sanki odada biri konuşmaya başlamış gibi. Bir gece programı. Spiker şehrin uyumayanlarına selam gönderiyor: fırıncılara, hastane nöbetçilerine, taksicilere.
+
+Adam gülümsüyor. "Bizi de saydı," diyor. Giderken anahtarı yine de cebine koyuyor.`,
+ c:[{t:"Teşekkür et, yokuşa çık",to:"yokus",fx:{y:1,h:1},item:"sahipsiz anahtar"}]},
+
+kopru:{t:"03:05",yer:"Köprü",ttl:"Köprü",art:"kopru",au:{hum:.25,rain:.2,wind:.7,water:.5},song:"deniz",
+ x:`Köprüde rüzgâr başka bir dille konuşuyor.
+
+Korkuluk boyunca oltacılar dizilmiş; her birinin önünde bir kova, bir termos, kısık bir radyo. Aşağıda su simsiyah, şehrin ışıkları içinde kırılıp dağılıyor. Uzaktan bir vapur geçiyor, içi bomboş ama ışıkları yanık.
+
+Yanındaki oltacı sana bakmadan konuşuyor: "Balık yok. Ama biz varız."`,
+ c:[{t:"Oltacıyla sohbet et",to:"kopru_olta",fx:{y:1}},
+    {t:"Korkuluğa yaslan, suya bak",to:"kopru_su",fx:{k:1}}]},
+
+kopru_olta:{t:"03:12",yer:"Köprü",ttl:"Tersaneli",art:"kopru",au:{hum:.2,wind:.6,water:.5},
+ x:`Adı Hasan. Emekli bir tersane işçisi. Tersanede hangi gemileri yaptıklarını ve nasıl greve çıktıklarını aynı sesle anlatıyor.
+
+"O zamanlar bu köprüde yürüyünce birini tanırdın," diyor. "Şimdi herkes kendi telefonunun içinde yürüyor."
+
+Oltasını çekiyor, boş. Yeniden atıyor. "Bekleyen kaybetmez derler. Yalan. Ama bekleyen hiç değilse orada olur."`,
+ c:[{t:"Bir süre yanında bekle, sonra meydana yürü",to:"meydan",fx:{d:1,h:1}},
+    {t:"Teşekkür et, yokuşa dön",to:"yokus",fx:{y:1}}]},
+
+kopru_su:{t:"03:10",yer:"Köprü",ttl:"Siyah su",art:"kopru",au:{hum:.15,wind:.8,water:.6},
+ x:`Su bir şey söylemiyor. İyi ki de söylemiyor.
+
+Bakarken kendi yüzün dağılıyor; yerine ışıklar, bir martının gölgesi, bir plastik şişe geçiyor. Kimse olmak zorunda olmadığın tek yer burası gibi geliyor.
+
+Cebindeki telefon titriyor. Bakmıyorsun. Rüzgâr ceketinin içine doluyor ve bir an, yalnızca bir an, hiçbir şeyin ağırlığını taşımıyorsun.`,
+ c:[{t:"Telefonu kapat, yokuşa tırman",to:"yokus",fx:{k:2}},
+    {t:"Kalk, meydana yürü",to:"meydan",fx:{d:1}}]},
+
+yokus:{t:"03:20",yer:"Yokuş",ttl:"Yokuş",art:"yokus",au:{hum:.35,rain:.3},
+ x:`Yokuş, şehrin en eski cümlesi gibi: bir türlü bitmiyor. Basamaklar yer yer kırık, aralarından otlar çıkmış.
+
+Sağda ahşap bir evin penceresinden piyano sesi geliyor; aynı dört notayı tekrar tekrar deneyen biri. Solda bir kapının ardında iki kişi kavga ediyor, sonra birden susuyorlar.
+
+Tepede bir apartmanın çatı kapısı. Üstünde paslı bir kilit.`,
+ c:[{t:"Durup piyanoyu dinle",to:"yokus_piyano",fx:{h:1}},
+    {t:"Susan kapının önünde bir an bekle",to:"yokus_kapi",fx:{y:1}},
+    {t:"Çatı kapısına anahtarı dene",to:"cati",fx:{k:1},req:"sahipsiz anahtar"},
+    {t:"Tepeye, meydana devam et",to:"meydan",fx:{d:1}}]},
+
+yokus_piyano:{t:"03:26",yer:"Yokuş",ttl:"Beşinci nota",art:"yokus",au:{hum:.25,rain:.2},
+ x:`Dört nota. Sonra beşinci geliyor, yanlış. Sonra yine dört.
+
+Piyanoyu kim çalıyor bilmiyorsun. Belki bir çocuk, belki yaşlı bir kadın, belki kimse; belki pencerede unutulmuş bir kayıt.
+
+Ama o beşinci notayı arama hâli sana tanıdık geliyor. Bir süre duvara yaslanıp bekliyorsun. Nota bulunmuyor. Işık sönüyor.`,
+ c:[{t:"Çatı kapısına anahtarı dene",to:"cati",fx:{k:1},req:"sahipsiz anahtar"},
+    {t:"Meydana yürü",to:"meydan",fx:{h:1}}]},
+
+yokus_kapi:{t:"03:25",yer:"Yokuş",ttl:"İçeriden",art:"yokus",au:{hum:.25,rain:.2},
+ x:`Kapının ardından önce bir hıçkırık, sonra bir çay kaşığının bardağa çarpma sesi. Barıştılar mı, yoksa yoruldular mı, bilemiyorsun.
+
+Bazı kapılar yalnızca içeriden açılır.
+
+Yine de oradan ayrılırken adımlarını ağırlaştırıyorsun, duysunlar diye: sokakta biri var, yalnız değilsiniz.`,
+ c:[{t:"Çatı kapısına anahtarı dene",to:"cati",fx:{k:1},req:"sahipsiz anahtar"},
+    {t:"Meydana yürü",to:"meydan",fx:{y:1}}]},
+
+cati:{t:"03:35",yer:"Çatı",ttl:"Çatı",art:"cati",au:{hum:.2,wind:.85,rain:.1},
+ x:`Anahtar kilide, yıllardır bu anı bekliyormuş gibi oturuyor. Kapı gıcırdayarak açılıyor.
+
+Çatıda antenler, çamaşır ipleri, kırık bir sandalye. Önünde bütün şehir: kubbeler, vinçler, kapkara bir deniz şeridi, uzakta bir köprünün ışıkları.
+
+Rüzgâr ipteki tek gömleği bayrak gibi sallıyor. Buradan bakınca kimse küçük değil. Kimse büyük de değil.`,
+ c:[{t:"Kırık sandalyeye otur, şehri izle",to:"cati_izle",fx:{h:1,k:1}},
+    {t:"Şehre doğru bir şey bağır",to:"cati_bagir",fx:{d:2}}]},
+
+cati_izle:{t:"03:50",yer:"Çatı",ttl:"Pencere sayımı",art:"cati",au:{hum:.2,wind:.6},
+ x:`Şehri izlemek onu saymak gibi: bir ışık sönüyor, bir başkası yanıyor. Bir hastane, bir fırın, bir gece kulübünün yorgun tabelası.
+
+Her pencerenin ardında bir hikâye, çoğu yarım.
+
+Sandalyenin altında biri bir kibrit kutusu unutmuş. İçinde tek bir kibrit var. Yakmıyorsun. Sabaha saklıyorsun.`,
+ c:[{t:"Aşağı in, meydana yürü",to:"meydan",fx:{h:1},item:"tek kibritlik kutu"}]},
+
+cati_bagir:{t:"03:46",yer:"Çatı",ttl:"Cevap",art:"cati",au:{hum:.2,wind:.7},
+ x:`Ne bağırdığını sen de tam bilmiyorsun. Bir isim, yarım bir cümle, belki yalnızca "hey".
+
+Ses antenlere çarpıp dağılıyor. Karşı çatıda bir ışık yanıyor, bir adam pencereden bakıyor. Sonra o da bir şey bağırıyor; anlaşılmıyor ama cevap olduğu belli. Sonra biri daha. Bir köpek. Uzakta bir korna.
+
+Şehir, bir an için, konuşuyor.`,
+ c:[{t:"Aşağı in, meydana yürü",to:"meydan",fx:{y:1}}]},
+
+meydan:{t:"03:40",yer:"Meydan",ttl:"Boş meydan",art:"meydan",au:{hum:.5,rain:.2},song:"derdini",
+ x:`Meydan bomboş ve fazla aydınlık.
+
+Bir belediye otobüsü durakta motorunu kapatmış bekliyor, şoför direksiyonun başında uyukluyor. Köşede bir polis aracının mavi ışığı sessizce dönüyor.
+
+Burada bir zamanlar binlerce kişi aynı anda bağırmıştı. Şimdi güvercinler bile uyuyor. Taşlarda hâlâ boya izleri var; silinmiş, silinmemiş.`,
+ c:[{t:"Banka otur, o kalabalığı hatırla",to:"meydan_bank",fx:{h:1,d:1}},
+    {t:"Cebindeki kalemle duvara bir şey yaz",to:"yazi",fx:{d:2}},
+    {t:"Gözlerini kaçır, hızlı adımlarla geç",to:"meyhane",fx:{k:1}}]},
+
+meydan_bank:{t:"03:46",yer:"Meydan",ttl:"Hatıra",art:"meydan",au:{hum:.4,rain:.15},
+ x:`Gözlerini kapatınca meydan doluyor. Pankartlar, omuzlar. Biri sana su uzatıyor, biri bir marşın ortasında sesini kaybediyor. Sonra bir düdük, bir koşu, bir kapı eşiğine sığınan yabancılar.
+
+Gözlerini açınca otobüs şoförü uyanmış, sana el sallıyor. Belki o da hatırlıyor.
+
+Şehir hafızasını taşlarında değil, oturanlarda saklıyor.`,
+ c:[{t:"Şoföre el salla, yürümeye devam et",to:"meyhane",fx:{y:1}},
+    {t:"Kalk, duvara bir şey yaz",to:"yazi",fx:{d:1}}]},
+
+yazi:{t:"03:52",yer:"Duvar",ttl:"Duvar",art:"yazi",au:{hum:.35,rain:.2},
+ x:`Kalem ıslak duvarda zorlanıyor, harfler titriyor.
+
+Sabah biri okuyacak. Belki bir temizlik işçisi, belki bir öğrenci, belki kimse. Belki belediye üstünü boyayacak.
+
+Önemli olan yazılmış olması. Ne yazıyorsun?`,
+ c:[{t:"Buradaydık.",to:"meyhane",fx:{h:1},word:"Buradaydık."},
+    {t:"Uyumadık.",to:"meyhane",fx:{d:1},word:"Uyumadık."},
+    {t:"Adını unutmadık.",to:"meyhane",fx:{h:1,y:1},word:"Adını unutmadık."}]},
+
+meyhane:{t:"04:05",yer:"Meyhane",ttl:"Son masa",art:"meyhane",au:{hum:.55,rain:.1},song:"buyukanne",
+ x:`Ara sokakta kapanmak üzere bir meyhane. Garson sandalyeleri ters çevirip masaların üstüne diziyor.
+
+Yalnızca köşedeki masa direniyor: üç kişi, bir şişe, bir tabak kavun kabuğu. Biri eski bir türküyü yarım yamalak mırıldanıyor, öteki sözleri düzeltiyor, üçüncüsü gülüyor.
+
+Camın buğusunda parmakla çizilmiş bir yüz.`,
+ c:[{t:"Masadakiler seni çağırırsa otur",to:"meyhane_masa",fx:{y:2}},
+    {t:"Garsona sandalyeleri dizmekte yardım et",to:"meyhane_garson",fx:{y:1,d:1}},
+    {t:"Camdaki yüze bak, yürümeye devam et",to:"kitapci",fx:{k:1}}]},
+
+meyhane_masa:{t:"04:12",yer:"Meyhane",ttl:"On dokuz ev",art:"meyhane",au:{hum:.5},
+ x:`Davet, bir sandalyenin ayakla itilmesiyle geliyor.
+
+Masadakiler emekli bir öğretmen, bir kargo şoförü ve adını söylemeyen bir kadın. Bu şehirde kaç kez taşındıklarını sayıyorlar: kira, kentsel dönüşüm, bir ayrılık, bir deprem korkusu. Toplam on dokuz ev.
+
+"Her taşınmada bir kitap kaybettim," diyor öğretmen. "Şimdi kütüphanem kayıp kitaplardan ibaret."
+
+Kadeh kaldırıyorlar: gidenlere, kalanlara, gece yürüyenlere.`,
+ c:[{t:"Kitapçının sokağından geç",to:"kitapci",fx:{y:1}},
+    {t:"Sahile, ilk vapura yürü",to:"iskele",fx:{y:1}}]},
+
+meyhane_garson:{t:"04:10",yer:"Meyhane",ttl:"Vardiya sonu",art:"meyhane",au:{hum:.5},
+ x:`Garson genç, yüzünde iki vardiyanın yorgunluğu. Sandalyeleri birlikte diziyorsunuz, sessizce, bir ritim tutturarak.
+
+İşin sonunda sana bir bardak su veriyor ve ilk kez gülümsüyor. "Kimse yardım etmez," diyor. "Herkes müşteri."
+
+Sonra önlüğünü çıkarıp kapıyı kilitliyor ve seninle aynı yöne yürümeye başlıyor. Bir süre konuşmadan, yan yana.`,
+ c:[{t:"Birlikte kitapçının sokağından geçin",to:"kitapci",fx:{y:1}},
+    {t:"Birlikte sahile inin",to:"iskele",fx:{y:1,d:1}}]},
+
+kitapci:{t:"04:40",yer:"Kitapçı-kafe",ttl:"Kapalı kitapçı",art:"kitapci",au:{hum:.3},song:"acinin",
+ x:`Dar bir caddede, kepengi yarıya kadar inik bir kitapçı-kafe. Camın ardında raflar karanlıkta sıra sıra uyuyor; sırtlardaki harfleri seçemiyorsun ama orada olduklarını biliyorsun.
+
+Vitrinde, bir yığın ikinci el kitabın üstünde bir kedi kıvrılmış. Bir gözünü açıp sana bakıyor, sonra yeniden kapatıyor.
+
+Kapının camına elle yazılmış bir kâğıt: "Kitap bırakan da, alan da bizdendir."`,
+ c:[{t:"Camın buğusuna bir not yaz: 'Gece buradan geçtim.'",to:"iskele",fx:{h:1}},
+    {t:"Kediyle bir süre bakış",to:"iskele",fx:{k:1}},
+    {t:"Sabah açılınca geri gelmeye söz ver",to:"iskele",fx:{y:1,d:1}}]},
+
+iskele:{t:"05:20",yer:"İskele",ttl:"İlk vapur",art:"iskele",au:{hum:.3,water:.7,wind:.3,horn:1},song:"paydos",
+ x:`İskelede ilk vapuru bekleyenler: gece vardiyasından dönen hemşireler, temizlik işçileri, eli poşetli bir fırıncı çırağı, başını cama dayamış uyuyan bir öğrenci.
+
+Kimse konuşmuyor ama herkes birbirine yer açıyor.
+
+Ufuk çizgisi grinin bir tık açığına dönüyor. Martılar uyanıyor. Gişedeki memur camı açıp esniyor. Vapur uzaktan düdüğünü çalıyor.`,
+ c:[{t:"Vapura bin, kalabalığa karış",to:"son",fx:{y:1}},
+    {t:"Bankta otur, ceplerindekileri tek tek say",to:"son",fx:{h:2}},
+    {t:"Ayakta kal, güneşin doğuşunu karşıla",to:"son",fx:{d:2}},
+    {t:"Arkanı dön, yürümeye devam et",to:"son",fx:{k:2}}]}
+};
+
+const ENDS = {
+ y:{ttl:"Kalabalığa karışan",song:"sarilma",t:"05:47",
+  x:`Vapur iskeleye yanaşıyor ve herkes aynı anda ayağa kalkıyor. İçeride çay kokusu, buğulu camlar, uykulu yüzler.
+
+Yanına oturan kadın poşetinden bir simit çıkarıp ikiye bölüyor, yarısını sana uzatıyor. Tanımıyorsun. Tanıman gerekmiyor.
+
+Bütün gece şehrin kıyısında tek başına yürüdüğünü sanıyordun. Değilmiş. Birileri bütün gece seninle aynı anda uyanıktı.`,
+  v:"Gece boyunca kapılar çaldın, bardaklar tuttun, el salladın. Şehir seni yabancı saymadı."},
+ h:{ttl:"Şehrin arşivcisi",song:"uyan",t:"05:52",
+  x:`Güneş önce karşı kıyının pencerelerine vuruyor, sonra suya, en son sana.
+
+Ceplerin dolu: bir gecenin kırıntıları, birilerinin unuttukları, senin unutmak istemediklerin.
+
+Şehir her sabah üstüne yeni bir afiş yapıştırıyor. Ama altında ne olduğunu artık biliyorsun. Birinin bunu hatırlaması gerekiyordu. Bu gece o kişi sendin.`,
+  v:"Afişlerin altına, taşların arasına, yarım kalan notalara baktın. Gece sana emanetlerini bıraktı."},
+ d:{ttl:"Teslim olmayan",song:"olumsuzler",t:"05:49",
+  x:`Sabah geldi ve sen hâlâ ayaktasın.
+
+Gece boyunca hiçbir şey çözülmedi: kira aynı, haberler aynı, yorgunluk aynı. Ama artık bir duvarda bir cümle, bir çatıda bir ses, bir meydanda bir hatıra var.
+
+Teslim olmamak bazen yalnızca uyumamaktır. Bazen de sabah olunca yeniden yola çıkmak. Simitçinin tezgâhı açılıyor. Gün başlıyor ve sen ondan korkmuyorsun.`,
+  v:"Susmadın, kaçmadın, oturup bekledin. Gecenin en dik yokuşu sana boyun eğdi."},
+ k:{ttl:"Kaybolmayı bilen",song:"kaybolmam",t:"05:44",
+  x:`Vapura binmiyorsun. Eve de dönmüyorsun.
+
+Sahil boyunca, bilmediğin bir mahalleye doğru yürüyorsun, sokak adlarını okumadan. Telefonun sessiz, adres yok, plan yok.
+
+Bu gece kaybolmak bir kaçış değildi; şehri ilk kez haritasız görmekti. İlk ışıkta bir köşede durup nerede olduğunu bilmediğini fark ediyorsun. İlk kez, bu seni korkutmuyor.`,
+  v:"Haritayı bıraktın, kedileri ve suyu izledin. Şehir sana, kaybolanlara gösterdiği yüzünü gösterdi."}
+};
+const STAT_NAMES = {y:"Yakınlık",h:"Hafıza",d:"Direnç",k:"Kaybolma"};
+
+/* ---------- Durum ---------- */
+const KEY = "geceYuruyusu.v1", KEY_END = "geceYuruyusu.sonlar", KEY_SND = "geceYuruyusu.ses";
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const fresh = () => ({node:"baslangic",s:{y:0,h:0,d:0,k:0},items:[],word:"",route:[],last:null,end:null,started:Date.now()});
+let S = null;
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S ? JSON.parse(JSON.stringify(S)) : {});
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Kesik kâğıt başlıklar ---------- */
+const FONTS = ['Anton','"Abril Fatface"','"Archivo Black"','"Courier Prime"'];
+function rng(seed){let a=0;for(const ch of String(seed))a=(a*31+ch.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function ransom(el,text,seed){
+  const r=rng(seed||text);el.textContent="";
+  for(const ch of text){
+    const s=document.createElement("span");
+    if(ch===" "){s.className="sp";el.appendChild(s);continue}
+    const f=FONTS[Math.floor(r()*FONTS.length)], inv=r()<.32, red=r()<.08;
+    s.textContent=r()<.5?ch.toLocaleUpperCase("tr"):ch;
+    s.style.fontFamily=f;
+    s.style.background=red?"#d8261c":inv?"#0b0b0a":"#e8e6df";
+    s.style.color=red?"#fff":inv?"#e8e6df":"#111";
+    if(inv)s.style.boxShadow="inset 0 0 0 1px #e8e6df";
+    s.style.transform=`rotate(${(r()*8-4).toFixed(1)}deg) translateY(${(r()*4-2).toFixed(1)}px)`;
+    el.appendChild(s);
+  }
+}
+
+/* ---------- Kolaj çizimi ---------- */
+const art=$("art"), gr=$("grain");
+let artKind="kapak", artSeed="kapak";
+function sizeCanvas(c,scale=1){const b=c.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2)*scale;c.width=Math.max(1,Math.round(b.width*d));c.height=Math.max(1,Math.round(b.height*d));return d}
+function torn(x,ctx,X,Y,W,H,fill,r,rot=0){
+  ctx.save();ctx.translate(X+W/2,Y+H/2);ctx.rotate(rot);ctx.beginPath();
+  const j=Math.min(W,H)*.04+2, steps=14;
+  for(let i=0;i<=steps;i++)ctx.lineTo(-W/2+W*i/steps,-H/2+(r()-.5)*j);
+  for(let i=0;i<=steps;i++)ctx.lineTo(W/2+(r()-.5)*j,-H/2+H*i/steps);
+  for(let i=steps;i>=0;i--)ctx.lineTo(-W/2+W*i/steps,H/2+(r()-.5)*j);
+  for(let i=steps;i>=0;i--)ctx.lineTo(-W/2+(r()-.5)*j,-H/2+H*i/steps);
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.restore();
+}
+function halftone(ctx,X,Y,W,H,s,fn,col){ctx.fillStyle=col;for(let y=Y;y<Y+H;y+=s)for(let x=X+((y/s)%2?s/2:0);x<X+W;x+=s){const v=fn((x-X)/W,(y-Y)/H);if(v>0){ctx.beginPath();ctx.arc(x,y,s*.5*Math.min(1,v),0,7);ctx.fill()}}}
+function label(ctx,r,txt,X,Y,size,rot){
+  ctx.save();ctx.translate(X,Y);ctx.rotate(rot);ctx.font=`${size}px Anton, Impact, sans-serif`;
+  let x=0;for(const ch of txt){const w=ctx.measureText(ch).width+size*.18;const inv=r()<.3;
+    torn(0,ctx,x,-size*.95,w,size*1.15,inv?"#0b0b0a":"#e8e6df",r,(r()-.5)*.08);
+    ctx.fillStyle=inv?"#e8e6df":"#111";ctx.fillText(ch,x+size*.09,0);x+=w+2}
+  ctx.restore();
+}
+const P="#e8e6df",G1="#b9b6ae",G2="#6d6b66",G3="#2b2a27",RED="#d8261c";
+const KIND_WORD={kapak:"GECE",oda:"02:14",pencere:"IŞIK",merdiven:"ÇIKIŞ",sokak:"SOKAK",afis:"HAFIZA",kedi:"İZ",bufe:"ÇAY",pasaj:"KİLİT",tamirci:"SİNYAL",kopru:"SU",yokus:"YOKUŞ",cati:"ŞEHİR",meydan:"MEYDAN",yazi:"DUVAR",meyhane:"MASA",kitapci:"KİTAP",iskele:"VAPUR",safak:"SABAH"};
+function drawArt(){
+  const c=art, d=sizeCanvas(c), ctx=c.getContext("2d"), W=c.width, H=c.height, r=rng(artSeed);
+  ctx.fillStyle="#050505";ctx.fillRect(0,0,W,H);
+  // arka kâğıt parçaları
+  for(let i=0;i<7;i++)torn(0,ctx,r()*W-W*.1,r()*H-H*.1,W*(.2+r()*.4),H*(.15+r()*.4),[G3,"#1a1a18","#222120"][i%3],r,(r()-.5)*.5);
+  halftone(ctx,0,0,W,H,Math.max(6,W/90),(u,v)=>.9-v*1.1+(artKind==="safak"?.5-Math.abs(u-.5):0),"rgba(232,230,223,.12)");
+  ctx.lineCap="round";ctx.lineJoin="round";
+  const K=artKind, lw=Math.max(2,W/260);
+  ctx.strokeStyle=P;ctx.lineWidth=lw;
+  const ground=H*.78;
+  const bldgs=(n,top,col)=>{for(let i=0;i<n;i++){const bw=W/n*(.7+r()*.5),bx=i*W/n+(r()-.5)*W/n*.3,bh=H*(top+r()*.3);torn(0,ctx,bx,ground-bh,bw,bh,col,r);ctx.fillStyle="rgba(232,230,223,.75)";for(let k=0;k<5;k++)if(r()<.35)ctx.fillRect(bx+bw*(.15+r()*.6),ground-bh*(.2+r()*.7),bw*.08,bh*.06)}};
+  switch(K){
+  case "kapak": case "oda":{
+    torn(0,ctx,W*.28,H*.12,W*.44,H*.66,G2,r,-.03);
+    torn(0,ctx,W*.31,H*.16,W*.38,H*.58,"#070707",r,-.03);
+    ctx.strokeStyle=G1;ctx.lineWidth=lw*2;ctx.beginPath();ctx.moveTo(W*.5,H*.16);ctx.lineTo(W*.5,H*.74);ctx.moveTo(W*.31,H*.45);ctx.lineTo(W*.69,H*.45);ctx.stroke();
+    ctx.fillStyle=P;ctx.beginPath();ctx.arc(W*.6,H*.3,Math.min(W,H)*.06,0,7);ctx.fill();
+    torn(0,ctx,W*.05,H*.05,W*.18,H*.12,G2,r,.2);
+    break}
+  case "pencere":{
+    torn(0,ctx,W*.45,H*.05,W*.5,H*.9,G2,r,.02);
+    for(let y=0;y<4;y++)for(let x=0;x<3;x++){const lit=x===1&&y===1;torn(0,ctx,W*(.5+x*.15),H*(.12+y*.2),W*.1,H*.13,lit?"#f2ecd0":"#0c0c0c",r)}
+    ctx.strokeStyle=G1;ctx.lineWidth=lw;ctx.beginPath();let sx=W*.68,sy=H*.3;ctx.moveTo(sx,sy);for(let i=0;i<8;i++){sx+=(r()-.3)*W*.04;sy-=H*.03;ctx.quadraticCurveTo(sx+W*.02,sy+H*.01,sx,sy)}ctx.stroke();
+    torn(0,ctx,W*.04,H*.1,W*.3,H*.8,"#111",r,-.02);ctx.strokeStyle=P;ctx.lineWidth=lw*2;ctx.strokeRect(W*.06,H*.14,W*.26,H*.72);
+    break}
+  case "merdiven":{
+    ctx.strokeStyle=P;ctx.lineWidth=lw*2;ctx.beginPath();let x=W*.1,y=H*.9;ctx.moveTo(x,y);for(let i=0;i<8;i++){y-=H*.09;ctx.lineTo(x,y);x+=W*.09;ctx.lineTo(x,y)}ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W*.1,H*.75);ctx.lineTo(W*.82,H*.08);ctx.strokeStyle=G1;ctx.stroke();
+    ctx.fillStyle="#f2ecd0";ctx.beginPath();ctx.arc(W*.8,H*.15,Math.min(W,H)*.04,0,7);ctx.fill();
+    for(let i=0;i<3;i++)torn(0,ctx,W*(.05+i*.07),H*.08,W*.06,H*.1,G2,r,(r()-.5)*.2);
+    break}
+  case "sokak": case "kedi":{
+    bldgs(6,.35,"#151514");
+    ctx.strokeStyle=P;ctx.lineWidth=lw*2.2;ctx.beginPath();ctx.moveTo(W*.7,ground);ctx.lineTo(W*.7,H*.2);ctx.lineTo(W*.62,H*.2);ctx.stroke();
+    ctx.fillStyle="#f2ecd0";ctx.beginPath();ctx.moveTo(W*.58,H*.22);ctx.lineTo(W*.66,H*.22);ctx.lineTo(W*.62,H*.27);ctx.fill();
+    ctx.fillStyle="rgba(242,236,208,.08)";ctx.beginPath();ctx.moveTo(W*.62,H*.25);ctx.lineTo(W*.45,ground);ctx.lineTo(W*.8,ground);ctx.fill();
+    torn(0,ctx,0,ground,W,H-ground,"#0e0e0d",r);
+    ctx.strokeStyle="rgba(232,230,223,.35)";ctx.lineWidth=lw;for(let i=0;i<14;i++){const x=r()*W;ctx.beginPath();ctx.moveTo(x,ground+4);ctx.lineTo(x,ground+(H-ground)*(.3+r()*.6));ctx.stroke()}
+    if(K==="kedi"||r()<.9){const cx=W*(K==="kedi"?.35:.2),cy=ground-H*.02,s=Math.min(W,H)*(K==="kedi"?.14:.07);ctx.fillStyle=P;ctx.beginPath();ctx.ellipse(cx,cy-s*.4,s*.55,s*.4,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(cx+s*.45,cy-s*.85,s*.25,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(cx+s*.3,cy-s*1.0);ctx.lineTo(cx+s*.35,cy-s*1.25);ctx.lineTo(cx+s*.45,cy-s*1.05);ctx.moveTo(cx+s*.5,cy-s*1.05);ctx.lineTo(cx+s*.62,cy-s*1.25);ctx.lineTo(cx+s*.65,cy-s*.95);ctx.fill();ctx.strokeStyle=P;ctx.lineWidth=s*.1;ctx.beginPath();ctx.moveTo(cx-s*.5,cy-s*.4);ctx.quadraticCurveTo(cx-s*1.1,cy-s*.5,cx-s*.9,cy-s*1.2);ctx.stroke();ctx.fillStyle="#050505";ctx.beginPath();ctx.arc(cx+s*.52,cy-s*.88,s*.05,0,7);ctx.fill()}
+    break}
+  case "afis": case "yazi":{
+    torn(0,ctx,0,0,W,H,"#1a1917",r);
+    for(let i=0;i<9;i++){const w=W*(.2+r()*.3),h=H*(.25+r()*.4),x=r()*W*.8,y=r()*H*.6,rot=(r()-.5)*.3;torn(0,ctx,x,y,w,h,[P,G1,G2,"#d9d5c8"][i%4],r,rot);
+      ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(rot);ctx.fillStyle="rgba(10,10,10,.55)";for(let k=0;k<5;k++)ctx.fillRect(-w*.4,-h*.35+k*h*.14,w*(.3+r()*.5),h*.05);ctx.restore()}
+    if(K==="yazi"){ctx.strokeStyle="#050505";ctx.lineWidth=lw*1.6;ctx.beginPath();let x=W*.15,y=H*.6;ctx.moveTo(x,y);for(let i=0;i<22;i++){x+=W*.03;y=H*.6+(r()-.5)*H*.1;ctx.lineTo(x,y)}ctx.stroke()}
+    break}
+  case "bufe":{
+    bldgs(4,.3,"#121211");
+    torn(0,ctx,W*.3,H*.25,W*.4,H*.55,G2,r,.01);
+    torn(0,ctx,W*.34,H*.3,W*.32,H*.3,"#f2ecd0",r);
+    ctx.fillStyle="#2b2a27";for(let i=0;i<6;i++)ctx.fillRect(W*(.36+i*.05),H*.33,W*.03,H*.08);
+    ctx.strokeStyle="#111";ctx.lineWidth=lw;for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(W*(.42+i*.08),H*.5,Math.min(W,H)*.03,0,7);ctx.stroke()}
+    torn(0,ctx,0,ground,W,H-ground,"#0e0e0d",r);
+    break}
+  case "pasaj": case "tamirci":{
+    for(let i=0;i<5;i++){const x=W*(.02+i*.2);torn(0,ctx,x,H*.15,W*.17,H*.7,i===2?"#2d2c29":"#1b1a18",r);ctx.strokeStyle=G2;ctx.lineWidth=lw;for(let k=0;k<14;k++){ctx.beginPath();ctx.moveTo(x+4,H*.18+k*H*.047);ctx.lineTo(x+W*.17-4,H*.18+k*H*.047);ctx.stroke()}}
+    if(K==="tamirci"){torn(0,ctx,W*.25,H*.3,W*.5,H*.42,G1,r,-.02);ctx.fillStyle="#111";for(let y=0;y<6;y++)for(let x=0;x<9;x++){ctx.beginPath();ctx.arc(W*(.3+x*.025),H*(.38+y*.045),Math.min(W,H)*.006,0,7);ctx.fill()}ctx.strokeStyle="#111";ctx.lineWidth=lw*2;ctx.beginPath();ctx.arc(W*.63,H*.5,Math.min(W,H)*.08,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.63,H*.5);ctx.lineTo(W*.67,H*.45);ctx.stroke()}
+    else{ctx.strokeStyle=P;ctx.fillStyle=P;for(let i=0;i<16;i++){const x=W*(.45+(i%8)*.025),y=H*(.3+Math.floor(i/8)*.12);ctx.lineWidth=lw;ctx.beginPath();ctx.arc(x,y,Math.min(W,H)*.012,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y+4);ctx.lineTo(x,y+H*.06);ctx.stroke()}}
+    break}
+  case "kopru":{
+    torn(0,ctx,0,H*.55,W,H*.45,"#0a0a0a",r);
+    ctx.strokeStyle="rgba(232,230,223,.5)";ctx.lineWidth=lw;for(let i=0;i<26;i++){const y=H*(.6+r()*.38),x=r()*W;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+W*(.03+r()*.08),y);ctx.stroke()}
+    ctx.strokeStyle=P;ctx.lineWidth=lw*2.5;ctx.beginPath();ctx.moveTo(0,H*.5);ctx.lineTo(W,H*.5);ctx.stroke();
+    for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(W*(.1+i*.2),H*.5,W*.09,0,Math.PI);ctx.stroke()}
+    ctx.lineWidth=lw;for(let i=0;i<6;i++){const x=W*(.08+i*.16);ctx.beginPath();ctx.moveTo(x,H*.48);ctx.lineTo(x+W*.12,H*.12+r()*H*.1);ctx.stroke();ctx.beginPath();ctx.moveTo(x+W*.12,H*.14);ctx.lineTo(x+W*.12,H*.62+r()*H*.2);ctx.strokeStyle="rgba(232,230,223,.4)";ctx.stroke();ctx.strokeStyle=P}
+    break}
+  case "yokus":{
+    bldgs(5,.2,"#141413");
+    ctx.strokeStyle=P;ctx.lineWidth=lw*2;ctx.beginPath();let x=0,y=H*.95;ctx.moveTo(x,y);for(let i=0;i<12;i++){x+=W*.045;ctx.lineTo(x,y);y-=H*.065;ctx.lineTo(x,y)}ctx.stroke();
+    torn(0,ctx,W*.62,H*.08,W*.3,H*.5,G2,r,.02);ctx.fillStyle="#f2ecd0";ctx.fillRect(W*.7,H*.2,W*.07,H*.1);ctx.fillStyle="#0b0b0a";ctx.fillRect(W*.82,H*.32,W*.06,H*.18);
+    break}
+  case "cati":{
+    const sky=H*.62;
+    for(let i=0;i<4;i++){ctx.fillStyle="#1f1e1c";const x=W*(.1+i*.25),rr=W*.06;ctx.beginPath();ctx.arc(x,sky,rr,Math.PI,0);ctx.fill();ctx.fillRect(x+rr*1.3,sky-H*.3,W*.012,H*.3)}
+    bldgs(9,.08,"#121211");
+    ctx.strokeStyle=P;ctx.lineWidth=lw*1.6;for(let i=0;i<5;i++){const x=W*(.08+r()*.84),t=H*(.2+r()*.2);ctx.beginPath();ctx.moveTo(x,ground);ctx.lineTo(x,t);ctx.moveTo(x-W*.04,t+H*.03);ctx.lineTo(x+W*.04,t+H*.03);ctx.moveTo(x-W*.025,t+H*.08);ctx.lineTo(x+W*.025,t+H*.08);ctx.stroke()}
+    ctx.strokeStyle=G1;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(W*.3,H*.5);ctx.quadraticCurveTo(W*.5,H*.56,W*.7,H*.5);ctx.stroke();torn(0,ctx,W*.46,H*.53,W*.07,H*.12,P,r,.15);
+    torn(0,ctx,0,ground,W,H-ground,"#0e0e0d",r);
+    break}
+  case "meydan":{
+    torn(0,ctx,0,H*.55,W,H*.45,"#1c1b19",r);
+    ctx.strokeStyle="rgba(232,230,223,.35)";ctx.lineWidth=lw;for(let i=-6;i<=6;i++){ctx.beginPath();ctx.moveTo(W/2+i*W*.02,H*.55);ctx.lineTo(W/2+i*W*.2,H);ctx.stroke()}for(let i=0;i<6;i++){const y=H*(.58+i*i*.013);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+    torn(0,ctx,W*.46,H*.1,W*.08,H*.46,G1,r);torn(0,ctx,W*.42,H*.5,W*.16,H*.06,G2,r);
+    ctx.strokeStyle=P;ctx.lineWidth=lw*2;ctx.beginPath();ctx.moveTo(W*.15,H*.8);ctx.lineTo(W*.32,H*.8);ctx.moveTo(W*.17,H*.8);ctx.lineTo(W*.17,H*.86);ctx.moveTo(W*.3,H*.8);ctx.lineTo(W*.3,H*.86);ctx.moveTo(W*.15,H*.74);ctx.lineTo(W*.32,H*.74);ctx.stroke();
+    ctx.fillStyle="#4f7de0";ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(W*.86,H*.5,Math.min(W,H)*.05,0,7);ctx.fill();ctx.globalAlpha=1;
+    break}
+  case "meyhane":{
+    torn(0,ctx,W*.05,H*.1,W*.5,H*.5,"#f2ecd0",r,.01);torn(0,ctx,W*.07,H*.13,W*.46,H*.44,"#2a2925",r);
+    ctx.strokeStyle=P;ctx.lineWidth=lw*2;
+    for(let i=0;i<3;i++){const x=W*(.2+i*.25),y=H*.7;ctx.beginPath();ctx.moveTo(x-W*.08,y);ctx.lineTo(x+W*.08,y);ctx.moveTo(x-W*.06,y);ctx.lineTo(x-W*.06,H*.92);ctx.moveTo(x+W*.06,y);ctx.lineTo(x+W*.06,H*.92);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x-W*.04,y);ctx.lineTo(x-W*.04,y-H*.15);ctx.moveTo(x+W*.04,y);ctx.lineTo(x+W*.04,y-H*.15);ctx.moveTo(x-W*.045,y-H*.04);ctx.lineTo(x+W*.045,y-H*.04);ctx.stroke()}
+    ctx.strokeStyle=G1;ctx.lineWidth=lw;ctx.beginPath();ctx.arc(W*.78,H*.3,Math.min(W,H)*.09,0,7);ctx.stroke();ctx.beginPath();ctx.arc(W*.75,H*.28,3,0,7);ctx.arc(W*.81,H*.28,3,0,7);ctx.stroke();ctx.beginPath();ctx.arc(W*.78,H*.32,Math.min(W,H)*.04,.2,Math.PI-.2);ctx.stroke();
+    break}
+  case "kitapci":{
+    torn(0,ctx,W*.08,H*.08,W*.84,H*.78,G2,r);torn(0,ctx,W*.12,H*.14,W*.76,H*.62,"#0d0d0c",r);
+    for(let s=0;s<3;s++){let x=W*.14;const y=H*(.18+s*.2);while(x<W*.84){const w=W*(.012+r()*.02),h=H*(.1+r()*.06);ctx.fillStyle=[G1,G2,P,"#8f8b82",RED][r()<.05?4:Math.floor(r()*4)];ctx.fillRect(x,y+H*.17-h,w,h);x+=w+2}}
+    torn(0,ctx,W*.08,H*.6,W*.84,H*.12,G2,r);torn(0,ctx,W*.08,H*.86,W*.84,H*.1,"#1a1917",r);
+    for(let i=0;i<5;i++){ctx.strokeStyle=G1;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(W*.1,H*(.87+i*.02));ctx.lineTo(W*.9,H*(.87+i*.02));ctx.stroke()}
+    {const cx=W*.55,cy=H*.6,s=Math.min(W,H)*.1;ctx.fillStyle=P;ctx.beginPath();ctx.ellipse(cx,cy-s*.3,s*.8,s*.35,0,Math.PI,0);ctx.fill();ctx.beginPath();ctx.arc(cx+s*.65,cy-s*.35,s*.25,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(cx+s*.5,cy-s*.5);ctx.lineTo(cx+s*.55,cy-s*.78);ctx.lineTo(cx+s*.67,cy-s*.58);ctx.moveTo(cx+s*.72,cy-s*.58);ctx.lineTo(cx+s*.85,cy-s*.78);ctx.lineTo(cx+s*.88,cy-s*.45);ctx.fill();ctx.fillStyle="#111";ctx.fillRect(cx+s*.58,cy-s*.4,s*.1,s*.03)}
+    break}
+  case "iskele": case "safak":{
+    const hz=H*.58;
+    if(K==="safak"){const g=ctx.createLinearGradient(0,0,0,hz);g.addColorStop(0,"#111");g.addColorStop(1,"#6d6b66");ctx.fillStyle=g;ctx.fillRect(0,0,W,hz);torn(0,ctx,W*.38,hz-H*.16,W*.24,H*.32,"#f2ecd0",r)}
+    else{ctx.fillStyle="#141413";ctx.fillRect(0,0,W,hz)}
+    torn(0,ctx,0,hz,W,H-hz,"#060606",r);
+    ctx.strokeStyle="rgba(232,230,223,.45)";ctx.lineWidth=lw;for(let i=0;i<22;i++){const y=hz+r()*(H-hz),x=r()*W;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+W*.06,y);ctx.stroke()}
+    ctx.fillStyle=P;const fx=W*(K==="safak"?.15:.55),fy=hz;ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+W*.3,fy);ctx.lineTo(fx+W*.27,fy+H*.05);ctx.lineTo(fx+W*.03,fy+H*.05);ctx.fill();torn(0,ctx,fx+W*.06,fy-H*.08,W*.18,H*.08,G1,r);torn(0,ctx,fx+W*.13,fy-H*.16,W*.03,H*.08,RED,r);
+    ctx.strokeStyle=P;ctx.lineWidth=lw*2;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(W*(.04+i*.07),hz-H*.05);ctx.lineTo(W*(.04+i*.07),H);ctx.stroke()}ctx.beginPath();ctx.moveTo(0,hz-H*.05);ctx.lineTo(W*.3,hz-H*.05);ctx.stroke();
+    ctx.lineWidth=lw;for(let i=0;i<4;i++){const x=W*(.5+r()*.45),y=H*(.1+r()*.3),s=W*.02;ctx.beginPath();ctx.moveTo(x-s,y);ctx.quadraticCurveTo(x-s/2,y-s*.6,x,y);ctx.quadraticCurveTo(x+s/2,y-s*.6,x+s,y);ctx.stroke()}
+    break}
+  }
+  // kırmızı bant
+  torn(0,ctx,W*(.05+r()*.6),H*(.05+r()*.8),W*.2,H*.045,RED,r,(r()-.5)*.6);
+  label(ctx,r,KIND_WORD[K]||"GECE",W*.04,H*.93,Math.max(18,Math.min(W,H)*.1),(r()-.5)*.08);
+}
+
+/* ---------- Gren ve yağmur ---------- */
+let rainVis=0, grainRaf=0, lastG=0;
+const gctx=gr.getContext("2d");
+let drops=[];
+function grainLoop(t){
+  grainRaf=requestAnimationFrame(grainLoop);
+  if(t-lastG<70)return;lastG=t;
+  const W=gr.width,H=gr.height;if(!W)return;
+  const id=gctx.createImageData(W,H),a=id.data;
+  for(let i=0;i<a.length;i+=4){const v=Math.random()*255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=Math.random()<.5?22:0}
+  gctx.putImageData(id,0,0);
+  if(rainVis>0){
+    const n=Math.round(rainVis*60);
+    while(drops.length<n)drops.push({x:Math.random()*W,y:Math.random()*H,l:4+Math.random()*10,v:6+Math.random()*8});
+    drops.length=n;gctx.strokeStyle="rgba(255,255,255,.55)";gctx.lineWidth=1;gctx.beginPath();
+    for(const d of drops){gctx.moveTo(d.x,d.y);gctx.lineTo(d.x-1.5,d.y+d.l);d.y+=d.v;d.x-=1.2;if(d.y>H){d.y=-10;d.x=Math.random()*W}}
+    gctx.stroke();
+  }
+  // vinyet ve sızan ışık
+  if(Math.random()<.04){gctx.fillStyle="rgba(255,255,255,.06)";gctx.fillRect(0,0,W,H)}
+}
+function sizeGrain(){const b=gr.getBoundingClientRect();gr.width=Math.max(1,Math.round(b.width/2.2));gr.height=Math.max(1,Math.round(b.height/2.2));gr.style.imageRendering="pixelated"}
+function startGrain(){cancelAnimationFrame(grainRaf);sizeGrain();if(reduce){grainLoop(1000);cancelAnimationFrame(grainRaf)}else grainRaf=requestAnimationFrame(grainLoop)}
+
+/* ---------- Ortam sesi (dosyasız, Web Audio) ---------- */
+const A={ctx:null,on:false,nodes:{},target:{hum:.3,rain:0,wind:0,water:0},dropT:0,duck:1};
+function noiseBuf(ac,type){const len=ac.sampleRate*4,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(type==="brown"){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w}return b}
+function audioInit(){
+  if(A.ctx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const ac=new AC();A.ctx=ac;
+  const master=ac.createGain();master.gain.value=0;master.connect(ac.destination);A.nodes.master=master;
+  const white=noiseBuf(ac,"white"),brown=noiseBuf(ac,"brown");
+  const src=(buf)=>{const s=ac.createBufferSource();s.buffer=buf;s.loop=true;s.start();return s};
+  // şehir uğultusu
+  const hum=ac.createGain();hum.gain.value=0;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=260;src(brown).connect(lp).connect(hum).connect(master);
+  for(const f of [55,82.4]){const o=ac.createOscillator();o.frequency.value=f;const g=ac.createGain();g.gain.value=.018;const l=ac.createOscillator();l.frequency.value=.07+Math.random()*.05;const lg=ac.createGain();lg.gain.value=.012;l.connect(lg).connect(g.gain);l.start();o.connect(g).connect(hum);o.start()}
+  A.nodes.hum=hum;
+  // yağmur
+  const rain=ac.createGain();rain.gain.value=0;const hp=ac.createBiquadFilter();hp.type="highpass";hp.frequency.value=900;const bp=ac.createBiquadFilter();bp.type="lowpass";bp.frequency.value=7000;src(white).connect(hp).connect(bp).connect(rain).connect(master);A.nodes.rain=rain;
+  // rüzgâr
+  const wind=ac.createGain();wind.gain.value=0;const wf=ac.createBiquadFilter();wf.type="bandpass";wf.frequency.value=500;wf.Q.value=.8;const wl=ac.createOscillator();wl.frequency.value=.11;const wlg=ac.createGain();wlg.gain.value=320;wl.connect(wlg).connect(wf.frequency);wl.start();src(white).connect(wf).connect(wind).connect(master);A.nodes.wind=wind;
+  // su şıpırtısı
+  const water=ac.createGain();water.gain.value=0;const wtf=ac.createBiquadFilter();wtf.type="lowpass";wtf.frequency.value=420;const wtl=ac.createOscillator();wtl.frequency.value=.23;const wtlg=ac.createGain();wtlg.gain.value=.5;const wtamp=ac.createGain();wtamp.gain.value=.6;wtl.connect(wtlg).connect(wtamp.gain);wtl.start();src(brown).connect(wtf).connect(wtamp).connect(water).connect(master);A.nodes.water=water;
+  A.white=white;
+  setInterval(dropTick,60);
+}
+function dropTick(){
+  const ac=A.ctx;if(!ac||!A.on||A.target.rain<=0)return;
+  if(Math.random()>A.target.rain*.5)return;
+  const t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.white;const f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=1800+Math.random()*4000;f.Q.value=6;const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18*A.target.rain,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.05+Math.random()*.05);s.connect(f).connect(g).connect(A.nodes.master);s.start(t,Math.random()*3,.12);
+}
+function horn(){
+  const ac=A.ctx;if(!ac||!A.on)return;const t=ac.currentTime+1.2;
+  const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.6);g.gain.setValueAtTime(.12,t+2.4);g.gain.exponentialRampToValueAtTime(.0001,t+4);
+  const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=380;
+  for(const fr of [98,146.8]){const o=ac.createOscillator();o.type="sawtooth";o.frequency.value=fr;o.connect(f);o.start(t);o.stop(t+4.2)}
+  f.connect(g).connect(A.nodes.master);
+}
+function applyAudio(au,ramp=2.5){
+  A.target={hum:au?.hum??.3,rain:au?.rain??0,wind:au?.wind??0,water:au?.water??0};
+  rainVis=A.target.rain;
+  const ac=A.ctx;if(!ac)return;const t=ac.currentTime;
+  const set=(n,v)=>{const p=A.nodes[n].gain;p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(v,t+ramp)};
+  set("hum",A.target.hum*.9);set("rain",A.target.rain*.22);set("wind",A.target.wind*.35);set("water",A.target.water*.7);
+  if(au?.horn)horn();
+}
+function setMaster(){const ac=A.ctx;if(!ac)return;const p=A.nodes.master.gain,t=ac.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(A.on?.9*A.duck:0,t+.8)}
+function soundToggle(force){
+  audioInit();if(!A.ctx){msgSound("Bu tarayıcı ses üretemiyor");return}
+  A.on=force??!A.on;A.ctx.resume?.().catch(()=>{});
+  setMaster();store.set(KEY_SND,A.on);
+  $("bSound").textContent=A.on?"Ses: açık":"Ses: kapalı";$("bSound").setAttribute("aria-pressed",String(A.on));
+}
+function msgSound(t){$("bSound").textContent=t}
+
+/* ---------- Oynatma ---------- */
+let typing=null;
+function show(id){for(const s of ["cover","play","report"])$(s).classList.toggle("hide",s!==id)}
+function has(item){return S.items.includes(item)}
+function typeText(el,text,done){
+  clearInterval(typing);el.textContent="";
+  if(reduce){el.textContent=text;done();return}
+  let i=0;const cur=document.createElement("span");cur.className="cur";cur.innerHTML="&nbsp;";
+  const node=document.createTextNode("");el.append(node,cur);
+  const finish=()=>{clearInterval(typing);typing=null;node.data=text;cur.remove();el.onclick=null;done()};
+  el.onclick=finish;
+  typing=setInterval(()=>{i+=2;node.data=text.slice(0,i);if(i>=text.length)finish()},34);
+  return finish;
+}
+function songHTML(key){
+  const s=SONGS[key];if(!s)return"";
+  const url="https://open.spotify.com/track/"+s.id;
+  const canEmbed=window.top===window.self;
+  return `<div class="song"><span class="sx">Bu sahnenin şarkısı: <strong>Peyk · ${s.t}</strong> (${s.al})</span>
+    <a href="${url}" target="_blank" rel="noopener">Spotify'da aç</a>${canEmbed?`<button type="button" data-emb="${s.id}">Burada çal</button>`:""}</div>`;
+}
+function bindSong(box){
+  box.querySelector("[data-emb]")?.addEventListener("click",e=>{
+    const id=e.currentTarget.dataset.emb,f=document.createElement("iframe");
+    f.src=`https://open.spotify.com/embed/track/${id}?theme=0`;f.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";f.loading="lazy";f.title="Spotify oynatıcı";
+    e.currentTarget.replaceWith(f);A.duck=.35;setMaster();
+  });
+}
+function go(id,fromChoice){
+  if(id==="son"){finish();return}
+  if(!N[id]){S=fresh();id="baslangic"}
+  const n=N[id];
+  S.node=id;
+  if(S.route[S.route.length-1]!==n.yer)S.route.push(n.yer);
+  store.set(KEY,S);
+  show("play");
+  artKind=n.art;artSeed=id;drawArt();
+  A.duck=1;setMaster();applyAudio(n.au);
+  $("clk").textContent=n.t;$("yer").textContent=n.yer;
+  ransom($("ttl"),n.ttl,id);
+  const ch=$("choices");ch.innerHTML="";
+  $("songBox").innerHTML="";
+  $("bag").textContent="";
+  if(fromChoice)window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  typeText($("txt"),n.x,()=>renderChoices(n));
+}
+function renderChoices(n){
+  const ch=$("choices");ch.innerHTML="";
+  const list=n.c.filter(c=>!c.req||has(c.req));
+  list.forEach((c,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="ch";b.dataset.n=String(i+1);
+    b.textContent=c.t;
+    if(c.req){const sm=document.createElement("small");sm.textContent="Cebindeki anahtarla";b.appendChild(sm)}
+    b.addEventListener("click",()=>choose(c));
+    ch.appendChild(b);
+  });
+  $("bag").innerHTML=S.items.length?`Cebinde: <b>${S.items.map(esc).join(", ")}</b>`:"";
+  const sb=$("songBox");sb.innerHTML=songHTML(n.song);bindSong(sb);
+}
+function choose(c){
+  for(const k in c.fx||{})S.s[k]+=c.fx[k];
+  if(c.item&&!has(c.item))S.items.push(c.item);
+  if(c.word)S.word=c.word;
+  S.last=c.fx||{};
+  go(c.to,true);
+}
+function endingKey(){
+  const s=S.s,m=Math.max(s.y,s.h,s.d,s.k),cand=["y","h","d","k"].filter(k=>s[k]===m);
+  const lastKeys=Object.keys(S.last||{}).sort((a,b)=>(S.last[b]-S.last[a]));
+  return lastKeys.find(k=>cand.includes(k))||cand[0];
+}
+function finish(){
+  const k=endingKey();S.end=k;S.node="son";
+  if(S.route[S.route.length-1]!=="Şafak")S.route.push("Şafak");
+  store.set(KEY,S);
+  const found=store.get(KEY_END)||[];if(!found.includes(k)){found.push(k);store.set(KEY_END,found)}
+  const e=ENDS[k];
+  show("report");artKind="safak";artSeed="safak"+k;drawArt();
+  A.duck=1;setMaster();applyAudio({hum:.25,water:.5,wind:.2});
+  $("rclk").textContent=e.t;ransom($("rttl"),e.ttl,"son"+k);
+  $("rsong").innerHTML=songHTML(e.song);bindSong($("rsong"));
+  $("msg").textContent="";
+  const rt=$("rtxt");
+  typeText(rt,e.x,()=>{});
+  window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  makeCard().then(url=>{$("rimg").src=url}).catch(()=>{});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* ---------- Gece Raporu kartı (1080x1920) ---------- */
+function todayTR(){return new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}
+function wrap(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line="",yy=y;for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}if(line){ctx.fillText(line,x,yy);yy+=lh}return yy}
+async function makeCard(){
+  try{await Promise.all(["48px Anton","40px 'Courier Prime'","bold 40px 'Courier Prime'","40px 'Abril Fatface'","40px 'Archivo Black'"].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");
+  const k=S.end,e=ENDS[k],r=rng("kart"+k+S.route.join());
+  ctx.fillStyle="#050505";ctx.fillRect(0,0,W,H);
+  for(let i=0;i<10;i++)torn(0,ctx,r()*W-100,r()*H-100,300+r()*500,200+r()*500,["#141413","#1c1b19","#222120"][i%3],r,(r()-.5)*.5);
+  halftone(ctx,0,0,W,520,16,(u,v)=>.8-v,"rgba(232,230,223,.14)");
+  // başlık
+  label(ctx,r,"GECE",70,190,130,-.03);
+  label(ctx,r,"RAPORU",230,340,130,.02);
+  torn(0,ctx,640,90,340,54,RED,r,.06);
+  ctx.fillStyle="#fff";ctx.font="bold 30px 'Courier Prime'";ctx.save();ctx.translate(810,118);ctx.rotate(.06);ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(todayTR(),0,0);ctx.restore();
+  // kâğıt panel
+  torn(0,ctx,60,420,960,1260,P,r,-.008);
+  ctx.fillStyle="#111";ctx.textBaseline="alphabetic";
+  ctx.font="30px 'Courier Prime'";ctx.fillText(`Çıkış 02:14  ·  Varış ${e.t}`,110,500);
+  ctx.font="84px Anton";ctx.fillText(e.ttl.toLocaleUpperCase("tr"),110,610);
+  ctx.font="32px 'Courier Prime'";let y=wrap(ctx,e.v,110,680,860,44)+20;
+  // barlar
+  const mx=Math.max(1,...Object.values(S.s));
+  for(const key of ["y","h","d","k"]){
+    ctx.font="bold 28px 'Courier Prime'";ctx.fillStyle="#111";ctx.fillText(STAT_NAMES[key],110,y+28);
+    ctx.fillStyle="#cfccc3";ctx.fillRect(360,y+6,600,26);
+    ctx.fillStyle=key===k?RED:"#111";ctx.fillRect(360,y+6,600*(S.s[key]/mx),26);
+    y+=52;
+  }
+  y+=24;
+  ctx.fillStyle="#111";ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Güzergâh",110,y);y+=42;
+  ctx.font="30px 'Courier Prime'";y=wrap(ctx,S.route.join(" → "),110,y,860,42)+16;
+  if(S.items.length){ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Cebinde kalanlar",110,y);y+=42;ctx.font="30px 'Courier Prime'";y=wrap(ctx,S.items.join(", "),110,y,860,42)+16}
+  if(S.word){ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Duvara yazdığın",110,y);y+=46;ctx.font="italic 40px 'Courier Prime'";ctx.fillText("“"+S.word+"”",110,y);y+=58}
+  const so=SONGS[e.song];
+  ctx.font="bold 28px 'Courier Prime'";ctx.fillText("Gecenin şarkısı",110,y);y+=42;ctx.font="30px 'Courier Prime'";y=wrap(ctx,`Peyk · ${so.t} (${so.al})`,110,y,860,42);
+  // alt bilgi
+  ctx.fillStyle="#e8e6df";ctx.font="30px 'Courier Prime'";ctx.textAlign="center";
+  ctx.fillText("İrfan Alış'ın anısına · Peyk'e saygıyla",W/2,1770);
+  ctx.font="40px Anton";ctx.fillText("NORAJANS26A",W/2,1830);
+  ctx.font="26px 'Courier Prime'";ctx.fillStyle="#9c9a93";ctx.fillText("Sabah olunca bir kitapçıya uğra · Nora Kitap Evi, İstanbul",W/2,1878);
+  ctx.textAlign="start";
+  // gren
+  const id=ctx.getImageData(0,0,W,H),a=id.data;for(let i=0;i<a.length;i+=4){const n=(Math.random()-.5)*28;a[i]+=n;a[i+1]+=n;a[i+2]+=n}ctx.putImageData(id,0,0);
+  const blob=await new Promise(res=>c.toBlob(res,"image/png"));
+  cardBlob=blob;
+  return URL.createObjectURL(blob);
+}
+let cardBlob=null;
+function reportText(){
+  const e=ENDS[S.end],so=SONGS[e.song];
+  return `GECE RAPORU · ${todayTR()}
+Çıkış 02:14 · Varış ${e.t}
+${e.ttl}
+${e.v}
+Güzergâh: ${S.route.join(" → ")}${S.items.length?`\nCebinde kalanlar: ${S.items.join(", ")}`:""}${S.word?`\nDuvara yazdığın: "${S.word}"`:""}
+Gecenin şarkısı: Peyk · ${so.t}
+İrfan Alış'ın anısına · Peyk'e saygıyla
+Norajans26A · Nora Kitap Evi, İstanbul`;
+}
+let dl=null;
+window.claude?.use?.("downloads").then(x=>{dl=x}).catch(()=>{});
+async function saveCard(){
+  const m=$("msg");
+  if(!cardBlob){m.textContent="Kart hazırlanıyor, bir saniye sonra yeniden dene.";return}
+  const name=`gece-raporu-${new Date().toLocaleDateString("sv")}.png`;
+  if(dl){
+    try{await dl.save({filename:name,data:cardBlob});m.textContent="Kart kaydedildi.";}
+    catch(err){m.textContent=err?.code==="declined"?"Kaydetme iptal edildi.":"Kaydedilemedi. Kartın üstüne basılı tutup görseli kaydedebilirsin."}
+    return;
+  }
+  if(window.top===window.self){const a=document.createElement("a");a.href=URL.createObjectURL(cardBlob);a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent="Kart indirildi.";return}
+  m.textContent="Burada indirme yok. Kartın üstüne basılı tutup görseli kaydedebilirsin.";
+}
+async function copyReport(){
+  try{await navigator.clipboard.writeText(reportText());$("msg").textContent="Rapor kopyalandı."}
+  catch(e){$("msg").textContent="Kopyalanamadı."}
+}
+
+/* ---------- Kapak ---------- */
+function renderCover(){
+  show("cover");artKind="kapak";artSeed="kapak";drawArt();applyAudio({hum:.3,rain:.35});
+  ransom($("coverTitle"),"Gece Yürüyüşü","kapak");
+  const saved=store.get(KEY);
+  $("bCont").classList.toggle("hide",!(saved&&saved.node&&saved.node!=="son"&&N[saved.node]));
+  const found=store.get(KEY_END)||[];
+  $("endLog").innerHTML=found.length?["y","h","d","k"].map(k=>`<span class="${found.includes(k)?"on":""}">${found.includes(k)?esc(ENDS[k].ttl):"? ? ?"}</span>`).join("")+`<span>${found.length}/4 son</span>`:"";
+}
+
+/* ---------- Başlat ---------- */
+function start(d){
+  $("bStart").addEventListener("click",()=>{S=fresh();if(!A.ctx)soundToggle(true);go("baslangic",true)});
+  $("bCont").addEventListener("click",()=>{S=store.get(KEY)||fresh();S.s??={y:0,h:0,d:0,k:0};S.items??=[];S.route??=[];if(!A.ctx)soundToggle(true);go(S.node,true)});
+  $("bSound").addEventListener("click",()=>soundToggle());
+  $("bHome").addEventListener("click",()=>{clearInterval(typing);renderCover()});
+  $("bAgain").addEventListener("click",()=>{S=fresh();go("baslangic",true)});
+  $("bSave").addEventListener("click",saveCard);
+  $("bCopy").addEventListener("click",copyReport);
+  addEventListener("keydown",e=>{if(/^[1-4]$/.test(e.key)&&!$("play").classList.contains("hide")){const b=$("choices").children[+e.key-1];b?.click()}});
+  let rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{drawArt();sizeGrain()},120)});ro.observe($("stage"));
+  document.fonts?.ready?.then(()=>drawArt());
+  startGrain();
+  if(d&&d.node&&(N[d.node]||d.node==="son")){S=d;if(d.node==="son"&&d.end)finish();else go(d.node)}
+  else renderCover();
+  if(window.top===window.self&&"serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+const h2=window.claude?.hot;
+h2?.ready?h2.ready(start):start(h2?.data??{});
+}
+</script>
+</body>
+</html>
