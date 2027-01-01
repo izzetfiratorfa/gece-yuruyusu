@@ -1,0 +1,296 @@
+{
+ "surum": 1,
+ "baslik": "İrfan Alış — Bir Sesin İzinde",
+ "giris": "Bu bölüm bir anma sayfası değil, küçük bir arşiv. Burada yalnızca kaynağı gösterilebilen bilgiler var; kaynağı olmayan bir şey yazılmadı. Fotoğraf ve şarkı sözü yok. Köşeli numaralar aşağıdaki kaynaklara götürür.",
+ "kaynaklar": {
+  "bianet": {
+   "ad": "bianet English: İrfan Alış, lead singer of Peyk band and rights advocate, dies at 53 (5 Kasım 2024)",
+   "url": "https://bianet.org/haber/irfan-alis-lead-singer-of-peyk-band-and-rights-advocate-dies-at-53-301434"
+  },
+  "sol2024": {
+   "ad": "soL Haber: Peyk grubunun solisti İrfan Alış yaşamını yitirdi (5 Kasım 2024)",
+   "url": "https://haber.sol.org.tr/haber/peyk-grubunun-solisti-irfan-alis-yasamini-yitirdi-395950"
+  },
+  "trt": {
+   "ad": "Türkiye Rock Tarihi: İrfan Alış (1971–2024)",
+   "url": "https://www.turkiyerocktarihi.com/irfan-alis-1971-2024/"
+  },
+  "birgun": {
+   "ad": "BirGün: Gerçek gündem sokaktır (21 Mart 2021)",
+   "url": "https://www.birgun.net/makale/gercek-gundem-sokaktir-338320"
+  },
+  "olta2020": {
+   "ad": "soL Haber: İrfan Alış ile Olta dayanışma albümü üzerine söyleşi (23 Ağustos 2020)",
+   "url": "https://haber.sol.org.tr/haber/irfan-alis-ile-olta-dayanisma-albumu-uzerine-soylesi-12710"
+  },
+  "olta2": {
+   "ad": "soL Haber: Olta 2 yayında (4 Eylül 2020)",
+   "url": "https://haber.sol.org.tr/haber/olta-2-yayinda-13683"
+  },
+  "oltabc": {
+   "ad": "Olta Dayanışma, Bandcamp",
+   "url": "https://olta.bandcamp.com/"
+  },
+  "sol2022": {
+   "ad": "soL Haber: “İnsanların umudunu yeşertecek, mücadeleyi büyütecek enstrümanlara ihtiyacımız var” (25 Aralık 2022)",
+   "url": "https://haber.sol.org.tr/haber/insanlarin-umudunu-yesertecek-mucadeleyi-buyutecek-enstrumanlara-ihtiyacimiz-var-360018"
+  },
+  "hamiyet": {
+   "ad": "soL Haber: Peyk müzikali: ‘Hamiyet, yok olan bütün kadınların hikayesi’ (9 Ocak 2024)",
+   "url": "https://haber.sol.org.tr/haber/peyk-muzikali-hamiyet-yok-olan-butun-kadinlarin-hikayesi-388907"
+  },
+  "spotify": {
+   "ad": "Spotify: Peyk",
+   "url": "https://open.spotify.com/artist/6gPaETmwMTVwGdrd5eIiog"
+  }
+ },
+ "bolumler": [
+  {
+   "id": "yasam",
+   "baslik": "Yaşamı",
+   "paragraflar": [
+    {
+     "x": "İrfan Alış, Peyk'in kurucularından ve solistiydi. Türkiye Rock Tarihi sitesi doğum yılını 1971 olarak veriyor.",
+     "k": [
+      "trt",
+      "bianet"
+     ]
+    },
+    {
+     "x": "Kendini emekli bir esnaf ve şarkı yazarı olarak tanımlıyordu. Garsonluktan dönercilik ve elektrikçiliğe, tekstil toptancılığına kadar on beş kadar iş yaptığını anlatmıştı.",
+     "k": [
+      "bianet"
+     ]
+    },
+    {
+     "x": "Müzisyenlerin hakları, özellikle telif konusu üzerine konuştu; müzisyenler arasında dayanışmayı ve bağımsız üretimi savundu. Gezi direnişini destekledi; çevre ve insan hakları mücadelelerinin yanında durdu.",
+     "k": [
+      "bianet"
+     ]
+    },
+    {
+     "x": "5 Kasım 2024'te, 53 yaşında hayatını kaybettiği Peyk'in sosyal medya duyurusuyla bildirildi.",
+     "k": [
+      "bianet",
+      "sol2024"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peyk",
+   "baslik": "Peyk'in kuruluşu",
+   "paragraflar": [
+    {
+     "x": "Peyk 1991'de kuruldu. İrfan Alış ile gitarist Serdal Ersoy İstanbul Üniversitesi kampüsünde tanışmıştı. Davulda Ertan Çalışkan ile keman ve klavyede Özgür Ulusoy 1995'te, basta Barış Tokgöz 2006'da gruba katıldı.",
+     "k": [
+      "trt",
+      "bianet"
+     ]
+    },
+    {
+     "x": "BirGün'ün 2021'deki yazısı, grubun müziğinin Bakırköy'de bir dairede başladığını anlatıyor.",
+     "k": [
+      "birgun"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diskografi",
+   "baslik": "Diskografi",
+   "paragraflar": [
+    {
+     "x": "Aşağıdaki liste Spotify kataloğunda Peyk adıyla yer alan yayınlardır; albüm mü tekli mi olduğunu ve yayın yıllarını bu kataloktan doğrulayamadığım için yazmadım. 2017 tarihli Peyk albümü soL Haber'in haberine dayanıyor.",
+     "k": [
+      "spotify",
+      "sol2024"
+     ]
+    }
+   ],
+   "liste": [
+    {
+     "ad": "Peyk (2017)",
+     "url": "https://open.spotify.com/album/7at8gBNpZgxvSxW4saRXYw"
+    },
+    {
+     "ad": "Teslim Olma",
+     "url": "https://open.spotify.com/album/5EznF6R04gSZtwXKZnFZH7"
+    },
+    {
+     "ad": "Suluşaka",
+     "url": "https://open.spotify.com/album/1w0yVuxBLrepX4dhR3ArpP"
+    },
+    {
+     "ad": "Lay Lay Lom",
+     "url": "https://open.spotify.com/album/0JgVS81ll8B5QnyZ88MuuD"
+    },
+    {
+     "ad": "İçimdeki İz",
+     "url": "https://open.spotify.com/album/1pZDinakBCRoIAgDYHniRj"
+    },
+    {
+     "ad": "Halim Yok",
+     "url": "https://open.spotify.com/album/1df2LILuQC5TsAe1xELk9B"
+    },
+    {
+     "ad": "Paydos",
+     "url": "https://open.spotify.com/album/1gt9EHzZkzyiYEE39IETJK"
+    },
+    {
+     "ad": "Sarılma",
+     "url": "https://open.spotify.com/album/3n0vPDaX7jYrDLHpfpQ8oq"
+    },
+    {
+     "ad": "Köleler ve Kilitler",
+     "url": "https://open.spotify.com/album/2DQPGK3p5y6u5ANYJc9VrT"
+    },
+    {
+     "ad": "Kaybolmam Lazım",
+     "url": "https://open.spotify.com/album/3qxAfyec3rQdKWpTCNs87J"
+    },
+    {
+     "ad": "Kahır (Hamiyet Müzikali Şarkıları)",
+     "url": "https://open.spotify.com/album/28xV9tsd2SZo5cmOsCsZ0e"
+    },
+    {
+     "ad": "Kocaman Sıfır (Metin Önderoğlu ile)",
+     "url": "https://open.spotify.com/album/7tNGFQ9GwUihontnGPyRcH"
+    },
+    {
+     "ad": "Derdini Bul (Yasin Soyöz ile)",
+     "url": "https://open.spotify.com/album/28JetNMXI5nk8p7aTnfdMx"
+    },
+    {
+     "ad": "deli",
+     "url": "https://open.spotify.com/album/3p13RXlIXRLd4k7woQoljV"
+    },
+    {
+     "ad": "You Betcha",
+     "url": "https://open.spotify.com/album/5gWBfNtPGirvL5rLY3iu0o"
+    }
+   ]
+  },
+  {
+   "id": "sarkilar",
+   "baslik": "Bu oyundaki şarkılar",
+   "paragraflar": [
+    {
+     "x": "Gece Yürüyüşü'nün sahnelerine eşlik eden on üç şarkı Spotify kataloğundan doğrulandı ve yalnızca Spotify'ın kendi oynatıcısıyla çalar. Sözler ve ses dosyaları bu sayfada yok.",
+     "k": [
+      "spotify"
+     ]
+    },
+    {
+     "x": "Bianet'e göre İrfan Alış “Kaybolmam Lazım”ı ilk solo şarkısı olarak duyurmuştu; Spotify'da bu yayın Peyk adıyla yer alıyor.",
+     "k": [
+      "bianet",
+      "spotify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "canli",
+   "baslik": "Canlı performanslar",
+   "paragraflar": [
+    {
+     "x": "Spotify'da iki canlı oturum kaydı var: Babajim Live Sessions'tan “Son Mu?” (Barış Çapkın ile) ve “Gidin”; bir de “Denizdeyim”in Plage Session kaydı.",
+     "k": [
+      "spotify"
+     ]
+    }
+   ],
+   "liste": [
+    {
+     "ad": "Son Mu? (Babajim Live Sessions)",
+     "url": "https://open.spotify.com/album/4aecjQXPHtWpbkAUDPOivX"
+    },
+    {
+     "ad": "Gidin (Babajim Live Sessions)",
+     "url": "https://open.spotify.com/album/0wyGbHuXLiiPYmWD76HomC"
+    },
+    {
+     "ad": "Denizdeyim (Plage Session)",
+     "url": "https://open.spotify.com/album/4Id9ZK2vGRcDPvUVnnxFiW"
+    }
+   ]
+  },
+  {
+   "id": "hamiyet",
+   "baslik": "Hamiyet",
+   "paragraflar": [
+    {
+     "x": "Hamiyet, sokakta yaşayan bir kadının hikâyesini anlatan bir müzikal. İrfan Alış'ın çocukluğunda tanıdığı gerçek bir kadına dayanıyor; önce bir şarkı olarak doğmuş, Işıl Kasapoğlu'nun önerisiyle müzikale dönüşmüş.",
+     "k": [
+      "hamiyet"
+     ]
+    },
+    {
+     "x": "Hikâye ve sözler İrfan Alış'a, metin Deniz Madanoğlu'na, yönetmenlik Işıl Kasapoğlu'na, müzik Peyk'e ait. Prömiyerini İKSV'nin 27. İstanbul Tiyatro Festivali'nde yaptı. Bianet, oyunun 1980 darbesiyle hayatı altüst olan bir kadını anlattığını yazıyor.",
+     "k": [
+      "hamiyet",
+      "bianet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "olta",
+   "baslik": "Bağımsız üretim ve Olta Dayanışma",
+   "paragraflar": [
+    {
+     "x": "Salgın döneminde işsiz ve gelirsiz kalan müzisyenler için İrfan Alış'ın sosyal medyadan yaptığı çağrıyla Olta adlı dayanışma albümleri başladı. Gelirin kişisel amaçla kullanılmadan, dayanışmadaki müzisyenlere aktarılması planlandı.",
+     "k": [
+      "olta2020",
+      "olta2"
+     ]
+    },
+    {
+     "x": "Alış o söyleşide daha uzun bir hedeften de söz ediyordu: stüdyoların ve mekânların ortak kullanıldığı, katılımcıların denetleyebildiği bağımsız bir üretim yapısı.",
+     "k": [
+      "olta2020"
+     ]
+    },
+    {
+     "x": "Olta Dayanışma'nın Bandcamp sayfası kendini, gelirleri zor durumdaki müzik emekçilerine paylaştırılan bir albüm serisi olarak tanıtıyor.",
+     "k": [
+      "oltabc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "soylesiler",
+   "baslik": "Söyleşiler",
+   "liste": [
+    {
+     "ad": "soL Haber, 25 Aralık 2022: müzisyenlerin örgütlenmesi, kooperatif üretim, siyaset",
+     "url": "https://haber.sol.org.tr/haber/insanlarin-umudunu-yesertecek-mucadeleyi-buyutecek-enstrumanlara-ihtiyacimiz-var-360018"
+    },
+    {
+     "ad": "soL Haber, 9 Ocak 2024: Hamiyet müzikali",
+     "url": "https://haber.sol.org.tr/haber/peyk-muzikali-hamiyet-yok-olan-butun-kadinlarin-hikayesi-388907"
+    },
+    {
+     "ad": "soL Haber, 23 Ağustos 2020: Olta dayanışma albümü",
+     "url": "https://haber.sol.org.tr/haber/irfan-alis-ile-olta-dayanisma-albumu-uzerine-soylesi-12710"
+    },
+    {
+     "ad": "BirGün, 21 Mart 2021: Gerçek gündem sokaktır",
+     "url": "https://www.birgun.net/makale/gercek-gundem-sokaktir-338320"
+    }
+   ]
+  },
+  {
+   "id": "anilar",
+   "baslik": "Dinleyicilerin anıları",
+   "paragraflar": [
+    {
+     "x": "Dinleyicilerin kendi anılarını bırakabileceği bir bölüm tasarlanıyor. Bunun için moderasyonlu bir sunucu gerekiyor; o hazır olmadan bu sayfa hiçbir şey toplamıyor ve göndermiyor.",
+     "k": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "surum": 1,
+ "eksenler": {
+  "y": "Yakınlık",
+  "h": "Hafıza",
+  "d": "Direnç",
+  "k": "Kaybolma"
+ },
+ "izler": [
+  [
+   "kartpostal",
+   "Bir kartpostalı kitapçının eşiğine bıraktın"
+  ],
+  [
+   "ilan_birakildi",
+   "Bir kayıp ilanını bir öğretmene emanet ettin"
+  ],
+  [
+   "afis",
+   "Bir konser ilanını durağın camına sıkıştırdın"
+  ],
+  [
+   "prova_yardim",
+   "Bir amfiyi minibüs durağına taşıdın"
+  ],
+  [
+   "hasan",
+   "Bir oltacının ocağını yaktın"
+  ],
+  [
+   "simit",
+   "Simidini bir oltacıyla bölüştün"
+  ],
+  [
+   "simit_cirak",
+   "Simidini bir fırıncı çırağıyla bölüştün"
+  ],
+  [
+   "memur",
+   "Son kibriti bir gişe memuruna verdin"
+  ],
+  [
+   "anahtar",
+   "Bir çatı kapısını açıp anahtarı kilitte bıraktın"
+  ],
+  [
+   "radyo",
+   "Bir radyonun sesini geri getirdin"
+  ],
+  [
+   "garson",
+   "Bir garsonla sandalye dizdin"
+  ],
+  [
+   "selam",
+   "Karşı penceredeki birine el salladın"
+  ]
+ ],
+ "sonlar": {
+  "y": {
+   "ttl": "Kalabalığa karışan",
+   "song": "sarilma",
+   "t": "05:47",
+   "sub": {
+    "simit": [
+     {
+      "if": {
+       "flag": "simit_cirak"
+      },
+      "x": "Fırıncı çırağı yanına oturuyor, poşetinden sıcak bir simit çıkarıp yarısını sana uzatıyor: \"Ödeştik.\" Adını bilmiyorsun. Bilmen gerekmiyor."
+     },
+     {
+      "x": "Yanına oturan kadın poşetinden bir simit çıkarıp ikiye bölüyor, yarısını sana uzatıyor. Tanımıyorsun. Tanıman gerekmiyor."
+     }
+    ]
+   },
+   "x": "Vapur iskeleye yanaşıyor ve herkes aynı anda ayağa kalkıyor. İçeride çay kokusu, buğulu camlar, uykulu yüzler.\n\n{simit}\n\nBütün gece şehrin kıyısında tek başına yürüdüğünü sanıyordun. Değilmiş. Birileri bütün gece seninle aynı anda uyanıktı.",
+   "v": "Gece boyunca kapılar çaldın, bardaklar tuttun, el salladın. Şehir seni yabancı saymadı."
+  },
+  "h": {
+   "ttl": "Şehrin arşivcisi",
+   "song": "uyan",
+   "t": "05:52",
+   "ex": [
+    {
+     "if": {
+      "flag": "ilan_birakildi"
+     },
+     "x": "Bir öğretmenin cüzdanında artık bir yüzün yarısı duruyor. Belki bir gün öbür yarısı da bulunur."
+    }
+   ],
+   "x": "Güneş önce karşı kıyının pencerelerine vuruyor, sonra suya, en son sana.\n\nCeplerin dolu: bir gecenin kırıntıları, birilerinin unuttukları, senin unutmak istemediklerin.\n\nŞehir her sabah üstüne yeni bir afiş yapıştırıyor. Ama altında ne olduğunu artık biliyorsun. Birinin bunu hatırlaması gerekiyordu. Bu gece o kişi sendin.",
+   "v": "Afişlerin altına, taşların arasına, yarım kalan notalara baktın. Gece sana emanetlerini bıraktı."
+  },
+  "d": {
+   "ttl": "Teslim olmayan",
+   "song": "olumsuzler",
+   "t": "05:49",
+   "ex": [
+    {
+     "if": {
+      "flag": "afis"
+     },
+     "x": "Bir otobüs durağının camında elle çizilmiş bir ilan duruyor: cumartesi, bir bodrumda."
+    }
+   ],
+   "x": "Sabah geldi ve sen hâlâ ayaktasın.\n\nGece boyunca hiçbir şey çözülmedi: kira aynı, haberler aynı, yorgunluk aynı. Ama artık bir duvarda bir cümle, bir çatıda bir ses, bir meydanda bir hatıra var.\n\nTeslim olmamak bazen yalnızca uyumamaktır. Bazen de sabah olunca yeniden yola çıkmak. Simitçinin tezgâhı açılıyor. Gün başlıyor ve sen ondan korkmuyorsun.",
+   "v": "Susmadın, kaçmadın, oturup bekledin. Gecenin en dik yokuşu sana boyun eğdi."
+  },
+  "k": {
+   "ttl": "Kaybolmayı bilen",
+   "song": "kaybolmam",
+   "t": "05:44",
+   "x": "Vapura binmiyorsun. Eve de dönmüyorsun.\n\nSahil boyunca, bilmediğin bir mahalleye doğru yürüyorsun, sokak adlarını okumadan. Telefonun sessiz, adres yok, plan yok.\n\nBu gece kaybolmak bir kaçış değildi; şehri ilk kez haritasız görmekti. İlk ışıkta bir köşede durup nerede olduğunu bilmediğini fark ediyorsun. İlk kez, bu seni korkutmuyor.",
+   "v": "Haritayı bıraktın, kedileri ve suyu izledin. Şehir sana, kaybolanlara gösterdiği yüzünü gösterdi."
+  }
+ }
+}

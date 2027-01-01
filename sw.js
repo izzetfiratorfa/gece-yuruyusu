@@ -1,7 +1,7 @@
 // Gece Yürüyüşü: çevrimdışı önbellek (yalnızca kendi dosyaları ve yazı tipleri).
 // Sayfa dosyaları için önce ağ denenir, ağ yoksa önbellekteki sürüm açılır.
-const C = "gece-v4";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "og.png"];
+const C = "gece-v5";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "og.png","data/sahneler.json","data/sonlar.json","data/sarkilar.json","data/kutuphane.json","data/arsiv.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

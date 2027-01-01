@@ -1,0 +1,72 @@
+{
+ "surum": 1,
+ "aciklama": "Peyk kayıtları. id: Spotify parça kimliği. Şarkı dosyası ya da söz yoktur.",
+ "sarkilar": {
+  "istanbul": {
+   "t": "İstanbul",
+   "al": "Suluşaka",
+   "id": "7gKHTLG0WnSV2CvTCcE4MW"
+  },
+  "halim": {
+   "t": "Halim Yok",
+   "al": "Halim Yok",
+   "id": "4gNrDMvaOtZMhLAZRnJu4Q"
+  },
+  "koleler": {
+   "t": "Köleler ve Kilitler",
+   "al": "Köleler ve Kilitler",
+   "id": "1oKC4dau1saBGLn3eC1m2a",
+   "spotifyAd": "Koleler Ve Kilitler"
+  },
+  "deniz": {
+   "t": "Denizdeyim",
+   "al": "Lay Lay Lom",
+   "id": "6kF6lZX2tanf18ZSxBWwjP"
+  },
+  "derdini": {
+   "t": "Derdini Bul",
+   "al": "Derdini Bul (Yasin Soyöz ile)",
+   "id": "54XgIq26qkDDWu7bkIsKF2"
+  },
+  "buyukanne": {
+   "t": "Büyükanne",
+   "al": "Suluşaka",
+   "id": "11CAS98NtkMdLmLcP9ijTC"
+  },
+  "acinin": {
+   "t": "Acının Şarkısı",
+   "al": "İçimdeki İz",
+   "id": "2sa9GAjulVHi3kCf6kPzpN"
+  },
+  "paydos": {
+   "t": "Paydos",
+   "al": "Paydos",
+   "id": "2DcecU5d74eTbU9jc0XeiX"
+  },
+  "gidin": {
+   "t": "Gidin",
+   "al": "Suluşaka",
+   "id": "4RNuCCsvfGF03sfmboHwlT"
+  },
+  "sarilma": {
+   "t": "Sarılma",
+   "al": "Sarılma",
+   "id": "4fWCgaLWwd1hUL9CHU5xOi"
+  },
+  "uyan": {
+   "t": "Uyan (To Minore Tis Avgis)",
+   "al": "Lay Lay Lom",
+   "id": "2msldXKVQHjgVsgtssGx5Q"
+  },
+  "olumsuzler": {
+   "t": "Ölümsüzler",
+   "al": "Teslim Olma",
+   "id": "0GR2QtLBwWcSq4QhbKSICS"
+  },
+  "kaybolmam": {
+   "t": "Kaybolmam Lazım",
+   "al": "Kaybolmam Lazım",
+   "id": "7hN5MWu7ElpgqqCzg9wyTw"
+  }
+ }
+}

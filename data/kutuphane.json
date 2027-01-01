@@ -1,0 +1,289 @@
+{
+ "surum": 1,
+ "aciklama": "Gece Kütüphanesi: Gece Yürüyüşü'nün dünyasını besleyen eserler. Notlar editoryaldir, eser sahiplerinin sözü değildir. Her kayıt bir kaynak gösterir.",
+ "kategoriler": [
+  "Kitaplar",
+  "Şiirler",
+  "Filmler",
+  "Albümler",
+  "Söyleşiler",
+  "İstanbul ve kent hafızası",
+  "Bağımsız müzik",
+  "Dayanışma ve emek"
+ ],
+ "kayitlar": [
+  {
+   "id": "alemdag",
+   "baslik": "Alemdağ'da Var Bir Yılan",
+   "kim": "Sait Faik Abasıyanık",
+   "tur": "Öykü kitabı",
+   "yil": "1954",
+   "kategoriler": [
+    "Kitaplar",
+    "İstanbul ve kent hafızası"
+   ],
+   "not": "Adalar, kahveler, balıkçılar ve yalnızlık. Bir şehri yürüyerek ve bakarak yazmanın Türkçedeki en sahici örneklerinden; gece yürüyüşünün büyükbabası sayılabilir.",
+   "kaynaklar": [
+    {
+     "ad": "bianet: “Alemdağ’da Var Bir Yılan” hakkında her şey",
+     "url": "https://bianet.org/yazi/alemdag-da-var-bir-yilan-hakkinda-her-sey-281834"
+    },
+    {
+     "ad": "T.C. Kültür ve Turizm Bakanlığı: Sait Faik Abasıyanık",
+     "url": "https://www.ktb.gov.tr/EN-118042/abasiyanik-sait-faik.html"
+    }
+   ]
+  },
+  {
+   "id": "tutunamayanlar",
+   "baslik": "Tutunamayanlar",
+   "kim": "Oğuz Atay",
+   "tur": "Roman",
+   "yil": "1972",
+   "kategoriler": [
+    "Kitaplar"
+   ],
+   "not": "Şehrin kalabalığında kendine yer bulamayanların romanı. Yabancılaşma Gece Yürüyüşü'nün ilk temasıysa, buradaki kahramanlar o gecenin eski yolcuları.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia: Tutunamayanlar",
+     "url": "https://en.wikipedia.org/wiki/Tutunamayanlar"
+    }
+   ]
+  },
+  {
+   "id": "berci",
+   "baslik": "Berci Kristin Çöp Masalları",
+   "kim": "Latife Tekin",
+   "tur": "Roman",
+   "yil": "1984",
+   "kategoriler": [
+    "Kitaplar",
+    "İstanbul ve kent hafızası",
+    "Dayanışma ve emek"
+   ],
+   "not": "Şehrin kenarında bir gecede kurulan mahalleler, yıkımlar, fabrikalar. Kentsel dönüşümü konuşmadan önce okunacak kitaplardan; emeğin ve barınmanın masalı.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia: Latife Tekin",
+     "url": "https://en.wikipedia.org/wiki/Latife_Tekin"
+    }
+   ]
+  },
+  {
+   "id": "bessehir",
+   "baslik": "Beş Şehir",
+   "kim": "Ahmet Hamdi Tanpınar",
+   "tur": "Deneme",
+   "yil": "1946",
+   "kategoriler": [
+    "Kitaplar",
+    "İstanbul ve kent hafızası"
+   ],
+   "not": "Şehirleri hafızayla okumak. Gece Yürüyüşü'ndeki afiş duvarı ve meydan sahneleri bu bakışa çok şey borçlu: bir şehrin geçmişi taşta değil, hatırlayanlarda yaşar.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia: Ahmet Hamdi Tanpınar",
+     "url": "https://en.wikipedia.org/wiki/Ahmet_Hamdi_Tanp%C4%B1nar"
+    }
+   ]
+  },
+  {
+   "id": "istanbulu-dinliyorum",
+   "baslik": "İstanbul'u Dinliyorum",
+   "kim": "Orhan Veli Kanık",
+   "tur": "Şiir",
+   "kategoriler": [
+    "Şiirler",
+    "İstanbul ve kent hafızası"
+   ],
+   "not": "Gözleri kapalı bir şehri dinlemek. Bu oyunun ortam sesleri de aynı fikirden doğdu: İstanbul önce kulakla gelir.",
+   "kaynaklar": [
+    {
+     "ad": "TDV İslâm Ansiklopedisi: Kanık, Orhan Veli",
+     "url": "https://islamansiklopedisi.org.tr/kanik-orhan-veli"
+    }
+   ]
+  },
+  {
+   "id": "insan-manzaralari",
+   "baslik": "Memleketimden İnsan Manzaraları",
+   "kim": "Nâzım Hikmet",
+   "tur": "Şiir",
+   "yil": "1940–1950",
+   "kategoriler": [
+    "Şiirler",
+    "Dayanışma ve emek"
+   ],
+   "not": "Trenlerde, cezaevlerinde, tarlalarda ve fabrikalarda insanlar. Gecenin vardiyadan dönen yolcularını saymak bu destanın diliyle mümkün oluyor.",
+   "kaynaklar": [
+    {
+     "ad": "Nâzım Hikmet Kültür ve Sanat Vakfı: Cezaevi yılları",
+     "url": "https://nazimhikmet.org.tr/nazim-hikmet/tum-yonleri/siiri/cezaevi-yillari"
+    }
+   ]
+  },
+  {
+   "id": "ah-guzel-istanbul",
+   "baslik": "Ah Güzel İstanbul",
+   "kim": "Atıf Yılmaz",
+   "tur": "Film",
+   "yil": "1966",
+   "kategoriler": [
+    "Filmler",
+    "İstanbul ve kent hafızası"
+   ],
+   "not": "Konağının bahçesindeki kulübede yaşayan düşkün bir beyefendiyle yukarı tırmanmak isteyen bir genç kadının dostluğu. Yeşilçam'ın İstanbul'a en hüzünlü bakışlarından.",
+   "kaynaklar": [
+    {
+     "ad": "İstanbul Modern: Oh, Beautiful Istanbul",
+     "url": "https://www.istanbulmodern.org/en/film/oh-beautiful-istanbul"
+    }
+   ]
+  },
+  {
+   "id": "uzak",
+   "baslik": "Uzak",
+   "kim": "Nuri Bilge Ceylan",
+   "tur": "Film",
+   "yil": "2002",
+   "kategoriler": [
+    "Filmler",
+    "İstanbul ve kent hafızası"
+   ],
+   "not": "Kışın İstanbul'da aynı evde birbirine uzak iki adam. Cannes'da 2003'te Büyük Ödül aldı. Yabancılaşmanın sessiz, karlı bir portresi.",
+   "kaynaklar": [
+    {
+     "ad": "Festival de Cannes: Uzak",
+     "url": "https://www.festival-cannes.com/en/films/uzak"
+    }
+   ]
+  },
+  {
+   "id": "crossing-the-bridge",
+   "baslik": "Crossing the Bridge: The Sound of Istanbul",
+   "kim": "Fatih Akın",
+   "tur": "Belgesel",
+   "yil": "2005",
+   "kategoriler": [
+    "Filmler",
+    "Bağımsız müzik",
+    "İstanbul ve kent hafızası"
+   ],
+   "not": "Alexander Hacke'nin rehberliğinde İstanbul'un müziği: klasikten bağımsız rock'a, rap'e. Şehrin gece seslerini başka bir kulakla duymak için.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia: Crossing the Bridge: The Sound of Istanbul",
+     "url": "https://en.wikipedia.org/wiki/Crossing_the_Bridge:_The_Sound_of_Istanbul"
+    }
+   ]
+  },
+  {
+   "id": "peyk-albumu",
+   "baslik": "Peyk",
+   "kim": "Peyk",
+   "tur": "Albüm",
+   "yil": "2017",
+   "kategoriler": [
+    "Albümler",
+    "Bağımsız müzik"
+   ],
+   "not": "Grubun kendi adını taşıyan albüm. Göçmenlerin yaşadıklarına değinen “Köleler ve Kilitler” bu albümde; oyundaki pasaj sahnesinin şarkısı.",
+   "kaynaklar": [
+    {
+     "ad": "soL Haber: Peyk grubunun solisti İrfan Alış yaşamını yitirdi (5 Kasım 2024)",
+     "url": "https://haber.sol.org.tr/haber/peyk-grubunun-solisti-irfan-alis-yasamini-yitirdi-395950"
+    }
+   ],
+   "dinle": {
+    "ad": "Spotify'da dinle",
+    "url": "https://open.spotify.com/album/7at8gBNpZgxvSxW4saRXYw"
+   }
+  },
+  {
+   "id": "kahir",
+   "baslik": "Kahır (Hamiyet Müzikali Şarkıları)",
+   "kim": "Peyk",
+   "tur": "Albüm",
+   "kategoriler": [
+    "Albümler",
+    "Dayanışma ve emek"
+   ],
+   "not": "Sokakta yaşayan bir kadının, Hamiyet'in hikâyesini anlatan müzikalin şarkıları. Hikâye ve sözler İrfan Alış'ın, müzik Peyk'in.",
+   "kaynaklar": [
+    {
+     "ad": "soL Haber: Peyk müzikali: ‘Hamiyet, yok olan bütün kadınların hikayesi’ (9 Ocak 2024)",
+     "url": "https://haber.sol.org.tr/haber/peyk-muzikali-hamiyet-yok-olan-butun-kadinlarin-hikayesi-388907"
+    }
+   ],
+   "dinle": {
+    "ad": "Spotify'da dinle",
+    "url": "https://open.spotify.com/album/28xV9tsd2SZo5cmOsCsZ0e"
+   }
+  },
+  {
+   "id": "olta",
+   "baslik": "Olta",
+   "kim": "Olta Dayanışma",
+   "tur": "Albüm serisi",
+   "yil": "2020'den beri",
+   "kategoriler": [
+    "Albümler",
+    "Bağımsız müzik",
+    "Dayanışma ve emek"
+   ],
+   "not": "Salgında işsiz kalan müzik emekçileri için İrfan Alış'ın çağrısıyla başlayan dayanışma albümleri. Gelir, zor durumdaki müzisyenlerle paylaşılmak üzere toplanır.",
+   "kaynaklar": [
+    {
+     "ad": "soL Haber: İrfan Alış ile Olta dayanışma albümü üzerine söyleşi (23 Ağustos 2020)",
+     "url": "https://haber.sol.org.tr/haber/irfan-alis-ile-olta-dayanisma-albumu-uzerine-soylesi-12710"
+    },
+    {
+     "ad": "soL Haber: Olta 2 yayında (4 Eylül 2020)",
+     "url": "https://haber.sol.org.tr/haber/olta-2-yayinda-13683"
+    }
+   ],
+   "dinle": {
+    "ad": "Olta Dayanışma, Bandcamp",
+    "url": "https://olta.bandcamp.com/"
+   }
+  },
+  {
+   "id": "soylesi-2022",
+   "baslik": "“İnsanların umudunu yeşertecek, mücadeleyi büyütecek enstrümanlara ihtiyacımız var”",
+   "kim": "İrfan Alış ile söyleşi, soL Haber",
+   "tur": "Söyleşi",
+   "yil": "2022",
+   "kategoriler": [
+    "Söyleşiler",
+    "Bağımsız müzik",
+    "Dayanışma ve emek"
+   ],
+   "not": "Müzisyenlerin örgütsüzlüğü, kooperatif mantığıyla üretim ve siyaset üzerine uzun bir konuşma.",
+   "kaynaklar": [
+    {
+     "ad": "soL Haber (25 Aralık 2022)",
+     "url": "https://haber.sol.org.tr/haber/insanlarin-umudunu-yesertecek-mucadeleyi-buyutecek-enstrumanlara-ihtiyacimiz-var-360018"
+    }
+   ]
+  },
+  {
+   "id": "soylesi-2020",
+   "baslik": "İrfan Alış ile Olta dayanışma albümü üzerine söyleşi",
+   "kim": "soL Haber",
+   "tur": "Söyleşi",
+   "yil": "2020",
+   "kategoriler": [
+    "Söyleşiler",
+    "Dayanışma ve emek"
+   ],
+   "not": "Olta'nın nasıl başladığı, gelirin nasıl paylaşılacağı ve ortak stüdyo, ortak mekân fikri.",
+   "kaynaklar": [
+    {
+     "ad": "soL Haber (23 Ağustos 2020)",
+     "url": "https://haber.sol.org.tr/haber/irfan-alis-ile-olta-dayanisma-albumu-uzerine-soylesi-12710"
+    }
+   ]
+  }
+ ]
+}

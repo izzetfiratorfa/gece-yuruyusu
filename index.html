@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 header{height:36px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;font-size:14px}
 header .nm{font-family:Anton,Impact,sans-serif;letter-spacing:.02em;font-size:16px;margin-inline-end:auto}
-header button{height:28px;border:0;background:transparent;padding:0 8px;border-radius:6px;font-size:14px;cursor:pointer}
+header button{height:28px;white-space:nowrap;border:0;background:transparent;padding:0 8px;border-radius:6px;font-size:14px;cursor:pointer}
 header button:hover,header button:focus-visible{background:#1d1d1b}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 main{max-width:760px;margin:0 auto;padding:0 16px 40px}
@@ -96,6 +96,39 @@ body.has-player main{padding-bottom:190px}
 .resp{margin:14px 0 0;padding-inline-start:12px;border-inline-start:3px solid var(--red);white-space:pre-line}
 .hint{font-size:13px;color:#77756f;margin-top:6px;transition:opacity .4s}
 .hint.off{opacity:0}
+header{position:sticky}
+#menu{position:absolute;top:36px;right:8px;display:grid;gap:2px;background:#151514;border:1px solid #3a3935;padding:6px;z-index:8;min-width:230px}
+#menu button{height:auto;min-height:40px;text-align:start;padding:8px 12px;border-radius:0}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.rooms button,.chips button{min-height:40px;padding:0 14px;border:1px solid #4a4944;background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.chips button[aria-pressed="true"]{background:var(--paper);color:#111;border-color:var(--paper)}
+.room{padding:6px 0 40px}
+.meta-line{font-size:13px;color:var(--dim);margin:4px 0}
+.lead{color:var(--dim);font-size:15px;max-width:62ch}
+.card{background:var(--paper);color:#111;padding:16px 18px;margin:12px 0;clip-path:polygon(0 1%,4% 0,30% 1.5%,60% 0,100% 1%,99.5% 50%,100% 99%,70% 100%,35% 98.5%,0 100%,.5% 50%);position:relative}
+.card h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1.1;margin:2px 0 6px;letter-spacing:.01em}
+.card .meta{font-size:13px;color:#555}
+.card .tag{display:inline-block;background:#111;color:var(--paper);font-size:12px;padding:1px 6px;margin-inline-end:6px}
+.card p{margin:8px 0;font-size:15px}
+.card a{color:#8c1510}
+.card .src{font-size:13px;color:#444;border-top:1px dashed #999;padding-top:6px;margin-top:10px}
+.card .src a{word-break:break-word}
+button.card{display:block;width:100%;text-align:start;border:0;cursor:pointer;font:inherit}
+.card.dk{background:#1a1a18;color:var(--ink)}
+.prose{max-width:64ch}.prose h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;margin:22px 0 4px}
+.prose p{margin:0 0 12px}
+.prose sup a{color:var(--red);text-decoration:none;font-size:12px;padding:0 1px}
+.prose ol.src{font-size:13px;color:var(--dim);padding-inline-start:22px}.prose ol.src a{word-break:break-word}
+.prose ul.ls{padding-inline-start:20px;font-size:15px}.prose ul.ls a{color:var(--ink)}
+#elines p{margin:0 0 14px;opacity:0;transition:opacity 1.8s}
+#elines p.on{opacity:1}
+.lbl{display:block;font-size:14px;color:var(--dim);margin:20px 0 6px}
+textarea{width:100%;font:16px/1.5 "Courier Prime",monospace;background:#151514;color:var(--ink);border:1px solid #4a4944;padding:10px}
+.msg{min-height:1.6em;color:var(--dim);font-size:14px;margin-top:8px}
+.linkbox,.confirm{border:1px dashed #4a4944;padding:12px;margin:12px 0;font-size:14px;color:var(--dim)}
+.linkbox ul{margin:6px 0 10px;padding-inline-start:20px}
+.row button.alt2{background:transparent;color:var(--ink);border:1px solid #4a4944}
 .hide{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){#txt .cur{animation:none}.ch{transition:none}}
@@ -105,8 +138,15 @@ body.has-player main{padding-bottom:190px}
 <header>
   <span class="nm">Gece Yürüyüşü</span>
   <button id="bSound" type="button" aria-pressed="false">Ses: kapalı</button>
-  <button id="bGrain" type="button" aria-pressed="true">Gren: hareketli</button>
-  <button id="bHome" type="button">Kapak</button>
+  <button id="bMenu" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+  <nav id="menu" class="hide" aria-label="Odalar">
+    <button id="bHome" type="button">Kapak</button>
+    <button type="button" data-room="defter">Gece Defteri</button>
+    <button type="button" data-room="kutuphane">Gece Kütüphanesi</button>
+    <button type="button" data-room="arsiv">İrfan Alış — Bir Sesin İzinde</button>
+    <button type="button" data-room="hakkinda">Hakkında ve gizlilik</button>
+    <button id="bGrain" type="button" aria-pressed="true">Gren: hareketli</button>
+  </nav>
 </header>
 <main>
   <div id="stage"><canvas id="art" aria-hidden="true"></canvas><canvas id="grain" aria-hidden="true"></canvas></div>
@@ -122,6 +162,11 @@ body.has-player main{padding-bottom:190px}
       <button class="big alt hide" id="bCont" type="button">Kaldığın yerden</button>
     </div>
     <div class="log" id="endLog" aria-label="Bulunan sonlar"></div>
+    <div class="rooms" aria-label="Aynı dünyanın öteki odaları">
+      <button type="button" data-room="defter">Gece Defteri</button>
+      <button type="button" data-room="kutuphane">Gece Kütüphanesi</button>
+      <button type="button" data-room="arsiv">Bir Sesin İzinde</button>
+    </div>
     <p class="fine">Bu bir hayran işidir. Sayfada şarkı dosyası ya da şarkı sözü yoktur; her sahnenin önerdiği Peyk şarkısı Spotify'da, resmî kaydından açılır. Hikâyedeki kişiler uydurmadır; İrfan Alış'ı ya da sesini taklit eden bir karakter yoktur.</p>
   </section>
 
@@ -144,15 +189,81 @@ body.has-player main{padding-bottom:190px}
     <div id="rtxtSr" class="vh" aria-live="polite"></div>
     <p id="rtxtHint" class="hint hide" aria-hidden="true">Tamamını görmek için dokun.</p>
     <div id="rsong"></div>
+    <div class="row">
+      <button class="alt2" id="bDawn" type="button">Şafağı bekle</button>
+      <button class="p" id="bKeep" type="button">Gece Defteri'ne kaydet</button>
+    </div>
     <img id="rimg" alt="Gece Raporu kartı">
     <div class="row">
       <button class="p hide" id="bShare" type="button">Kartı paylaş</button>
-      <button class="p" id="bSave" type="button">Kartı PNG olarak kaydet</button>
+      <button id="bSave" type="button">Kartı PNG olarak kaydet</button>
       <button id="bCopy" type="button">Raporu metin olarak kopyala</button>
-      <button id="bAgain" type="button">Yeniden yürü</button>
+      <button id="bLink" type="button">Bağlantı olarak paylaş</button>
     </div>
+    <div id="linkBox" class="linkbox hide"></div>
+    <div class="row"><button id="bAgain" type="button">Yeniden yürü</button></div>
     <div id="msg" role="status"></div>
     <p class="kunye">Gece Yürüyüşü · <a href="https://izzetfiratorfa.github.io/gece-yuruyusu/" target="_blank" rel="noopener">izzetfiratorfa.github.io/gece-yuruyusu</a><br>İrfan Alış'ın anısına, Peyk'e bağımsız bir saygı duruşu. Norajans26A · Nora Kitap Evi, İstanbul</p>
+  </section>
+  <section id="epilog" class="hide">
+    <div class="clock"><b id="eclk">06:00</b><span>Şafağı bekle</span></div>
+    <h2 class="rn" id="ettl"></h2>
+    <div id="elines" aria-live="polite"></div>
+    <div id="eform" class="hide">
+      <label class="lbl" for="eSent">Son bir cümle. İstersen yaz, istersen hiçbir şey yazma. Yalnızca bu cihazda kalır.</label>
+      <textarea id="eSent" rows="2" maxlength="160"></textarea>
+      <div class="row">
+        <button class="p" id="eSave" type="button">Geceyi defterime kaydet</button>
+        <button id="eEnd" type="button">Geceyi kapat</button>
+      </div>
+      <div id="emsg" class="msg" role="status"></div>
+    </div>
+  </section>
+
+  <section id="defter" class="hide room">
+    <h2 class="rn" id="dTtl" aria-label="Gece Defteri"></h2>
+    <p class="lead">Tamamladığın geceler. Yalnızca bu cihazda, bu tarayıcıda durur; hiçbir yere gönderilmez.</p>
+    <div id="dList"></div>
+    <div id="dDetail" class="hide"></div>
+    <div class="row" id="dTools">
+      <button id="dExport" type="button">Defteri dışa aktar (JSON)</button>
+      <button id="dClear" type="button">Defteri temizle</button>
+    </div>
+    <div id="dConfirm" class="confirm hide"></div>
+    <div id="dMsg" class="msg" role="status"></div>
+  </section>
+
+  <section id="kutuphane" class="hide room">
+    <h2 class="rn" id="kTtl" aria-label="Gece Kütüphanesi"></h2>
+    <p class="lead">Bu yürüyüşün dünyasını besleyen kitaplar, şiirler, filmler, albümler ve söyleşiler. Notlar bizim; eser sahiplerinin sözü değil. Her kaydın altında kaynağı var.</p>
+    <div class="chips" id="kChips" role="group" aria-label="Kategoriler"></div>
+    <div id="kList"></div>
+  </section>
+
+  <section id="arsiv" class="hide room">
+    <h2 class="rn" id="aTtl" aria-label="İrfan Alış — Bir Sesin İzinde"></h2>
+    <div id="aBody"></div>
+  </section>
+
+  <section id="hakkinda" class="hide room">
+    <h2 class="rn" id="hTtl" aria-label="Hakkında ve gizlilik"></h2>
+    <div class="prose">
+      <p>Gece Yürüyüşü, İrfan Alış'ın anısına ve Peyk'e bağımsız bir saygı duruşu olarak yapılmış, seçimlere göre dallanan bir gece hikâyesidir. Peyk'in ya da İrfan Alış'ın ailesinin resmî bir işi değildir. Hikâyedeki kişiler uydurmadır; İrfan Alış'ı ya da sesini taklit eden bir karakter yoktur.</p>
+      <p>Bu sayfada şarkı dosyası ve şarkı sözü yoktur. Şarkılar yalnızca Spotify'ın kendi bağlantısıyla ya da kendi oynatıcısıyla çalar. Ortam sesleri tarayıcıda, dosyasız üretilir.</p>
+      <h3>Ne saklanıyor?</h3>
+      <p>Her şey yalnızca senin tarayıcında durur: kaldığın sahne, bulduğun sonlar, ses ve gren tercihin, Gece Defteri'ne kaydettiğin geceler ve yazdığın notlar. Bu bilgiler hiçbir sunucuya gönderilmez. Tarayıcının site verilerini silersen ya da Gece Defteri'ni temizlersen kaybolur.</p>
+      <h3>Ne gönderiliyor?</h3>
+      <p>Bu sayfa ziyaret istatistiği toplamaz, çerez kullanmaz, hesap istemez. Yazı tipleri Google Fonts'tan yüklenir. "Burada çal"a bastığında Spotify'ın oynatıcısı açılır ve Spotify'ın kendi kuralları geçerli olur. "Bağlantı olarak paylaş" ile oluşan adresin içinde yalnızca gecenin rotası, sonu, izleri ve cebindekiler vardır; kişisel notun ve son cümlen bağlantıya girmez.</p>
+      <h3>Künye</h3>
+      <p>Norajans26A. Sabah olunca bir kitapçıya uğra: Nora Kitap Evi, İstanbul.</p>
+    </div>
+  </section>
+
+  <section id="baskasi" class="hide room">
+    <h2 class="rn" id="bTtl" aria-label="Başkasının Gecesi"></h2>
+    <p class="lead">Birisi sana kendi gecesini gönderdi. Adı, notu ya da konumu burada yok; yalnızca yürüdüğü yol ve gecenin izleri.</p>
+    <div id="bBody"></div>
+    <div class="row"><button class="p" id="bOwn" type="button">Kendi geceni yürü</button></div>
   </section>
 </main>
 <aside id="player" class="hide" aria-label="Müzik">
@@ -163,409 +274,15 @@ body.has-player main{padding-bottom:190px}
 
 <script>
 {
-/* ---------- Şarkılar: Spotify kataloğundan doğrulanmış Peyk kayıtları ---------- */
-const SONGS = {
-  istanbul:{t:"İstanbul",al:"Suluşaka",id:"7gKHTLG0WnSV2CvTCcE4MW"},
-  halim:{t:"Halim Yok",al:"Halim Yok",id:"4gNrDMvaOtZMhLAZRnJu4Q"},
-  koleler:{t:"Koleler Ve Kilitler",al:"Koleler Ve Kilitler",id:"1oKC4dau1saBGLn3eC1m2a"},
-  deniz:{t:"Denizdeyim",al:"Lay Lay Lom",id:"6kF6lZX2tanf18ZSxBWwjP"},
-  derdini:{t:"Derdini Bul",al:"Derdini Bul (Yasin Soyöz ile)",id:"54XgIq26qkDDWu7bkIsKF2"},
-  buyukanne:{t:"Büyükanne",al:"Suluşaka",id:"11CAS98NtkMdLmLcP9ijTC"},
-  acinin:{t:"Acının Şarkısı",al:"İçimdeki İz",id:"2sa9GAjulVHi3kCf6kPzpN"},
-  paydos:{t:"Paydos",al:"Paydos",id:"2DcecU5d74eTbU9jc0XeiX"},
-  gidin:{t:"Gidin",al:"Suluşaka",id:"4RNuCCsvfGF03sfmboHwlT"},
-  sarilma:{t:"Sarılma",al:"Sarılma",id:"4fWCgaLWwd1hUL9CHU5xOi"},
-  uyan:{t:"Uyan (To Minore Tis Avgis)",al:"Lay Lay Lom",id:"2msldXKVQHjgVsgtssGx5Q"},
-  olumsuzler:{t:"Ölümsüzler",al:"Teslim Olma",id:"0GR2QtLBwWcSq4QhbKSICS"},
-  kaybolmam:{t:"Kaybolmam Lazım",al:"Kaybolmam Lazım",id:"7hN5MWu7ElpgqqCzg9wyTw"}
-};
-
-/* ---------- Hikâye ---------- */
-/* y: yakınlık, h: hafıza, d: direnç, k: kaybolma */
-const N = {
-baslangic:{t:"02:14",yer:"Oda",ttl:"Uykusuz",art:"oda",au:{hum:.35},
- x:`Saat ikiyi on dört geçiyor ve uyku, kapının önünde ayakkabılarını çıkarmadan bekleyen bir misafir gibi içeri girmiyor.
-
-Tavandaki rutubet lekesi bu gece bir haritaya benziyor: bir koy, bir yokuş, adı konmamış bir sokak. Buzdolabı kendi kendine konuşuyor. Telefonun ekranı çoktan karardı, kimse yazmadı.
-
-Dışarıda şehir, bütün gün bağırmaktan sesi kısılmış biri gibi fısıldıyor.`,
- c:[{t:"Pencereyi aç, şehri dinle",to:"pencere",fx:{h:1}},
-    {t:"Ceketini al, düşünmeden çık",to:"merdiven",fx:{k:1}}]},
-
-pencere:{t:"02:17",yer:"Pencere",ttl:"Karşı pencere",art:"pencere",au:{hum:.6},
- x:`Pencere paslı bir iç çekişle açılıyor. Aşağıda bir çöp kamyonu geri geri gidiyor; uyarı sesi boş sokakta yankılanıp bir balkona takılıyor.
-
-Karşı apartmanda tek bir ışık yanıyor. Mutfak penceresinde biri sigara içiyor, dumanı sarı ışığın içinde yavaşça dağılıyor. Bir an göz göze geliyorsunuz.
-
-İkiniz de uyanık olmanın o tuhaf, suçlu huzursuzluğunu taşıyorsunuz.`,
- c:[{t:"El salla",to:"merdiven",fx:{y:1},flag:"selam"},
-    {t:"Perdeyi çek, ceketini al",to:"merdiven",fx:{k:1}}]},
-
-merdiven:{t:"02:21",yer:"Merdiven",ttl:"Otomatik",art:"merdiven",au:{hum:.3},
- x:`Apartman merdiveninin otomatiği her katta biraz daha erken sönüyor, sanki bina da senin çıkmanı istemiyor.
-
-Kapıcı dairesinin önünde bir çift lastik terlik. Posta kutularından kimsenin almadığı zarflar taşıyor; birinin arasından eski bir kartpostalın köşesi görünüyor.
-
-Dış kapının camında yağmurun ilk damlaları.`,
- c:[{t:"Kartpostalı al, sonra çık",to:"sokak",fx:{h:1},item:"adı silinmiş bir kartpostal"},
-    {t:"Hiçbir şeye dokunmadan çık",to:"sokak",fx:{k:1}}]},
-
-sokak:{t:"02:26",yer:"Arka sokak",ttl:"Arka sokak",art:"sokak",au:{hum:.45,rain:.55},song:"istanbul",
- x:`Arka sokak ıslak bir gazete gibi yapışıyor ayakkabılarına. Sokak lambalarından biri yanıp sönüyor, öteki çoktan vazgeçmiş.
-
-Bir çöp konteynerinin üstünde tek gözlü bir kedi seni süzüyor. Karşı duvarda kat kat yapıştırılmış afişler yağmurla kabarmış, köşelerinden sökülmeye başlamış.
-
-Uzakta, ana caddede bir büfenin tüp ışığı titriyor.`,
- c:[{t:"Duvardaki afişlere yaklaş",to:"afis",fx:{h:1}},
-    {t:"Kediyi takip et",to:"kedi",fx:{k:1}},
-    {t:"Büfenin ışığına yürü",to:"bufe",fx:{y:1}}]},
-
-afis:{t:"02:31",yer:"Afiş duvarı",ttl:"Katmanlar",art:"afis",au:{hum:.35,rain:.65},
- x:`Bir afişi tırnağınla kaldırınca altından başkası çıkıyor, onun altından başkası.
-
-En üstte bir indirim. Altında bir konser ilanı; grubun adı yırtılmış, yalnızca iki harf kalmış. Daha altta bir kayıp ilanı: yüzü solmuş bir genç, "Görenler" diye başlayan cümlenin sonu yok. En dipte, duvarın kendisine karışmış bir miting tarihi.
-
-Şehir unutmuyor. Yalnızca üstüne yenisini yapıştırıyor.`,
- c:[{t:"Kayıp ilanından bir parça kopar, cebine koy",to:"bufe",fx:{h:1},item:"kayıp ilanından bir parça"},
-    {t:"Hepsini olduğu gibi bırak, kediye dön",to:"kedi",fx:{k:1}}]},
-
-kedi:{t:"02:34",yer:"Kedinin yolu",ttl:"Tek göz",art:"kedi",au:{hum:.3,rain:.4},
- x:`Kedi acele etmiyor ama seni beklemiyor da.
-
-İki apartmanın arasındaki daracık geçitten, bir bahçe duvarının üstünden, kepenkleri inik bir dükkânın önünden geçiyorsunuz. Her köşede şehir biraz daha eskiyor.
-
-Sonunda kedi demir bir kapının önünde durup oturuyor. Kapının üstünde solmuş harflerle bir pasaj adı. Kapı aralık.`,
- c:[{t:"Pasaja gir",to:"pasaj",fx:{k:1}},
-    {t:"Kediyi sev, sonra büfeye dön",to:"bufe",fx:{y:1}}]},
-
-bufe:{t:"02:40",yer:"Gece büfesi",ttl:"Tüp ışığı",art:"bufe",au:{hum:.65,rain:.3},song:"halim",
- x:`Büfenin içi bir akvaryum gibi: tüp ışığı, sıra sıra paketler, asılı duran dünkü simitler.
-
-Büfeci elli yaşlarında. Radyoyu kısık açmış, bir bulmacanın son kelimesini arıyor. Seni görünce başını kaldırıyor.
-
-"Bu saatte gelen ya sigara arar ya dert," diyor. "Sigara bitti."
-
-Bulmacayı sana çeviriyor. Beş harf: "Gece bekçisi de olabilir."`,
- c:[{t:"Çay iste, bulmacaya yardım et",to:"bufe_cay",fx:{y:2}},
-    {t:"Bir kutu kibrit al, yoluna devam et",to:"kopru",fx:{k:1},item:"bir kutu kibrit"}]},
-
-bufe_cay:{t:"02:48",yer:"Gece büfesi",ttl:"Beş harf",art:"bufe",au:{hum:.65,rain:.25},
- x:`Çay demlenmekten çok beklemiş ama sıcak.
-
-Kelimeyi birlikte arıyorsunuz. "UYANIK" diyorsun; altı harf, sığmıyor. Büfeci gülüyor: "Önemli değil. Doğru kelime her zaman kutuya sığmaz."
-
-Sonra oğlundan bahsediyor. Almanya'da, iki yıldır gelmedi. Telefonunu açıp bir fotoğraf gösteriyor, ekran çatlak.
-
-Ayrılırken eline bir simit tutuşturuyor: "Sabah olunca yersin."`,
- c:[{t:"Köprüye, denize in",to:"kopru",fx:{y:1},item:"büfecinin simidi"},
-    {t:"Yokuşa, eski mahalleye çık",to:"yokus",fx:{h:1},item:"büfecinin simidi"}]},
-
-pasaj:{t:"02:52",yer:"Pasaj",ttl:"Kepenkler",art:"pasaj",au:{hum:.25,rain:.1},song:"koleler",
- x:`Pasajın içi kuru ve soğuk. Kepenkler sıra sıra inik; üstlerinde tebeşirle yazılmış borçlar, telefon numaraları, bir kalp.
-
-Yalnızca bir dükkânda ışık var. Camında "Anahtar yapılır, radyo tamir edilir" yazıyor. İçeride yaşlı bir adam, gözlüğü alnında, bir radyonun içini kurcalıyor.
-
-Duvarda yüzlerce anahtar asılı. Hepsinin bir kapısı olmalı.`,
- c:[{t:"Dükkâna gir",to:"tamirci",fx:{y:1}},
-    {t:"Pasajın öbür ucundan çık",to:"prova",fx:{k:1}}]},
-
-tamirci:{t:"03:01",yer:"Anahtarcı",ttl:"Sahipsiz anahtar",art:"tamirci",au:{hum:.3},
- x:`Adam başını kaldırmadan "Gel," diyor. "Kapıyı kapatma, hava girsin."
-
-Elindeki radyo cızırdıyor, bir an uzak bir istasyonu yakalıyor, sonra yine kaybediyor.
-
-"Kırk yıldır anahtar kesiyorum," diyor. "İnsanlar kapılarını kaybeder, anahtarlarını değil."
-
-Duvardan bir anahtar alıp tezgâha koyuyor. "Bunu yıllar önce biri yaptırdı, almaya gelmedi. Belki senin kapındır."`,
- c:[{t:"Anahtarı al, pasajın arka kapısından çık",to:"prova",fx:{h:1},item:"sahipsiz anahtar"},
-    {t:"Radyoyu onarmasına yardım et",to:"tamirci_radyo",fx:{y:1},flag:"radyo"}]},
-
-tamirci_radyo:{t:"03:09",yer:"Anahtarcı",ttl:"Net sinyal",art:"tamirci",au:{hum:.3},
- x:`Lehim kokusu, ince kablolar, adamın titremeyen elleri. Sen lambayı tutuyorsun, o küçük bir parçayı değiştiriyor.
-
-Radyo birden açılıyor, net, sanki odada biri konuşmaya başlamış gibi. Bir gece programı. Spiker şehrin uyumayanlarına selam gönderiyor: fırıncılara, hastane nöbetçilerine, taksicilere.
-
-Adam gülümsüyor. "Bizi de saydı," diyor. Giderken anahtarı yine de cebine koyuyor.`,
- c:[{t:"Teşekkür et, pasajın arka kapısından çık",to:"prova",fx:{y:1,h:1},item:"sahipsiz anahtar"}]},
-
-prova:{t:"03:04",yer:"Bodrum kapısı",ttl:"Son prova değil",art:"prova",au:{hum:.3,rain:.45},song:"gidin",
- x:`Pasajın arka çıkışında, bodruma inen demir bir merdiven. Aşağıdan son bir bateri vuruşu geliyor, sonra sessizlik.
-
-Kapı açılıyor. Üç genç çıkıyor: birinin elinde ağır bir amfi, ötekinin omzunda ıslak bir gitar kılıfı, üçüncüsü zil torbasını göğsüne bastırmış. Yağmur yeniden başlamış.
-
-"Son prova değildi," diyor amfili olan, kendine söyler gibi. "Ev sahibi öyle sanıyor."
-
-Kapının yanındaki duvarda tebeşirle bir program: salı, perşembe, cumartesi. Cumartesinin üstü çizilmiş.`,
- c:[{t:"Dur, ne çaldıklarını sor",to:"prova_dinle",fx:{h:1},flag:"prova"},
-    {t:"Amfiyi taşımalarına yardım et",to:"prova_yardim",fx:{y:1,d:1},flag:"prova_yardim"},
-    {t:"Başınla selam ver, yokuşa çık",to:"yokus",fx:{y:1}},
-    {t:"Görmeden geç, yokuşa çık",to:"yokus",fx:{k:1}}]},
-
-prova_dinle:{t:"03:08",yer:"Bodrum kapısı",ttl:"Kimse bilmiyor",art:"prova",au:{hum:.25,rain:.4},
- x:`Gitarlı olan kılıfın fermuarını yarıya kadar açıyor, ıslanmasın diye geri kapatıyor.
-
-"Kendi şarkılarımızı," diyor. "Kimse bilmiyor daha. Belki hiç bilmeyecek."
-
-Davulcu gülüyor: "Bilmesin. Biz biliyoruz ya."
-
-Amfili olan sana bir fotokopi uzatıyor: elle çizilmiş bir afiş, tarihi yok, yalnızca bir sokak adı ve "bodrum" kelimesi.`,
- c:[{t:"Fotokopiyi cebine koy, yokuşa çık",to:"yokus",fx:{h:1},item:"fotokopi bir konser ilanı"},
-    {t:"Almadan yokuşa çık",to:"yokus",fx:{k:1}}]},
-
-prova_yardim:{t:"03:12",yer:"Bodrum kapısı",ttl:"Amfi",art:"prova",au:{hum:.35,rain:.35},
- x:`Amfi göründüğünden ağır; içinde yılların kablosu, lehimi, teri var. Sırayla taşıyarak bir minibüs durağına kadar iniyorsunuz.
-
-Yolda kimse konuşmuyor. Durakta zil torbalı olan sigarasını ikiye bölüp birini sana uzatıyor; istemeyince kendi kulağının arkasına sıkıştırıyor.
-
-"Cumartesi gel," diyor gitarlı. "Kapı kapalıysa vur. Biz içerideyiz."
-
-Eline bir fotokopi ilan tutuşturuyorlar.`,
- c:[{t:"İlanı cebine koy, yokuşa dön",to:"yokus",fx:{y:1},item:"fotokopi bir konser ilanı"}]},
-
-kopru:{t:"03:05",yer:"Köprü",ttl:"Köprü",art:"kopru",au:{hum:.25,rain:.2,wind:.7,water:.5},song:"deniz",
- x:`Köprüde rüzgâr başka bir dille konuşuyor.
-
-Korkuluk boyunca oltacılar dizilmiş; her birinin önünde bir kova, bir termos, kısık bir radyo. Aşağıda su simsiyah, şehrin ışıkları içinde kırılıp dağılıyor. Uzaktan bir vapur geçiyor, içi bomboş ama ışıkları yanık.
-
-Yanındaki oltacı sana bakmadan konuşuyor: "Balık yok. Ama biz varız."`,
- c:[{t:"Kibritle oltacının sönmüş ispirto ocağını yak",stay:1,k:"kibrit_hasan",if:{item:"bir kutu kibrit"},use:"bir kutu kibrit",flag:"hasan",fx:{y:1},note:"Cebindeki kibritle",
-     res:`Üçüncü kibritte alev tutuyor. Oltacı başını kaldırmadan "Sağ ol," diyor. Çaydanlık mavi alevin üstünde tıkırdamaya başlıyor.`},
-    {t:"Oltacıyla sohbet et",to:"kopru_olta",fx:{y:1}},
-    {t:"Korkuluğa yaslan, suya bak",to:"kopru_su",fx:{k:1}}]},
-
-kopru_olta:{t:"03:12",yer:"Köprü",ttl:"Tersaneli",art:"kopru",au:{hum:.2,wind:.6,water:.5},
- x:`Adı Hasan. Emekli bir tersane işçisi. Tersanede hangi gemileri yaptıklarını ve nasıl greve çıktıklarını aynı sesle anlatıyor.
-
-"O zamanlar bu köprüde yürüyünce birini tanırdın," diyor. "Şimdi herkes kendi telefonunun içinde yürüyor."
-
-Oltasını çekiyor, boş. Yeniden atıyor. "Bekleyen kaybetmez derler. Yalan. Ama bekleyen hiç değilse orada olur."`,
- ex:[{if:{flag:"hasan"},x:`Çaydanlık ötüyor. Hasan iki bardak dolduruyor, birini sana uzatıyor.`}],
- c:[{t:"Simidini Hasan'la bölüş",stay:1,k:"simit_hasan",if:{item:"büfecinin simidi"},use:"büfecinin simidi",flag:"simit",fx:{y:1},note:"Cebindeki simitle",
-     res:`Hasan simidin yarısını alıyor, bir lokmasını da oltanın iğnesine takıyor. "Balıklar da bir şey yesin," diyor. "Sabah oldu sayılır."`},
-    {t:"Bir süre yanında bekle, sonra meydana yürü",to:"meydan",fx:{d:1,h:1}},
-    {t:"Teşekkür et, yokuşa dön",to:"yokus",fx:{y:1}}]},
-
-kopru_su:{t:"03:10",yer:"Köprü",ttl:"Siyah su",art:"kopru",au:{hum:.15,wind:.8,water:.6},
- x:`Su bir şey söylemiyor. İyi ki de söylemiyor.
-
-Bakarken kendi yüzün dağılıyor; yerine ışıklar, bir martının gölgesi, bir plastik şişe geçiyor. Kimse olmak zorunda olmadığın tek yer burası gibi geliyor.
-
-Cebindeki telefon titriyor. Bakmıyorsun. Rüzgâr ceketinin içine doluyor ve bir an, yalnızca bir an, hiçbir şeyin ağırlığını taşımıyorsun.`,
- c:[{t:"Telefonu kapat, yokuşa tırman",to:"yokus",fx:{k:2},flag:"telefon"},
-    {t:"Kalk, meydana yürü",to:"meydan",fx:{d:1}}]},
-
-yokus:{t:"03:20",yer:"Yokuş",ttl:"Yokuş",art:"yokus",au:{hum:.35,rain:.3},
- x:`Yokuş, şehrin en eski cümlesi gibi: bir türlü bitmiyor. Basamaklar yer yer kırık, aralarından otlar çıkmış.
-
-Sağda ahşap bir evin penceresinden piyano sesi geliyor; aynı dört notayı tekrar tekrar deneyen biri. Solda bir kapının ardında iki kişi kavga ediyor, sonra birden susuyorlar.
-
-Tepede bir apartmanın çatı kapısı. Üstünde paslı bir kilit.`,
- c:[{t:"Durup piyanoyu dinle",to:"yokus_piyano",fx:{h:1}},
-    {t:"Susan kapının önünde bir an bekle",to:"yokus_kapi",fx:{y:1}},
-    {t:"Çatı kapısına anahtarı dene",to:"cati",fx:{k:1},req:"sahipsiz anahtar",use:"sahipsiz anahtar",flag:"anahtar"},
-    {t:"Tepeye, meydana devam et",to:"meydan",fx:{d:1}}]},
-
-yokus_piyano:{t:"03:26",yer:"Yokuş",ttl:"Beşinci nota",art:"yokus",au:{hum:.25,rain:.2},
- x:`Dört nota. Sonra beşinci geliyor, yanlış. Sonra yine dört.
-
-Piyanoyu kim çalıyor bilmiyorsun. Belki bir çocuk, belki yaşlı bir kadın, belki kimse; belki pencerede unutulmuş bir kayıt.
-
-Ama o beşinci notayı arama hâli sana tanıdık geliyor. Bir süre duvara yaslanıp bekliyorsun. Nota bulunmuyor. Işık sönüyor.`,
- c:[{t:"Çatı kapısına anahtarı dene",to:"cati",fx:{k:1},req:"sahipsiz anahtar",use:"sahipsiz anahtar",flag:"anahtar"},
-    {t:"Meydana yürü",to:"meydan",fx:{h:1}}]},
-
-yokus_kapi:{t:"03:25",yer:"Yokuş",ttl:"İçeriden",art:"yokus",au:{hum:.25,rain:.2},
- x:`Kapının ardından önce bir hıçkırık, sonra bir çay kaşığının bardağa çarpma sesi. Barıştılar mı, yoksa yoruldular mı, bilemiyorsun.
-
-Bazı kapılar yalnızca içeriden açılır.
-
-Yine de oradan ayrılırken adımlarını ağırlaştırıyorsun, duysunlar diye: sokakta biri var, yalnız değilsiniz.`,
- c:[{t:"Çatı kapısına anahtarı dene",to:"cati",fx:{k:1},req:"sahipsiz anahtar",use:"sahipsiz anahtar",flag:"anahtar"},
-    {t:"Meydana yürü",to:"meydan",fx:{y:1}}]},
-
-cati:{t:"03:35",yer:"Çatı",ttl:"Çatı",art:"cati",au:{hum:.2,wind:.85,rain:.1},
- x:`Anahtar kilide, yıllardır bu anı bekliyormuş gibi oturuyor. Kapı gıcırdayarak açılıyor.
-
-Çatıda antenler, çamaşır ipleri, kırık bir sandalye. Önünde bütün şehir: kubbeler, vinçler, kapkara bir deniz şeridi, uzakta bir köprünün ışıkları.
-
-Rüzgâr ipteki tek gömleği bayrak gibi sallıyor. Buradan bakınca kimse küçük değil. Kimse büyük de değil.
-
-Anahtarı kilitte bırakıyorsun. Belki bir sonraki uykusuz onu bulur.`,
- c:[{t:"Kırık sandalyeye otur, şehri izle",to:"cati_izle",fx:{h:1,k:1}},
-    {t:"Şehre doğru bir şey bağır",to:"cati_bagir",fx:{d:2}}]},
-
-cati_izle:{t:"03:50",yer:"Çatı",ttl:"Pencere sayımı",art:"cati",au:{hum:.2,wind:.6},
- x:`Şehri izlemek onu saymak gibi: bir ışık sönüyor, bir başkası yanıyor. Bir hastane, bir fırın, bir gece kulübünün yorgun tabelası.
-
-Her pencerenin ardında bir hikâye, çoğu yarım.
-
-Sandalyenin altında biri bir kibrit kutusu unutmuş. İçinde tek bir kibrit var. Yakmıyorsun. Sabaha saklıyorsun.`,
- c:[{t:"Aşağı in, meydana yürü",to:"meydan",fx:{h:1},item:"tek kibritlik kutu"}]},
-
-cati_bagir:{t:"03:46",yer:"Çatı",ttl:"Cevap",art:"cati",au:{hum:.2,wind:.7},
- x:`Ne bağırdığını sen de tam bilmiyorsun. Bir isim, yarım bir cümle, belki yalnızca "hey".
-
-Ses antenlere çarpıp dağılıyor. Karşı çatıda bir ışık yanıyor, bir adam pencereden bakıyor. Sonra o da bir şey bağırıyor; anlaşılmıyor ama cevap olduğu belli. Sonra biri daha. Bir köpek. Uzakta bir korna.
-
-Şehir, bir an için, konuşuyor.`,
- c:[{t:"Aşağı in, meydana yürü",to:"meydan",fx:{y:1}}]},
-
-meydan:{t:"03:40",yer:"Meydan",ttl:"Boş meydan",art:"meydan",au:{hum:.5,rain:.2},song:"derdini",
- x:`Meydan bomboş ve fazla aydınlık.
-
-Bir belediye otobüsü durakta motorunu kapatmış bekliyor, şoför direksiyonun başında uyukluyor. Köşede bir polis aracının mavi ışığı sessizce dönüyor.
-
-Burada bir zamanlar binlerce kişi aynı anda bağırmıştı. Şimdi güvercinler bile uyuyor. Taşlarda hâlâ boya izleri var; silinmiş, silinmemiş.`,
- ex:[{if:{flag:"prova_yardim"},x:`Kolların amfinin ağırlığını hâlâ taşıyor.`}],
- dom:{y:`Şoförün başı göğsüne düşmüş. Uyandığında birinin ona bir çay getirmesini diliyorsun.`,
-      h:`Taşlardaki boya izlerinin hangi yıldan kaldığını çıkarmaya çalışıyorsun. Biri seninle yaşıt olmalı.`,
-      d:`Köşeye yeni bir inşaat panosu dikilmiş: "Kentsel yenileme." Altındaki eski duvarı kimse sormamış.`,
-      k:`Meydana hangi sokaktan girdiğini unutuyorsun. Bütün sokaklar aynı ışıkla bakıyor.`},
- c:[{t:"Konser ilanını otobüs durağının camına sıkıştır",stay:1,k:"afis_durak",if:{item:"fotokopi bir konser ilanı"},use:"fotokopi bir konser ilanı",flag:"afis",fx:{d:1},note:"Cebindeki ilanla",
-     res:`Bandın yok; ilanı camla çerçevenin arasına sıkıştırıyorsun. Uyuyan şoför bir gözünü açıp okuyor, sonra yeniden kapatıyor.`},
-    {t:"Banka otur, o kalabalığı hatırla",to:"meydan_bank",fx:{h:1,d:1}},
-    {t:"Cebindeki kalemle duvara bir şey yaz",to:"yazi",fx:{d:2}},
-    {t:"Gözlerini kaçır, hızlı adımlarla geç",to:"meyhane",fx:{k:1}}]},
-
-meydan_bank:{t:"03:46",yer:"Meydan",ttl:"Hatıra",art:"meydan",au:{hum:.4,rain:.15},
- x:`Gözlerini kapatınca meydan doluyor. Pankartlar, omuzlar. Biri sana su uzatıyor, biri bir marşın ortasında sesini kaybediyor. Sonra bir düdük, bir koşu, bir kapı eşiğine sığınan yabancılar.
-
-Gözlerini açınca otobüs şoförü uyanmış, sana el sallıyor. Belki o da hatırlıyor.
-
-Şehir hafızasını taşlarında değil, oturanlarda saklıyor.`,
- c:[{t:"Şoföre el salla, yürümeye devam et",to:"meyhane",fx:{y:1}},
-    {t:"Kalk, duvara bir şey yaz",to:"yazi",fx:{d:1}}]},
-
-yazi:{t:"03:52",yer:"Duvar",ttl:"Duvar",art:"yazi",au:{hum:.35,rain:.2},
- x:`Kalem ıslak duvarda zorlanıyor, harfler titriyor.
-
-Sabah biri okuyacak. Belki bir temizlik işçisi, belki bir öğrenci, belki kimse. Belki belediye üstünü boyayacak.
-
-Önemli olan yazılmış olması. Ne yazıyorsun?`,
- c:[{t:"Buradaydık.",to:"meyhane",fx:{h:1},word:"Buradaydık."},
-    {t:"Uyumadık.",to:"meyhane",fx:{d:1},word:"Uyumadık."},
-    {t:"Adını unutmadık.",to:"meyhane",fx:{h:1,y:1},word:"Adını unutmadık."}]},
-
-meyhane:{t:"04:05",yer:"Meyhane",ttl:"Son masa",art:"meyhane",au:{hum:.55,rain:.1},song:"buyukanne",
- x:`Ara sokakta kapanmak üzere bir meyhane. Garson sandalyeleri ters çevirip masaların üstüne diziyor.
-
-Yalnızca köşedeki masa direniyor: üç kişi, bir şişe, bir tabak kavun kabuğu. Biri eski bir türküyü yarım yamalak mırıldanıyor, öteki sözleri düzeltiyor, üçüncüsü gülüyor.
-
-Camın buğusunda parmakla çizilmiş bir yüz.`,
- ex:[{if:{flag:"radyo"},x:`Tezgâhın arkasındaki radyoda anahtarcıda duyduğun gece programı sürüyor. Spiker şimdi meyhanecilere selam gönderiyor.`}],
- c:[{t:"Masadakiler seni çağırırsa otur",to:"meyhane_masa",fx:{y:2}},
-    {t:"Garsona sandalyeleri dizmekte yardım et",to:"meyhane_garson",fx:{y:1,d:1},flag:"garson"},
-    {t:"Camdaki yüze bak, yürümeye devam et",to:"kitapci",fx:{k:1}}]},
-
-meyhane_masa:{t:"04:12",yer:"Meyhane",ttl:"On dokuz ev",art:"meyhane",au:{hum:.5},
- x:`Davet, bir sandalyenin ayakla itilmesiyle geliyor.
-
-Masadakiler emekli bir öğretmen, bir kargo şoförü ve adını söylemeyen bir kadın. Bu şehirde kaç kez taşındıklarını sayıyorlar: kira, kentsel dönüşüm, bir ayrılık, bir deprem korkusu. Toplam on dokuz ev.
-
-"Her taşınmada bir kitap kaybettim," diyor öğretmen. "Şimdi kütüphanem kayıp kitaplardan ibaret."
-
-Kadeh kaldırıyorlar: gidenlere, kalanlara, gece yürüyenlere.`,
- c:[{t:"Cebindeki kayıp ilanı parçasını öğretmene göster",stay:1,k:"ilan_goster",if:{item:"kayıp ilanından bir parça",noflag:"ilan_gosterildi"},flag:"ilan_gosterildi",fx:{h:1},note:"Cebindeki ilan parçasıyla",
-     res:`Öğretmen gözlüğünü alnından indiriyor. Yüzü tanımıyor; kâğıdı tanıyor. "Bu ilanları eskiden bir mahalle matbaası basardı," diyor. "Matbaa kapandı, ilanlar durmadı." Parçayı ışığa tutuyor, bir süre bırakmıyor.`},
-    {t:"Parçayı öğretmene bırak",stay:1,k:"ilan_birak",if:{item:"kayıp ilanından bir parça",flag:"ilan_gosterildi"},use:"kayıp ilanından bir parça",flag:"ilan_birakildi",fx:{y:1},
-     res:`"Saklarım," diyor, cüzdanının fotoğraf bölmesine yerleştiriyor. "Belki öbür yarısı da bir gün bir masaya gelir."`},
-    {t:"Kitapçının sokağından geç",to:"kitapci",fx:{y:1}},
-    {t:"Sahile, ilk vapura yürü",to:"iskele",fx:{y:1}}]},
-
-meyhane_garson:{t:"04:10",yer:"Meyhane",ttl:"Vardiya sonu",art:"meyhane",au:{hum:.5},
- x:`Garson genç, yüzünde iki vardiyanın yorgunluğu. Sandalyeleri birlikte diziyorsunuz, sessizce, bir ritim tutturarak.
-
-İşin sonunda sana bir bardak su veriyor ve ilk kez gülümsüyor. "Kimse yardım etmez," diyor. "Herkes müşteri."
-
-Sonra önlüğünü çıkarıp kapıyı kilitliyor ve seninle aynı yöne yürümeye başlıyor. Bir süre konuşmadan, yan yana.`,
- c:[{t:"Birlikte kitapçının sokağından geçin",to:"kitapci",fx:{y:1}},
-    {t:"Birlikte sahile inin",to:"iskele",fx:{y:1,d:1}}]},
-
-kitapci:{t:"04:40",yer:"Kitapçı-kafe",ttl:"Kapalı kitapçı",art:"kitapci",au:{hum:.3},song:"acinin",
- x:`Dar bir caddede, kepengi yarıya kadar inik bir kitapçı-kafe. Camın ardında raflar karanlıkta sıra sıra uyuyor; sırtlardaki harfleri seçemiyorsun ama orada olduklarını biliyorsun.
-
-Vitrinde, bir yığın ikinci el kitabın üstünde bir kedi kıvrılmış. Bir gözünü açıp sana bakıyor, sonra yeniden kapatıyor.
-
-Kapının camına elle yazılmış bir kâğıt: "Kitap bırakan da, alan da bizdendir."`,
- ex:[{if:{flag:"garson"},x:`Garson yanında, vitrine senden uzun bakıyor. "Burada bir kere kitap okudum," diyor. "Kimse kalk demedi."`}],
- c:[{t:"Kartpostalı kepenkle eşiğin arasından içeri bırak",stay:1,k:"kartpostal",if:{item:"adı silinmiş bir kartpostal"},use:"adı silinmiş bir kartpostal",flag:"kartpostal",fx:{h:1},note:"Cebindeki kartpostalla",
-     res:`Kartpostal eşikten kayıp karanlığa düşüyor. Kedi başını kaldırıp sesin geldiği yere bakıyor. Sabah ilk gelen onu bulacak; kimden geldiğini bilmeyecek. Sen de bilmiyorsun.`},
-    {t:"Camın buğusuna bir not yaz: 'Gece buradan geçtim.'",to:"iskele",fx:{h:1}},
-    {t:"Kediyle bir süre bakış",to:"iskele",fx:{k:1}},
-    {t:"Sabah açılınca geri gelmeye söz ver",to:"iskele",fx:{y:1,d:1}}]},
-
-iskele:{t:"05:20",yer:"İskele",ttl:"İlk vapur",art:"iskele",au:{hum:.3,water:.7,wind:.3,horn:1},song:"paydos",
- x:`İskelede ilk vapuru bekleyenler: gece vardiyasından dönen hemşireler, temizlik işçileri, eli poşetli bir fırıncı çırağı, başını cama dayamış uyuyan bir öğrenci.
-
-Kimse konuşmuyor ama herkes birbirine yer açıyor.
-
-Ufuk çizgisi grinin bir tık açığına dönüyor. Martılar uyanıyor. Gişedeki memur camı açıp esniyor. Vapur uzaktan düdüğünü çalıyor.`,
- ex:[{if:{flag:"selam"},x:`Kuyrukta bir an, gece karşı pencerede sigara içen kişiyi görür gibi oluyorsun. Sonra kalabalık kapanıyor.`},
-     {if:{flag:"kartpostal"},x:`Kitapçının ışığını sabah ilk yakan, eşikte adı silinmiş bir kartpostal bulacak.`},
-     {if:{word:1},x:`Meydan tarafından bir belediye kamyonu geçiyor, boya kokuyor. Duvardaki "{word}" öğlene kadar kalır mı, bilmiyorsun.`}],
- dom:{y:`Bekleyenlerin arasında sana da bir yer ayrılmış gibi.`,
-      h:`Bu iskeleyi çocukken de gördüğünü düşünüyorsun. Belki de yalnızca bir fotoğrafını.`,
-      d:`Vardiyadan çıkanların yüzlerine bakıyorsun. Şehir bu insanların uykusuzluğuyla ayakta duruyor.`,
-      k:`Saatin kaç olduğunu bilmiyorsun. Telefonun cebinde, kapalı ve ağır.`},
- c:[{t:"Simidini fırıncı çırağıyla bölüş",stay:1,k:"simit_cirak",if:{item:"büfecinin simidi"},use:"büfecinin simidi",flag:"simit_cirak",fx:{y:1},note:"Cebindeki simitle",
-     res:`Çırak önce gülüyor: "Ben fırından geliyorum ya." Sonra yine de yarısını alıyor. "Bizimki daha sıcak ama. Yarın gel."`},
-    {t:"Son kibriti gişe memuruna uzat",stay:1,k:"memur",if:{item:"tek kibritlik kutu"},use:"tek kibritlik kutu",flag:"memur",fx:{y:1},note:"Cebindeki tek kibritle",
-     res:`Memurun çakmağı çoktan bitmiş. Kibriti camın altından uzatıyorsun. Sigarasını yakıp dumanı dışarı üflüyor. "İlk vapur benden," diyor; şaka mı, bilmiyorsun.`},
-    {t:"Vapura bin, kalabalığa karış",to:"son",fx:{y:1}},
-    {t:"Bankta otur, ceplerindekileri tek tek say",to:"son",fx:{h:2}},
-    {t:"Ayakta kal, güneşin doğuşunu karşıla",to:"son",fx:{d:2}},
-    {t:"Arkanı dön, yürümeye devam et",to:"son",fx:{k:2}}]}
-};
-
-const ENDS = {
- y:{ttl:"Kalabalığa karışan",song:"sarilma",t:"05:47",
-  sub:{simit:[{if:{flag:"simit_cirak"},x:`Fırıncı çırağı yanına oturuyor, poşetinden sıcak bir simit çıkarıp yarısını sana uzatıyor: "Ödeştik." Adını bilmiyorsun. Bilmen gerekmiyor.`},{x:`Yanına oturan kadın poşetinden bir simit çıkarıp ikiye bölüyor, yarısını sana uzatıyor. Tanımıyorsun. Tanıman gerekmiyor.`}]},
-  x:`Vapur iskeleye yanaşıyor ve herkes aynı anda ayağa kalkıyor. İçeride çay kokusu, buğulu camlar, uykulu yüzler.
-
-{simit}
-
-Bütün gece şehrin kıyısında tek başına yürüdüğünü sanıyordun. Değilmiş. Birileri bütün gece seninle aynı anda uyanıktı.`,
-  v:"Gece boyunca kapılar çaldın, bardaklar tuttun, el salladın. Şehir seni yabancı saymadı."},
- h:{ttl:"Şehrin arşivcisi",song:"uyan",t:"05:52",
-  ex:[{if:{flag:"ilan_birakildi"},x:`Bir öğretmenin cüzdanında artık bir yüzün yarısı duruyor. Belki bir gün öbür yarısı da bulunur.`}],
-  x:`Güneş önce karşı kıyının pencerelerine vuruyor, sonra suya, en son sana.
-
-Ceplerin dolu: bir gecenin kırıntıları, birilerinin unuttukları, senin unutmak istemediklerin.
-
-Şehir her sabah üstüne yeni bir afiş yapıştırıyor. Ama altında ne olduğunu artık biliyorsun. Birinin bunu hatırlaması gerekiyordu. Bu gece o kişi sendin.`,
-  v:"Afişlerin altına, taşların arasına, yarım kalan notalara baktın. Gece sana emanetlerini bıraktı."},
- d:{ttl:"Teslim olmayan",song:"olumsuzler",t:"05:49",
-  ex:[{if:{flag:"afis"},x:`Bir otobüs durağının camında elle çizilmiş bir ilan duruyor: cumartesi, bir bodrumda.`}],
-  x:`Sabah geldi ve sen hâlâ ayaktasın.
-
-Gece boyunca hiçbir şey çözülmedi: kira aynı, haberler aynı, yorgunluk aynı. Ama artık bir duvarda bir cümle, bir çatıda bir ses, bir meydanda bir hatıra var.
-
-Teslim olmamak bazen yalnızca uyumamaktır. Bazen de sabah olunca yeniden yola çıkmak. Simitçinin tezgâhı açılıyor. Gün başlıyor ve sen ondan korkmuyorsun.`,
-  v:"Susmadın, kaçmadın, oturup bekledin. Gecenin en dik yokuşu sana boyun eğdi."},
- k:{ttl:"Kaybolmayı bilen",song:"kaybolmam",t:"05:44",
-  x:`Vapura binmiyorsun. Eve de dönmüyorsun.
-
-Sahil boyunca, bilmediğin bir mahalleye doğru yürüyorsun, sokak adlarını okumadan. Telefonun sessiz, adres yok, plan yok.
-
-Bu gece kaybolmak bir kaçış değildi; şehri ilk kez haritasız görmekti. İlk ışıkta bir köşede durup nerede olduğunu bilmediğini fark ediyorsun. İlk kez, bu seni korkutmuyor.`,
-  v:"Haritayı bıraktın, kedileri ve suyu izledin. Şehir sana, kaybolanlara gösterdiği yüzünü gösterdi."}
-};
-const STAT_NAMES = {y:"Yakınlık",h:"Hafıza",d:"Direnç",k:"Kaybolma"};
-/* Gecenin izleri: rapora seçilerek giren küçük anlar. Sıra önemlidir; kartta en fazla üçü görünür. */
-const TRACES = [
-  ["kartpostal","Bir kartpostalı kitapçının eşiğine bıraktın"],
-  ["ilan_birakildi","Bir kayıp ilanını bir öğretmene emanet ettin"],
-  ["afis","Bir konser ilanını durağın camına sıkıştırdın"],
-  ["prova_yardim","Bir amfiyi minibüs durağına taşıdın"],
-  ["hasan","Bir oltacının ocağını yaktın"],
-  ["simit","Simidini bir oltacıyla bölüştün"],
-  ["simit_cirak","Simidini bir fırıncı çırağıyla bölüştün"],
-  ["memur","Son kibriti bir gişe memuruna verdin"],
-  ["anahtar","Bir çatı kapısını açıp anahtarı kilitte bıraktın"],
-  ["radyo","Bir radyonun sesini geri getirdin"],
-  ["garson","Bir garsonla sandalye dizdin"],
-  ["selam","Karşı penceredeki birine el salladın"]
-];
+/* ---------- İçerik ----------
+   Hikâye, şarkılar, sonlar, kütüphane ve arşiv data/ klasöründeki JSON dosyalarındadır.
+   İçeriği değiştirmek için kodu değil bu dosyaları düzenlemek yeterlidir. */
+let SONGS={},N={},ENDS={},STAT_NAMES={},TRACES=[],LIB=null,ARC=null;
+async function loadJSON(f){const r=await fetch("data/"+f,{cache:"no-cache"});if(!r.ok)throw new Error(f+" "+r.status);return r.json()}
+async function loadContent(){
+  const [so,sa,sn]=await Promise.all(["sarkilar.json","sahneler.json","sonlar.json"].map(loadJSON));
+  SONGS=so.sarkilar;N=sa.sahneler;ENDS=sn.sonlar;STAT_NAMES=sn.eksenler;TRACES=sn.izler;
+}
 
 /* ---------- Durum ---------- */
 const KEY = "geceYuruyusu.v1", KEY_END = "geceYuruyusu.sonlar", KEY_SND = "geceYuruyusu.ses", KEY_GRAIN = "geceYuruyusu.gren";
@@ -604,7 +321,7 @@ function ransom(el,text,seed){
 
 /* ---------- Kolaj çizimi ---------- */
 const art=$("art"), gr=$("grain");
-let artKind="kapak", artSeed="kapak";
+let artKind="kapak", artSeed="kapak", artWord=null;
 function sizeCanvas(c,scale=1){const b=c.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2)*scale;c.width=Math.max(1,Math.round(b.width*d));c.height=Math.max(1,Math.round(b.height*d));return d}
 function torn(x,ctx,X,Y,W,H,fill,r,rot=0){
   ctx.save();ctx.translate(X+W/2,Y+H/2);ctx.rotate(rot);ctx.beginPath();
@@ -747,7 +464,7 @@ function drawArt(){
   }
   // kırmızı bant
   torn(0,ctx,W*(.05+r()*.6),H*(.05+r()*.8),W*.2,H*.045,RED,r,(r()-.5)*.6);
-  label(ctx,r,KIND_WORD[K]||"GECE",W*.04,H*.93,Math.max(18,Math.min(W,H)*.1),(r()-.5)*.08);
+  label(ctx,r,artWord||KIND_WORD[K]||"GECE",W*.04,H*.93,Math.max(18,Math.min(W,H)*.1),(r()-.5)*.08);
 }
 
 /* ---------- Gren ve yağmur ---------- */
@@ -852,7 +569,8 @@ function msgSound(t){$("bSound").textContent=t}
 
 /* ---------- Oynatma ---------- */
 let typing=null;
-function show(id){for(const s of ["cover","play","report"])$(s).classList.toggle("hide",s!==id)}
+const VIEWS=["cover","play","report","epilog","defter","kutuphane","arsiv","hakkinda","baskasi"];
+function show(id){for(const s of VIEWS)$(s).classList.toggle("hide",s!==id);closeMenu()}
 function has(item){return S.items.includes(item)}
 /* Koşul: {item, flag, noflag, word}. Hepsi sağlanırsa doğru. */
 function cond(c){return !c||((!c.item||has(c.item))&&(!c.flag||!!S.flags[c.flag])&&(!c.noflag||!S.flags[c.noflag])&&(!c.word||!!S.word))}
@@ -1011,15 +729,30 @@ function finish(){
   const rt=$("rtxt");
   typeText(rt,endText(e),()=>{});
   window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
-  $("bShare").classList.add("hide");
-  makeCard().then(url=>{$("rimg").src=url;$("bShare").classList.toggle("hide",!canShareCard())}).catch(()=>{});
+  $("bShare").classList.add("hide");$("linkBox").classList.add("hide");$("linkBox").textContent="";
+  const prev=curRec&&curRec.id===recId()?curRec:null;
+  curRec=prev||recFromState();keepLabel();clearHash();
+  makeCard(curRec).then(url=>{$("rimg").src=url;$("bShare").classList.toggle("hide",!canShareCard())}).catch(()=>{});
 }
 function endTime(){return fmtMin(S.endClock||toMin(ENDS[S.end].t))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-/* ---------- Gece Raporu kartı (1080x1920) ---------- */
+/* ---------- Gece kaydı ----------
+   Bir gecenin bütün izi tek bir küçük kayıtta durur. Kart, metin, Gece Defteri ve paylaşım bağlantısı
+   hep bu kayıttan üretilir; PNG saklanmaz, gerektiğinde yeniden çizilir. */
 const GAME_URL="https://izzetfiratorfa.github.io/gece-yuruyusu/";
-function todayTR(){return new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}
+const KEY_DEF="geceYuruyusu.defter", DEF_MAX=200;
+function localISO(t){const d=new Date(t||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function trDate(iso){const [y,m,d]=String(iso||localISO()).split("-").map(Number);return new Date(y,(m||1)-1,d||1).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}
+function todayTR(){return trDate(localISO())}
+function recId(){if(!S.started)S.started=Date.now();return `${S.started}-${S.end}`}
+function recFromState(){
+  return {v:1,id:recId(),tarih:localISO(S.started),bas:"02:14",bit:endTime(),rota:S.route.slice(),son:S.end,
+    cep:S.items.slice(),kullanilan:S.used.slice(),izler:TRACES.filter(([f])=>S.flags[f]).map(([f])=>f),soz:S.word||"",
+    sarki:ENDS[S.end].song,eksen:{...S.s},not:"",sonCumle:""};
+}
+function recTraces(rec){const m=new Map(TRACES);return (rec.izler||[]).filter(f=>m.has(f)).map(f=>m.get(f))}
+let curRec=null;
 function lines(ctx,text,maxW){const words=String(text).split(/\s+/).filter(Boolean),out=[];let line="";for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
 /* Bir listeyi en fazla maxL satıra sığdırır: sığmazsa baştan ve sondan durak bırakıp ortayı "…" ile kısaltır. */
 function fitList(ctx,arr,sep,maxW,maxL){
@@ -1028,50 +761,48 @@ function fitList(ctx,arr,sep,maxW,maxL){
   const L=lines(ctx,arr.join(sep),maxW).slice(0,maxL);L[maxL-1]=L[maxL-1].replace(/\s*\S*$/,"")+" …";return L;
 }
 const CARD={panelTop:420,panelBottom:1650,x:110,w:860};
-function cardBlocks(ctx,sc){
+function cardBlocks(ctx,sc,rec){
   /* İçeriği ölçüp satırlara böler; sc (ölçek) küçüldükçe yazı ve aralıklar küçülür. */
-  const e=ENDS[S.end],so=SONGS[e.song],f=n=>Math.round(n*sc),B=[];
+  const e=ENDS[rec.son],so=SONGS[rec.sarki],f=n=>Math.round(n*sc),B=[];
   const add=(font,txt,lh,gap,maxL,list,sep)=>{ctx.font=font;const L=list?fitList(ctx,list,sep,CARD.w,maxL):lines(ctx,txt,CARD.w).slice(0,maxL);B.push({font,L,lh,gap})};
-  add(`${f(30)}px 'Courier Prime'`,`Çıkış 02:14  ·  Varış ${endTime()}`,f(42),f(18),1);
+  add(`${f(30)}px 'Courier Prime'`,`Çıkış ${rec.bas}  ·  Varış ${rec.bit}`,f(42),f(18),1);
   add(`${f(84)}px Anton`,e.ttl.toLocaleUpperCase("tr"),f(92),f(14),2);
   add(`${f(32)}px 'Courier Prime'`,e.v,f(44),f(26),5);
   B.push({bars:true,h:f(52)*4,gap:f(22),sc});
   const head=(t)=>add(`bold ${f(28)}px 'Courier Prime'`,t,f(40),0,1);
-  head("Güzergâh");add(`${f(30)}px 'Courier Prime'`,"",f(42),f(18),3,S.route," → ");
-  const kept=cardItems();
-  if(kept.length){head("Cebinde kalanlar");add(`${f(30)}px 'Courier Prime'`,"",f(42),f(18),2,kept,", ")}
-  const tr=traces().slice(0,3);
+  head("Güzergâh");add(`${f(30)}px 'Courier Prime'`,"",f(42),f(18),3,rec.rota," → ");
+  if(rec.cep.length){head("Cebinde kalanlar");add(`${f(30)}px 'Courier Prime'`,"",f(42),f(18),2,rec.cep,", ")}
+  const tr=recTraces(rec).slice(0,3);
   if(tr.length){head("Gecenin izleri");for(const t of tr)add(`${f(28)}px 'Courier Prime'`,"· "+t,f(38),0,2);B[B.length-1].gap=f(18)}
-  if(S.word){head("Duvara yazdığın");add(`italic ${f(40)}px 'Courier Prime'`,"“"+S.word+"”",f(52),f(18),2)}
+  if(rec.soz){head("Duvara yazdığın");add(`italic ${f(40)}px 'Courier Prime'`,"“"+rec.soz+"”",f(52),f(18),2)}
   head("Gecenin şarkısı");add(`${f(30)}px 'Courier Prime'`,`Peyk · ${so.t} (${so.al})`,f(42),0,2);
   return B;
 }
-function cardItems(){return S.items.slice()}
 function blocksHeight(B){return B.reduce((h,b)=>h+(b.bars?b.h:b.L.length*b.lh)+b.gap,0)}
-async function makeCard(){
+async function makeCard(rec){
+  rec=rec||curRec;
   try{await Promise.all(["48px Anton","40px 'Courier Prime'","bold 40px 'Courier Prime'","italic 40px 'Courier Prime'","40px 'Abril Fatface'","40px 'Archivo Black'"].map(f=>document.fonts.load(f)))}catch(e){}
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");
-  const k=S.end,r=rng("kart"+k+S.route.join());
+  const k=rec.son,r=rng("kart"+k+rec.rota.join());
   ctx.fillStyle="#050505";ctx.fillRect(0,0,W,H);
   for(let i=0;i<10;i++)torn(0,ctx,r()*W-100,r()*H-100,300+r()*500,200+r()*500,["#141413","#1c1b19","#222120"][i%3],r,(r()-.5)*.5);
   halftone(ctx,0,0,W,520,16,(u,v)=>.8-v,"rgba(232,230,223,.14)");
   label(ctx,r,"GECE",70,190,130,-.03);
   label(ctx,r,"RAPORU",230,340,130,.02);
   torn(0,ctx,640,90,340,54,RED,r,.06);
-  ctx.fillStyle="#fff";ctx.font="bold 30px 'Courier Prime'";ctx.save();ctx.translate(810,118);ctx.rotate(.06);ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(todayTR(),0,0);ctx.restore();
+  ctx.fillStyle="#fff";ctx.font="bold 30px 'Courier Prime'";ctx.save();ctx.translate(810,118);ctx.rotate(.06);ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(trDate(rec.tarih),0,0);ctx.restore();
   torn(0,ctx,60,CARD.panelTop,960,CARD.panelBottom-CARD.panelTop,P,r,-.006);
-  // yerleşim: sığana kadar ölçeği küçült
-  const room=CARD.panelBottom-CARD.panelTop-110;let sc=1,B=cardBlocks(ctx,sc);
-  while(blocksHeight(B)>room&&sc>.62){sc-=.04;B=cardBlocks(ctx,sc)}
+  const room=CARD.panelBottom-CARD.panelTop-110;let sc=1,B=cardBlocks(ctx,sc,rec);
+  while(blocksHeight(B)>room&&sc>.62){sc-=.04;B=cardBlocks(ctx,sc,rec)}
   ctx.textBaseline="alphabetic";let y=CARD.panelTop+70;
+  const ax=rec.eksen||{y:0,h:0,d:0,k:0};
   for(const b of B){
-    if(b.bars){const mx=Math.max(1,...Object.values(S.s)),rowH=b.h/4;
+    if(b.bars){const mx=Math.max(1,...Object.values(ax)),rowH=b.h/4;
       for(const key of ["y","h","d","k"]){ctx.font=`bold ${Math.round(28*b.sc)}px 'Courier Prime'`;ctx.fillStyle="#111";ctx.fillText(STAT_NAMES[key],CARD.x,y+rowH*.55);
-        ctx.fillStyle="#cfccc3";ctx.fillRect(360,y+rowH*.12,600,rowH*.5);ctx.fillStyle=key===k?RED:"#111";ctx.fillRect(360,y+rowH*.12,600*(Math.max(0,S.s[key])/mx),rowH*.5);y+=rowH}
+        ctx.fillStyle="#cfccc3";ctx.fillRect(360,y+rowH*.12,600,rowH*.5);ctx.fillStyle=key===k?RED:"#111";ctx.fillRect(360,y+rowH*.12,600*(Math.max(0,ax[key]||0)/mx),rowH*.5);y+=rowH}
       y+=b.gap;continue}
     ctx.font=b.font;ctx.fillStyle="#111";for(const l of b.L){ctx.fillText(l,CARD.x,y);y+=b.lh}y+=b.gap;
   }
-  // alt bilgi: oyunun adı ve adresi
   ctx.textAlign="center";
   torn(0,ctx,300,1690,480,64,RED,r,-.02);
   ctx.fillStyle="#fff";ctx.font="44px Anton";ctx.fillText("GECE YÜRÜYÜŞÜ",W/2,1740);
@@ -1081,20 +812,20 @@ async function makeCard(){
   ctx.textAlign="start";
   const id=ctx.getImageData(0,0,W,H),a=id.data;for(let i=0;i<a.length;i+=4){const n=(Math.random()-.5)*28;a[i]+=n;a[i+1]+=n;a[i+2]+=n}ctx.putImageData(id,0,0);
   const blob=await new Promise(res=>c.toBlob(res,"image/png"));
-  cardBlob=blob;cardScale=sc;
+  cardBlob=blob;cardScale=sc;cardRec=rec;
   if(cardURL)URL.revokeObjectURL(cardURL);
   cardURL=URL.createObjectURL(blob);
   return cardURL;
 }
-let cardBlob=null,cardURL=null,cardScale=1;
-function cardName(){return `gece-raporu-${new Date().toLocaleDateString("sv")}.png`}
-function reportText(){
-  const e=ENDS[S.end],so=SONGS[e.song],kept=cardItems();
-  return `GECE RAPORU · ${todayTR()}
-Çıkış 02:14 · Varış ${endTime()}
+let cardBlob=null,cardURL=null,cardScale=1,cardRec=null;
+function cardName(rec){return `gece-raporu-${(rec||cardRec||{}).tarih||localISO()}.png`}
+function reportText(rec){
+  rec=rec||curRec;const e=ENDS[rec.son],so=SONGS[rec.sarki],tr=recTraces(rec);
+  return `GECE RAPORU · ${trDate(rec.tarih)}
+Çıkış ${rec.bas} · Varış ${rec.bit}
 ${e.ttl}
 ${e.v}
-Güzergâh: ${S.route.join(" → ")}${kept.length?`\nCebinde kalanlar: ${kept.join(", ")}`:""}${traces().length?`\nGecenin izleri: ${traces().join("; ")}`:""}${S.word?`\nDuvara yazdığın: "${S.word}"`:""}
+Güzergâh: ${rec.rota.join(" → ")}${rec.cep.length?`\nCebinde kalanlar: ${rec.cep.join(", ")}`:""}${tr.length?`\nGecenin izleri: ${tr.join("; ")}`:""}${rec.soz?`\nDuvara yazdığın: "${rec.soz}"`:""}
 Gecenin şarkısı: Peyk · ${so.t}
 İrfan Alış'ın anısına · Peyk'e saygıyla
 Gece Yürüyüşü: ${GAME_URL}`;
@@ -1103,36 +834,239 @@ let dl=null;
 window.claude?.use?.("downloads").then(x=>{dl=x}).catch(()=>{});
 function cardFile(){try{return new File([cardBlob],cardName(),{type:"image/png"})}catch(e){return null}}
 function canShareCard(){const f=cardBlob&&cardFile();try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}}
-async function shareCard(){
-  const m=$("msg");if(!cardBlob){m.textContent="Kart hazırlanıyor, bir saniye sonra yeniden dene.";return}
+async function shareCard(m){
+  m=m||$("msg");if(!cardBlob){m.textContent="Kart hazırlanıyor, bir saniye sonra yeniden dene.";return}
   try{await navigator.share({files:[cardFile()],title:"Gece Yürüyüşü",text:`Bu gece İstanbul'da yürüdüm, sabah olunca yanımda bunlar kaldı. ${GAME_URL}`});m.textContent="Paylaşım ekranı açıldı."}
   catch(err){if(err?.name==="AbortError"){m.textContent="";return}m.textContent="Paylaşılamadı. Kartı PNG olarak kaydedebilirsin."}
 }
-async function saveCard(){
-  const m=$("msg");
-  if(!cardBlob){m.textContent="Kart hazırlanıyor, bir saniye sonra yeniden dene.";return}
+/* Dosya kaydetme: claude.ai'de indirme izni, kendi adresinde indirme bağlantısı, olmazsa uyarı. */
+async function saveFile(name,data,m,type){
   if(dl){
-    try{await dl.save({filename:cardName(),data:cardBlob});m.textContent="Kart kaydedildi.";}
-    catch(err){m.textContent=err?.code==="declined"?"Kaydetme iptal edildi.":"Kaydedilemedi. Kartın üstüne basılı tutup görseli kaydedebilirsin."}
-    return;
+    try{await dl.save({filename:name,data});m.textContent="Kaydedildi.";}
+    catch(err){m.textContent=err?.code==="declined"?"Kaydetme iptal edildi.":"Kaydedilemedi."}
+    return true;
   }
   if(window.top===window.self){
-    const a=document.createElement("a"),u=URL.createObjectURL(cardBlob);a.href=u;a.download=cardName();document.body.appendChild(a);a.click();a.remove();
+    const blob=data instanceof Blob?data:new Blob([data],{type:type||"application/octet-stream"});
+    const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(u),60000);
-    m.textContent="Kart indirildi. İndirme olmadıysa kartın üstüne basılı tutup görseli kaydedebilirsin.";return}
-  m.textContent="Burada indirme yok. Kartın üstüne basılı tutup görseli kaydedebilirsin.";
+    m.textContent="İndirildi. İndirme başlamadıysa tarayıcın engellemiş olabilir.";return true}
+  return false;
 }
-async function copyReport(){
-  try{await navigator.clipboard.writeText(reportText());$("msg").textContent="Rapor kopyalandı."}
-  catch(e){$("msg").textContent="Kopyalanamadı."}
+async function saveCard(m){
+  m=m||$("msg");
+  if(!cardBlob){m.textContent="Kart hazırlanıyor, bir saniye sonra yeniden dene.";return}
+  if(!await saveFile(cardName(),cardBlob,m,"image/png"))m.textContent="Burada indirme yok. Kartın üstüne basılı tutup görseli kaydedebilirsin.";
 }
+async function copyText(t,m,ok){
+  try{await navigator.clipboard.writeText(t);m.textContent=ok||"Kopyalandı."}
+  catch(e){m.textContent="Kopyalanamadı."}
+}
+async function copyReport(){copyText(reportText(),$("msg"),"Rapor kopyalandı.")}
+
+/* ---------- Gece Defteri ---------- */
+function validRec(r){return r&&typeof r==="object"&&typeof r.id==="string"&&ENDS[r.son]&&Array.isArray(r.rota)&&Array.isArray(r.cep)}
+function normRec(r){return {v:1,id:r.id,tarih:String(r.tarih||""),bas:r.bas||"02:14",bit:r.bit||"05:47",rota:r.rota.map(String),son:r.son,cep:r.cep.map(String),
+  kullanilan:Array.isArray(r.kullanilan)?r.kullanilan.map(String):[],izler:Array.isArray(r.izler)?r.izler.map(String):[],soz:String(r.soz||""),
+  sarki:SONGS[r.sarki]?r.sarki:ENDS[r.son].song,eksen:r.eksen&&typeof r.eksen==="object"?r.eksen:{y:0,h:0,d:0,k:0},not:String(r.not||""),sonCumle:String(r.sonCumle||"")}}
+function defterList(){const a=store.get(KEY_DEF);return Array.isArray(a)?a.filter(validRec).map(normRec):[]}
+function defterSave(rec){
+  const a=defterList(),i=a.findIndex(x=>x.id===rec.id);
+  if(i>=0)a[i]={...a[i],...rec,not:rec.not||a[i].not,sonCumle:rec.sonCumle||a[i].sonCumle};else a.push(rec);
+  let dropped=0;while(a.length>DEF_MAX){a.shift();dropped++}
+  try{localStorage.setItem(KEY_DEF,JSON.stringify(a));return {ok:true,dropped}}catch(e){return {ok:false}}
+}
+function defterDelete(id){const a=defterList().filter(x=>x.id!==id);store.set(KEY_DEF,a)}
+function inDefter(id){return defterList().some(x=>x.id===id)}
+function keepLabel(){const b=$("bKeep");const saved=curRec&&inDefter(curRec.id);b.textContent=saved?"Defterde":"Gece Defteri'ne kaydet";b.disabled=!!saved}
+function keepNight(){if(!curRec)return;const r=defterSave(curRec);$("msg").textContent=r.ok?(r.dropped?"Defterine eklendi. Defter dolu olduğu için en eski gece çıkarıldı.":"Gece Defteri'ne eklendi."):"Kaydedilemedi: tarayıcı depolaması dolu ya da kapalı.";keepLabel()}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function shortRoute(r){return r.length>5?[...r.slice(0,2),"…",...r.slice(-2)].join(" → "):r.join(" → ")}
+function renderDefter(){
+  openRoom("defter","Gece Defteri","oda","DEFTER");
+  $("dDetail").classList.add("hide");$("dList").classList.remove("hide");$("dTools").classList.remove("hide");$("dConfirm").classList.add("hide");$("dMsg").textContent="";
+  const a=defterList().slice().reverse(),L=$("dList");L.textContent="";
+  if(!a.length){L.appendChild(el("p","lead","Defter şimdilik boş. Bir geceyi bitirince rapor ekranında ya da şafağı beklerken defterine kaydedebilirsin."));$("dTools").classList.add("hide");return}
+  L.appendChild(el("p","meta-line",`${a.length} gece · bu cihazda en fazla ${DEF_MAX} gece saklanır`));
+  for(const r of a){
+    const b=el("button","card");b.type="button";
+    b.append(el("div","meta",`${trDate(r.tarih)} · ${r.bas}–${r.bit}`),el("h3",null,ENDS[r.son].ttl),el("p",null,shortRoute(r.rota)),el("div","meta",`Peyk · ${SONGS[r.sarki].t}${r.not?" · not var":""}`));
+    b.addEventListener("click",()=>renderNight(r.id));L.appendChild(b);
+  }
+}
+function renderNight(id){
+  const r=defterList().find(x=>x.id===id);if(!r){renderDefter();return}
+  $("dList").classList.add("hide");$("dTools").classList.add("hide");$("dConfirm").classList.add("hide");$("dMsg").textContent="";
+  const D=$("dDetail");D.textContent="";D.classList.remove("hide");
+  const c=el("div","card");
+  c.append(el("div","meta",`${trDate(r.tarih)} · Çıkış ${r.bas} · Varış ${r.bit}`),el("h3",null,ENDS[r.son].ttl),el("p",null,ENDS[r.son].v));
+  const row=(k,v)=>{if(!v)return;const p=el("p");p.append(el("span","tag",k),document.createTextNode(v));c.appendChild(p)};
+  row("Güzergâh",r.rota.join(" → "));row("Cebinde",r.cep.join(", "));row("Kullandıkların",r.kullanilan.join(", "));
+  row("İzler",recTraces(r).join("; "));row("Duvara",r.soz?`“${r.soz}”`:"");row("Şarkı",`Peyk · ${SONGS[r.sarki].t}`);row("Son cümle",r.sonCumle);
+  D.appendChild(c);
+  const lb=el("label","lbl","Kişisel not. Yalnızca bu cihazda kalır, hiçbir bağlantıya ya da karta girmez.");lb.htmlFor="dNote";
+  const ta=el("textarea");ta.id="dNote";ta.rows=3;ta.maxLength=600;ta.value=r.not;D.append(lb,ta);
+  const acts=el("div","row"),m=el("div","msg");m.setAttribute("role","status");
+  const btn=(t,f,cls)=>{const b=el("button",cls||"",t);b.type="button";b.addEventListener("click",f);acts.appendChild(b);return b};
+  btn("Notu kaydet",()=>{r.not=ta.value.trim();const a=defterList();const i=a.findIndex(x=>x.id===r.id);if(i>=0){a[i].not=r.not;store.set(KEY_DEF,a)}m.textContent="Not kaydedildi."},"p");
+  const img=el("img");img.alt="Bu gecenin rapor kartı";img.className="hide";img.style.cssText="display:block;width:min(100%,360px);margin:14px auto";
+  btn("Kartı göster",async()=>{m.textContent="Kart hazırlanıyor…";await makeCard(r);img.src=cardURL;img.classList.remove("hide");m.textContent="";sv.classList.remove("hide");if(canShareCard())sh.classList.remove("hide")});
+  const sv=btn("PNG olarak kaydet",()=>saveCard(m));sv.classList.add("hide");
+  const sh=btn("Kartı paylaş",()=>shareCard(m));sh.classList.add("hide");
+  btn("Bağlantı olarak paylaş",()=>linkPreview(r,D,m));
+  const del=btn("Bu geceyi sil",()=>{
+    const cf=el("div","confirm");cf.append(el("p",null,"Bu gece defterden silinsin mi? Geri alınamaz."));
+    const y=el("button","p","Evet, sil"),n=el("button",null,"Vazgeç");y.type=n.type="button";
+    y.addEventListener("click",()=>{defterDelete(r.id);renderDefter();$("dMsg").textContent="Gece silindi."});n.addEventListener("click",()=>cf.remove());
+    const rr=el("div","row");rr.append(y,n);cf.appendChild(rr);acts.after(cf);
+  });
+  btn("Defterin tamamı",renderDefter);
+  D.append(acts,m,img);
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function exportDefter(){
+  const a=defterList(),m=$("dMsg");
+  const data=JSON.stringify({uygulama:"Gece Yürüyüşü",tur:"gece-defteri",surum:1,disaAktarim:new Date().toISOString(),geceler:a},null,1);
+  saveFile(`gece-defteri-${localISO()}.json`,data,m,"application/json").then(done=>{if(!done)copyText(data,m,"Burada indirme yok; defter panoya kopyalandı.")});
+}
+function clearDefterAsk(){
+  const cf=$("dConfirm");cf.textContent="";cf.classList.remove("hide");
+  cf.append(el("p",null,"Bütün geceler bu cihazdan silinsin mi? Önce dışa aktarmak isteyebilirsin. Geri alınamaz."));
+  const y=el("button","p","Evet, hepsini sil"),n=el("button",null,"Vazgeç");y.type=n.type="button";
+  y.addEventListener("click",()=>{try{localStorage.removeItem(KEY_DEF)}catch(e){}renderDefter();$("dMsg").textContent="Defter temizlendi."});
+  n.addEventListener("click",()=>cf.classList.add("hide"));const rr=el("div","row");rr.append(y,n);cf.appendChild(rr);
+}
+
+/* ---------- Bağlantıyla paylaşılan gece (Başkasının Gecesi) ----------
+   Sunucu yoktur: gecenin rotası, sonu, izleri ve cebindekiler adresin içine yazılır.
+   Açan kişinin sayfası yalnızca bilinen sahne, eşya, iz ve cümleleri kabul eder; serbest metin taşınmaz. */
+function known(){
+  const places=new Set(Object.values(N).map(n=>n.yer).concat("Şafak")),items=new Set(),words=new Set();
+  for(const n of Object.values(N))for(const c of n.c){if(c.item)items.add(c.item);if(c.word)words.add(c.word)}
+  return {places,items,words,traces:new Set(TRACES.map(([f])=>f))};
+}
+function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64u(s){return decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))))}
+function recLink(r){const o={v:1,t:r.tarih,b:r.bit,r:r.rota,s:r.son,c:r.cep,u:r.kullanilan,i:r.izler,w:r.soz};return GAME_URL+"?gece="+b64u(JSON.stringify(o))}
+function parseLink(q){
+  try{
+    const o=JSON.parse(unb64u(q)),K=known();
+    if(!o||o.v!==1||!ENDS[o.s]||!/^\d\d:\d\d$/.test(o.b)||!/^\d{4}-\d\d-\d\d$/.test(o.t))return null;
+    const arr=(x,set,max)=>Array.isArray(x)&&x.length<=max&&x.every(v=>typeof v==="string"&&set.has(v))?x:null;
+    const rota=arr(o.r,K.places,40),cep=arr(o.c||[],K.items,12),kul=arr(o.u||[],K.items,12),iz=arr(o.i||[],K.traces,20);
+    if(!rota||!cep||!kul||!iz)return null;
+    const soz=o.w&&K.words.has(o.w)?o.w:"";
+    return {v:1,id:"baglanti",tarih:o.t,bas:"02:14",bit:o.b,rota,son:o.s,cep,kullanilan:kul,izler:iz,soz,sarki:ENDS[o.s].song,eksen:null,not:"",sonCumle:""};
+  }catch(e){return null}
+}
+function linkPreview(r,host,m){
+  let box;
+  if(host.id==="report"){box=$("linkBox");box.textContent="";box.classList.remove("hide")}
+  else{host.querySelector(".linkbox")?.remove();box=el("div","linkbox");host.appendChild(box)}
+  box.append(el("p",null,"Bağlantının içinde yalnızca bunlar olacak:"));
+  const ul=el("ul");for(const t of [`Tarih: ${trDate(r.tarih)}, varış ${r.bit}`,`Son: ${ENDS[r.son].ttl}`,`Güzergâh: ${r.rota.join(" → ")}`,r.cep.length?`Cebindekiler: ${r.cep.join(", ")}`:"",recTraces(r).length?`İzler: ${recTraces(r).join("; ")}`:"",r.soz?`Duvara yazdığın: “${r.soz}”`:""].filter(Boolean))ul.appendChild(el("li",null,t));
+  box.append(ul,el("p",null,"Kişisel notun, son cümlen, adın ve konumun girmez. Bağlantıyı bir kez gönderince geri alamazsın; açan kişi yalnızca bu listeyi görür."));
+  const url=recLink(r),rr=el("div","row");
+  const cp=el("button","p","Bağlantıyı kopyala");cp.type="button";cp.addEventListener("click",()=>copyText(url,m,"Bağlantı kopyalandı."));rr.appendChild(cp);
+  if(navigator.share){const sh=el("button",null,"Paylaş");sh.type="button";sh.addEventListener("click",async()=>{try{await navigator.share({title:"Gece Yürüyüşü",text:"Bu gece İstanbul'da yürüdüm.",url})}catch(e){}});rr.appendChild(sh)}
+  const no=el("button",null,"Vazgeç");no.type="button";no.addEventListener("click",()=>{if(box.id==="linkBox"){box.textContent="";box.classList.add("hide")}else box.remove()});rr.appendChild(no);
+  box.appendChild(rr);
+}
+function renderShared(r){
+  openRoom("baskasi","Başkasının Gecesi","iskele","GECE");
+  const B=$("bBody");B.textContent="";const c=el("div","card");
+  c.append(el("div","meta",`${trDate(r.tarih)} · Çıkış ${r.bas} · Varış ${r.bit}`),el("h3",null,ENDS[r.son].ttl),el("p",null,ENDS[r.son].v));
+  const row=(k,v)=>{if(!v)return;const p=el("p");p.append(el("span","tag",k),document.createTextNode(v));c.appendChild(p)};
+  row("Güzergâh",r.rota.join(" → "));row("Cebinde",r.cep.join(", "));row("İzler",recTraces(r).join("; "));row("Duvara",r.soz?`“${r.soz}”`:"");
+  const so=SONGS[r.sarki],p=el("p");p.append(el("span","tag","Şarkı"),document.createTextNode(`Peyk · ${so.t} `));const a=el("a",null,"Spotify'da aç");a.href="https://open.spotify.com/track/"+so.id;a.target="_blank";a.rel="noopener";p.appendChild(a);c.appendChild(p);
+  B.appendChild(c);
+}
+
+/* ---------- Şafağı Bekle ----------
+   Dört sondan sonra isteğe bağlı kısa bir bekleyiş. Puan yok, yeni son yok. Sessizlik de bir seçenek. */
+const DAWN=[
+  "İlk otobüs durağa yanaşıyor. Kapıları boş bir iç çekişle açılıyor.",
+  "Köşedeki fırının ışığı yanıyor. Camın ardında un, tepsiler, iki kişi.",
+  "Bir vapur düdüğü. Biraz sonra bir tane daha.",
+  "Gece yürüdüğün sokaklar şimdi çöp kamyonlarının, okula yetişen çocukların, açılan kepenklerin.",
+  "Kimse sana ne olduğunu sormuyor. Sormak zorunda da değil.",
+  "İstersen biraz daha dur."
+];
+let dawnT=[];
+function stopDawn(){for(const t of dawnT)clearTimeout(t);dawnT=[]}
+function renderDawn(){
+  if(!S||!ENDS[S.end])return;
+  stopDawn();show("epilog");artKind="safak";artSeed="sabah"+(S.end||"");artWord="ŞAFAK";drawArt();artWord=null;
+  applyAudio({hum:.2,water:.4,wind:.15});
+  const base=S.endClock||toMin(ENDS[S.end].t);$("eclk").textContent=fmtMin(base+4);
+  ransom($("ettl"),"Şafağı bekle","safak");
+  const L=$("elines");L.textContent="";$("eform").classList.add("hide");$("emsg").textContent="";$("eSent").value=curRec?.sonCumle||"";
+  const ps=DAWN.map(t=>{const p=el("p",null,t);L.appendChild(p);return p});
+  const step=reduce?0:5200;
+  ps.forEach((p,i)=>dawnT.push(setTimeout(()=>{p.classList.add("on");$("eclk").textContent=fmtMin(base+4+i*2);if(i===2)horn();if(i===1||reduce)$("eform").classList.remove("hide")},i*step+(reduce?0:600))));
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function dawnSave(){
+  if(!curRec)return;curRec.sonCumle=$("eSent").value.trim().slice(0,160);
+  const r=defterSave(curRec);$("emsg").textContent=r.ok?"Gece defterine kaydedildi. İstediğin kadar kalabilirsin.":"Kaydedilemedi: tarayıcı depolaması dolu ya da kapalı.";keepLabel();
+}
+function dawnEnd(){stopDawn();renderCover()}
+
+/* ---------- Kütüphane ve arşiv ---------- */
+let libCat="Tümü";
+function link(url,text){const a=el("a",null,text);if(/^https:\/\//.test(url)){a.href=url;a.target="_blank";a.rel="noopener"}return a}
+async function renderLib(){
+  openRoom("kutuphane","Gece Kütüphanesi","kitapci","KİTAP");
+  const L=$("kList");
+  if(!LIB){L.textContent="Yükleniyor…";try{LIB=await loadJSON("kutuphane.json")}catch(e){L.textContent="Kütüphane yüklenemedi. Bağlantını kontrol edip yeniden dene.";return}}
+  const C=$("kChips");C.textContent="";
+  for(const k of ["Tümü",...LIB.kategoriler]){const b=el("button",null,k);b.type="button";b.setAttribute("aria-pressed",String(k===libCat));b.addEventListener("click",()=>{libCat=k;renderLib()});C.appendChild(b)}
+  L.textContent="";
+  for(const r of LIB.kayitlar.filter(r=>libCat==="Tümü"||r.kategoriler.includes(libCat))){
+    const c=el("article","card");
+    c.append(el("div","meta",[r.tur,r.yil].filter(Boolean).join(" · ")),el("h3",null,r.baslik),el("div","meta",r.kim));
+    const n=el("p");n.append(el("span","tag","Not"),document.createTextNode(r.not));c.appendChild(n);
+    if(r.dinle){const p=el("p");p.appendChild(link(r.dinle.url,r.dinle.ad));c.appendChild(p)}
+    const s=el("div","src","Kaynak: ");r.kaynaklar.forEach((k,i)=>{if(i)s.append(document.createTextNode(" · "));s.appendChild(link(k.url,k.ad))});c.appendChild(s);
+    L.appendChild(c);
+  }
+}
+async function renderArc(){
+  openRoom("arsiv","Bir Sesin İzinde","prova","ARŞİV");
+  const B=$("aBody");
+  if(!ARC){B.textContent="Yükleniyor…";try{ARC=await loadJSON("arsiv.json")}catch(e){B.textContent="Arşiv yüklenemedi. Bağlantını kontrol edip yeniden dene.";return}}
+  B.textContent="";const pr=el("div","prose");B.appendChild(pr);
+  pr.appendChild(el("p","lead",ARC.giris));
+  const order=[];const num=k=>{let i=order.indexOf(k);if(i<0){order.push(k);i=order.length-1}return i+1};
+  for(const sec of ARC.bolumler){
+    pr.appendChild(el("h3",null,sec.baslik));
+    for(const p of sec.paragraflar||[]){const e=el("p",null,p.x);if(p.k.length){const sup=el("sup");for(const k of p.k){const src=ARC.kaynaklar[k];if(!src)continue;const a=link(src.url,`[${num(k)}]`);a.title=src.ad;sup.appendChild(a)}e.appendChild(sup)}pr.appendChild(e)}
+    if(sec.liste){const ul=el("ul","ls");for(const it of sec.liste){const li=el("li");li.appendChild(link(it.url,it.ad));ul.appendChild(li)}pr.appendChild(ul)}
+  }
+  pr.appendChild(el("h3",null,"Kaynaklar"));
+  const ol=el("ol","src");for(const k of order){const s=ARC.kaynaklar[k],li=el("li");li.appendChild(link(s.url,s.ad));ol.appendChild(li)}pr.appendChild(ol);
+}
+function openRoom(id,title,art,word){
+  stopDawn();clearTimeout(typing);typingFinish=null;show(id);artKind=art;artSeed="oda-"+id;artWord=word;drawArt();artWord=null;
+  applyAudio({hum:.2,rain:id==="defter"?.2:0});
+  const t=$({defter:"dTtl",kutuphane:"kTtl",arsiv:"aTtl",hakkinda:"hTtl",baskasi:"bTtl"}[id]);if(t)ransom(t,title,id);
+  if(id!=="baskasi"&&location.hash!=="#"+id)try{history.replaceState(null,"",location.pathname+location.search+"#"+id)}catch(e){}
+  window.scrollTo({top:0,behavior:"auto"});
+}
+const ROOMS={defter:renderDefter,kutuphane:renderLib,arsiv:renderArc,hakkinda:()=>openRoom("hakkinda","Hakkında ve gizlilik","kapak","GECE")};
+function clearHash(){if(location.hash)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function closeMenu(){$("menu").classList.add("hide");$("bMenu").setAttribute("aria-expanded","false")}
+function toggleMenu(){const open=$("menu").classList.contains("hide");$("menu").classList.toggle("hide",!open);$("bMenu").setAttribute("aria-expanded",String(open))}
 
 /* ---------- Kapak ---------- */
 function renderCover(){
+  stopDawn();clearHash();
   show("cover");artKind="kapak";artSeed="kapak";drawArt();applyAudio({hum:.3,rain:.35});
   ransom($("coverTitle"),"Gece Yürüyüşü","kapak");
   const saved=store.get(KEY);
-  $("bCont").classList.toggle("hide",!(saved&&saved.node&&saved.node!=="son"&&N[saved.node]));
+  const ended=saved&&saved.node==="son"&&ENDS[saved.end];
+  $("bCont").classList.toggle("hide",!(ended||(saved&&saved.node&&N[saved.node])));
+  $("bCont").textContent=ended?"Son gecenin raporu":"Kaldığın yerden";
   const found=store.get(KEY_END)||[];
   $("endLog").innerHTML=found.length?["y","h","d","k"].map(k=>`<span class="${found.includes(k)?"on":""}">${found.includes(k)?esc(ENDS[k].ttl):"? ? ?"}</span>`).join("")+`<span>${found.length}/4 son</span>`:"";
 }
@@ -1142,13 +1076,24 @@ function start(d){
   /* Ses tercihi: ilk kullanımda ses ilk dokunuşla açılır; kullanıcı kapattıysa kapalı kalır. */
   const wakeSound=()=>{const pref=store.get(KEY_SND);if(!A.ctx&&pref!==false)soundToggle(true)};
   $("bStart").addEventListener("click",()=>{S=fresh();wakeSound();go("baslangic",true)});
-  $("bCont").addEventListener("click",()=>{S=migrate(store.get(KEY));wakeSound();go(S.node,true)});
+  $("bCont").addEventListener("click",()=>{S=migrate(store.get(KEY));wakeSound();if(S.node==="son"&&ENDS[S.end])finish();else go(S.node,true)});
   $("bSound").addEventListener("click",()=>soundToggle());
   $("plClose").addEventListener("click",closePlayer);
   $("bHome").addEventListener("click",()=>{clearTimeout(typing);typingFinish=null;renderCover()});
   $("bAgain").addEventListener("click",()=>{S=fresh();go("baslangic",true)});
-  $("bSave").addEventListener("click",saveCard);
-  $("bShare").addEventListener("click",shareCard);
+  $("bSave").addEventListener("click",()=>saveCard());
+  $("bShare").addEventListener("click",()=>shareCard());
+  $("bKeep").addEventListener("click",keepNight);
+  $("bDawn").addEventListener("click",renderDawn);
+  $("bLink").addEventListener("click",()=>curRec&&linkPreview(curRec,$("report"),$("msg")));
+  $("eSave").addEventListener("click",dawnSave);$("eEnd").addEventListener("click",dawnEnd);
+  $("dExport").addEventListener("click",exportDefter);$("dClear").addEventListener("click",clearDefterAsk);
+  $("bOwn").addEventListener("click",()=>{try{history.replaceState(null,"",location.pathname)}catch(e){}renderCover()});
+  $("bMenu").addEventListener("click",e=>{e.stopPropagation();toggleMenu()});
+  document.addEventListener("click",e=>{if(!e.target.closest("#menu,#bMenu"))closeMenu()});
+  addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+  for(const b of document.querySelectorAll("[data-room]"))b.addEventListener("click",()=>ROOMS[b.dataset.room]());
+  addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(ROOMS[h]&&$(h).classList.contains("hide"))ROOMS[h]()});
   $("bCopy").addEventListener("click",copyReport);
   addEventListener("keydown",e=>{
     const inPlay=!$("play").classList.contains("hide")||!$("report").classList.contains("hide");
@@ -1165,12 +1110,20 @@ function start(d){
     if(document.hidden){stopGrain();if(A.ctx&&A.on)A.ctx.suspend?.().catch(()=>{})}
     else{startGrain();if(A.ctx&&A.on)A.ctx.resume?.().catch(()=>{})}
   });
-  if(d&&d.node&&(N[d.node]||d.node==="son")){S=migrate(d);if(d.node==="son"&&d.end)finish();else go(d.node)}
+  const q=new URLSearchParams(location.search).get("gece"),h=location.hash.slice(1);
+  const shared=q&&parseLink(q);
+  if(shared)renderShared(shared);
+  else if(d&&d.node&&(N[d.node]||d.node==="son")){S=migrate(d);if(d.node==="son"&&d.end)finish();else go(d.node)}
+  else if(ROOMS[h]){S=migrate(store.get(KEY));ROOMS[h]()}
   else renderCover();
   if(window.top===window.self&&"serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 const h2=window.claude?.hot;
-h2?.ready?h2.ready(start):start(h2?.data??{});
+loadContent().then(()=>{h2?.ready?h2.ready(start):start(h2?.data??{})}).catch(err=>{
+  const c=$("cover");c.classList.remove("hide");
+  const p=document.createElement("p");p.className="lead";p.textContent="Hikâye dosyaları yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile. Daha önce açtıysan çevrimdışı da açılması gerekir; açılmıyorsa bir kez çevrimiçi açman yeterli.";
+  c.prepend(p);for(const b of c.querySelectorAll("button"))b.disabled=true;
+});
 }
 </script>
 </body>
