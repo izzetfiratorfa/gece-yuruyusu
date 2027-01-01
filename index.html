@@ -664,7 +664,7 @@ function go(id,fromChoice){
   if(S.route[S.route.length-1]!==n.yer)S.route.push(n.yer);
   store.set(KEY,S);
   show("play");
-  artKind=n.art;artSeed=id;drawArt();
+  artKind=n.art;artSeed=id;artWord=null;drawArt();
   A.duck=PL.id?.35:1;setMaster();applyAudio(n.au);
   $("clk").textContent=fmtMin(S.clock);$("yer").textContent=n.yer;
   ransom($("ttl"),n.ttl,id);
@@ -721,7 +721,7 @@ function finish(){
   store.set(KEY,S);
   const found=store.get(KEY_END)||[];if(!found.includes(k)){found.push(k);store.set(KEY_END,found)}
   const e=ENDS[k];
-  show("report");artKind="safak";artSeed="safak"+k;drawArt();
+  show("report");artKind="safak";artSeed="safak"+k;artWord=null;drawArt();
   A.duck=PL.id?.35:1;setMaster();applyAudio({hum:.25,water:.5,wind:.2});
   $("rclk").textContent=endTime();ransom($("rttl"),e.ttl,"son"+k);
   setSongBox($("rsong"),e.song);
@@ -996,7 +996,7 @@ let dawnT=[];
 function stopDawn(){for(const t of dawnT)clearTimeout(t);dawnT=[]}
 function renderDawn(){
   if(!S||!ENDS[S.end])return;
-  stopDawn();show("epilog");artKind="safak";artSeed="sabah"+(S.end||"");artWord="ŞAFAK";drawArt();artWord=null;
+  stopDawn();show("epilog");artKind="safak";artSeed="sabah"+(S.end||"");artWord="ŞAFAK";drawArt();
   applyAudio({hum:.2,water:.4,wind:.15});
   const base=S.endClock||toMin(ENDS[S.end].t);$("eclk").textContent=fmtMin(base+4);
   ransom($("ettl"),"Şafağı bekle","safak");
@@ -1047,7 +1047,7 @@ async function renderArc(){
   const ol=el("ol","src");for(const k of order){const s=ARC.kaynaklar[k],li=el("li");li.appendChild(link(s.url,s.ad));ol.appendChild(li)}pr.appendChild(ol);
 }
 function openRoom(id,title,art,word){
-  stopDawn();clearTimeout(typing);typingFinish=null;show(id);artKind=art;artSeed="oda-"+id;artWord=word;drawArt();artWord=null;
+  stopDawn();clearTimeout(typing);typingFinish=null;show(id);artKind=art;artSeed="oda-"+id;artWord=word;drawArt();
   applyAudio({hum:.2,rain:id==="defter"?.2:0});
   const t=$({defter:"dTtl",kutuphane:"kTtl",arsiv:"aTtl",hakkinda:"hTtl",baskasi:"bTtl"}[id]);if(t)ransom(t,title,id);
   if(id!=="baskasi"&&location.hash!=="#"+id)try{history.replaceState(null,"",location.pathname+location.search+"#"+id)}catch(e){}
@@ -1061,7 +1061,7 @@ function toggleMenu(){const open=$("menu").classList.contains("hide");$("menu").
 /* ---------- Kapak ---------- */
 function renderCover(){
   stopDawn();clearHash();
-  show("cover");artKind="kapak";artSeed="kapak";drawArt();applyAudio({hum:.3,rain:.35});
+  show("cover");artKind="kapak";artSeed="kapak";artWord=null;drawArt();applyAudio({hum:.3,rain:.35});
   ransom($("coverTitle"),"Gece Yürüyüşü","kapak");
   const saved=store.get(KEY);
   const ended=saved&&saved.node==="son"&&ENDS[saved.end];
