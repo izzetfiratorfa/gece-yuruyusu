@@ -105,6 +105,8 @@ header{position:sticky}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
 .chips button[aria-pressed="true"]{background:var(--paper);color:#111;border-color:var(--paper)}
 .room{padding:6px 0 40px}
+button.back{display:inline-flex;align-items:center;min-height:44px;margin:14px 0 2px;padding:0 16px 0 12px;background:transparent;color:var(--ink);border:1px solid #4a4944;font:15px "Courier Prime",monospace;cursor:pointer}
+button.back:hover,button.back:focus-visible{border-color:var(--paper)}
 .meta-line{font-size:13px;color:var(--dim);margin:4px 0}
 .lead{color:var(--dim);font-size:15px;max-width:62ch}
 .card{background:var(--paper);color:#111;padding:16px 18px;margin:12px 0;clip-path:polygon(0 1%,4% 0,30% 1.5%,60% 0,100% 1%,99.5% 50%,100% 99%,70% 100%,35% 98.5%,0 100%,.5% 50%);position:relative}
@@ -207,6 +209,7 @@ textarea{width:100%;font:16px/1.5 "Courier Prime",monospace;background:#151514;c
     <p class="kunye">Gece Yürüyüşü · <a href="https://izzetfiratorfa.github.io/gece-yuruyusu/" target="_blank" rel="noopener">izzetfiratorfa.github.io/gece-yuruyusu</a><br>İrfan Alış'ın anısına, Peyk'e bağımsız bir saygı duruşu. Norajans26A · Nora Kitap Evi, İstanbul</p>
   </section>
   <section id="epilog" class="hide">
+    <button class="back" type="button" data-back>← Geri</button>
     <div class="clock"><b id="eclk">06:00</b><span>Şafağı bekle</span></div>
     <h2 class="rn" id="ettl"></h2>
     <div id="elines" aria-live="polite"></div>
@@ -222,6 +225,7 @@ textarea{width:100%;font:16px/1.5 "Courier Prime",monospace;background:#151514;c
   </section>
 
   <section id="defter" class="hide room">
+    <button class="back" type="button" data-back>← Geri</button>
     <h2 class="rn" id="dTtl" aria-label="Gece Defteri"></h2>
     <p class="lead">Tamamladığın geceler. Yalnızca bu cihazda, bu tarayıcıda durur; hiçbir yere gönderilmez.</p>
     <div id="dList"></div>
@@ -235,6 +239,7 @@ textarea{width:100%;font:16px/1.5 "Courier Prime",monospace;background:#151514;c
   </section>
 
   <section id="kutuphane" class="hide room">
+    <button class="back" type="button" data-back>← Geri</button>
     <h2 class="rn" id="kTtl" aria-label="Gece Kütüphanesi"></h2>
     <p class="lead">Bu yürüyüşün dünyasını besleyen kitaplar, şiirler, filmler, albümler ve söyleşiler. Notlar bizim; eser sahiplerinin sözü değil. Her kaydın altında kaynağı var.</p>
     <div class="chips" id="kChips" role="group" aria-label="Kategoriler"></div>
@@ -242,11 +247,13 @@ textarea{width:100%;font:16px/1.5 "Courier Prime",monospace;background:#151514;c
   </section>
 
   <section id="arsiv" class="hide room">
+    <button class="back" type="button" data-back>← Geri</button>
     <h2 class="rn" id="aTtl" aria-label="İrfan Alış — Bir Sesin İzinde"></h2>
     <div id="aBody"></div>
   </section>
 
   <section id="hakkinda" class="hide room">
+    <button class="back" type="button" data-back>← Geri</button>
     <h2 class="rn" id="hTtl" aria-label="Hakkında ve gizlilik"></h2>
     <div class="prose">
       <p>Gece Yürüyüşü, İrfan Alış'ın anısına ve Peyk'e bağımsız bir saygı duruşu olarak yapılmış, seçimlere göre dallanan bir gece hikâyesidir. Peyk'in ya da İrfan Alış'ın ailesinin resmî bir işi değildir. Hikâyedeki kişiler uydurmadır; İrfan Alış'ı ya da sesini taklit eden bir karakter yoktur.</p>
@@ -261,6 +268,7 @@ textarea{width:100%;font:16px/1.5 "Courier Prime",monospace;background:#151514;c
   </section>
 
   <section id="baskasi" class="hide room">
+    <button class="back" type="button" data-back>← Geri</button>
     <h2 class="rn" id="bTtl" aria-label="Başkasının Gecesi"></h2>
     <p class="lead">Birisi sana kendi gecesini gönderdi. Adı, notu ya da konumu burada yok; yalnızca yürüdüğü yol ve gecenin izleri.</p>
     <div id="bBody"></div>
@@ -574,7 +582,28 @@ function msgSound(t){$("bSound").textContent=t}
 /* ---------- Oynatma ---------- */
 let typing=null;
 const VIEWS=["cover","play","report","epilog","defter","kutuphane","arsiv","hakkinda","baskasi"];
-function show(id){for(const s of VIEWS)$(s).classList.toggle("hide",s!==id);closeMenu()}
+function show(id){for(const s of VIEWS)$(s).classList.toggle("hide",s!==id);closeMenu();if(id==="cover"||id==="play"||id==="report")base=id}
+/* ---------- Geri ----------
+   Oyun ekranlarından (kapak, sahne, rapor) bir odaya girilince tarayıcı geçmişine bir adım eklenir.
+   "Geri" düğmesi ve tarayıcının ya da telefonun geri hareketi aynı yolu izler: bir önceki odaya,
+   odalar bitince de girilen oyun ekranına döner. Sahneden girildiyse oyun kaldığı yerden sürer. */
+let base="cover",fromPop=false,pendingMsg="";
+function pushNav(hash,extra){try{history.pushState({n:(history.state?.n||0)+1,...(extra||{})},"",location.pathname+location.search+"#"+hash)}catch(e){}}
+function backToBase(){
+  if(base==="play"&&S&&N[S.node]){go(S.node);return}
+  if(base==="report"&&S&&S.node==="son"&&ENDS[S.end]){finish();return}
+  renderCover();
+}
+function goBack(){if((history.state?.n||0)>0)history.back();else backToBase()}
+function onPop(e){
+  const h=location.hash.slice(1),st=e.state||{};fromPop=true;
+  try{
+    if(h==="defter"&&st.d&&defterList().some(x=>x.id===st.d))renderNight(st.d);
+    else if(ROOMS[h])ROOMS[h]();
+    else if(h==="safak"&&S&&ENDS[S.end])renderDawn();
+    else backToBase();
+  }finally{fromPop=false}
+}
 function has(item){return S.items.includes(item)}
 /* Koşul: {item, flag, noflag, word}. Hepsi sağlanırsa doğru. */
 function cond(c){return !c||((!c.item||has(c.item))&&(!c.flag||!!S.flags[c.flag])&&(!c.noflag||!S.flags[c.noflag])&&(!c.word||!!S.word))}
@@ -890,7 +919,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function shortRoute(r){return r.length>5?[...r.slice(0,2),"…",...r.slice(-2)].join(" → "):r.join(" → ")}
 function renderDefter(){
   openRoom("defter","Gece Defteri","oda","DEFTER");
-  $("dDetail").classList.add("hide");$("dList").classList.remove("hide");$("dTools").classList.remove("hide");$("dConfirm").classList.add("hide");$("dMsg").textContent="";
+  $("dDetail").classList.add("hide");$("dList").classList.remove("hide");$("dTools").classList.remove("hide");$("dConfirm").classList.add("hide");$("dMsg").textContent=pendingMsg;pendingMsg="";
   const a=defterList().slice().reverse(),L=$("dList");L.textContent="";
   if(!a.length){L.appendChild(el("p","lead","Defter şimdilik boş. Bir geceyi bitirince rapor ekranında ya da şafağı beklerken defterine kaydedebilirsin."));$("dTools").classList.add("hide");return}
   L.appendChild(el("p","meta-line",`${a.length} gece · bu cihazda en fazla ${DEF_MAX} gece saklanır`));
@@ -902,6 +931,7 @@ function renderDefter(){
 }
 function renderNight(id){
   const r=defterList().find(x=>x.id===id);if(!r){renderDefter();return}
+  if(!fromPop)pushNav("defter",{d:id});
   $("dList").classList.add("hide");$("dTools").classList.add("hide");$("dConfirm").classList.add("hide");$("dMsg").textContent="";
   const D=$("dDetail");D.textContent="";D.classList.remove("hide");
   const c=el("div","card");
@@ -923,10 +953,10 @@ function renderNight(id){
   const del=btn("Bu geceyi sil",()=>{
     const cf=el("div","confirm");cf.append(el("p",null,"Bu gece defterden silinsin mi? Geri alınamaz."));
     const y=el("button","p","Evet, sil"),n=el("button",null,"Vazgeç");y.type=n.type="button";
-    y.addEventListener("click",()=>{defterDelete(r.id);renderDefter();$("dMsg").textContent="Gece silindi."});n.addEventListener("click",()=>cf.remove());
+    y.addEventListener("click",()=>{defterDelete(r.id);if(history.state?.d){pendingMsg="Gece silindi.";history.back()}else{renderDefter();$("dMsg").textContent="Gece silindi."}});n.addEventListener("click",()=>cf.remove());
     const rr=el("div","row");rr.append(y,n);cf.appendChild(rr);acts.after(cf);
   });
-  btn("Defterin tamamı",renderDefter);
+  btn("Defterin tamamı",goBack);
   D.append(acts,m,img);
   window.scrollTo({top:0,behavior:"auto"});
 }
@@ -1002,6 +1032,7 @@ let dawnT=[];
 function stopDawn(){for(const t of dawnT)clearTimeout(t);dawnT=[]}
 function renderDawn(){
   if(!S||!ENDS[S.end])return;
+  if(!fromPop)pushNav("safak");
   stopDawn();show("epilog");artKind="safak";artSeed="sabah"+(S.end||"");artWord="ŞAFAK";drawArt();
   applyAudio({hum:.2,water:.4,wind:.15});
   const base=S.endClock||toMin(ENDS[S.end].t);$("eclk").textContent=fmtMin(base+4);
@@ -1056,7 +1087,7 @@ function openRoom(id,title,art,word){
   stopDawn();clearTimeout(typing);typingFinish=null;show(id);artKind=art;artSeed="oda-"+id;artWord=word;drawArt();
   applyAudio({hum:.2,rain:id==="defter"?.2:0});
   const t=$({defter:"dTtl",kutuphane:"kTtl",arsiv:"aTtl",hakkinda:"hTtl",baskasi:"bTtl"}[id]);if(t)ransom(t,title,id);
-  if(id!=="baskasi"&&location.hash!=="#"+id)try{history.replaceState(null,"",location.pathname+location.search+"#"+id)}catch(e){}
+  if(id!=="baskasi"&&!fromPop&&(location.hash!=="#"+id||history.state?.d))pushNav(id);
   window.scrollTo({top:0,behavior:"auto"});
 }
 const ROOMS={defter:renderDefter,kutuphane:renderLib,arsiv:renderArc,hakkinda:()=>openRoom("hakkinda","Hakkında ve gizlilik","kapak","GECE")};
@@ -1097,9 +1128,11 @@ function start(d){
   $("bOwn").addEventListener("click",()=>{try{history.replaceState(null,"",location.pathname)}catch(e){}renderCover()});
   $("bMenu").addEventListener("click",e=>{e.stopPropagation();toggleMenu()});
   document.addEventListener("click",e=>{if(!e.target.closest("#menu,#bMenu"))closeMenu()});
-  addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+  addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("menu").classList.contains("hide")){closeMenu();return}
+    if(!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||"")&&["epilog","defter","kutuphane","arsiv","hakkinda","baskasi"].some(v=>!$(v).classList.contains("hide")))goBack()});
   for(const b of document.querySelectorAll("[data-room]"))b.addEventListener("click",()=>ROOMS[b.dataset.room]());
-  addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(ROOMS[h]&&$(h).classList.contains("hide"))ROOMS[h]()});
+  addEventListener("popstate",onPop);
+  for(const b of document.querySelectorAll("[data-back]"))b.addEventListener("click",goBack);
   $("bCopy").addEventListener("click",copyReport);
   addEventListener("keydown",e=>{
     const inPlay=!$("play").classList.contains("hide")||!$("report").classList.contains("hide");
@@ -1120,7 +1153,7 @@ function start(d){
   const shared=q&&parseLink(q);
   if(shared)renderShared(shared);
   else if(d&&d.node&&(N[d.node]||d.node==="son")){S=migrate(d);if(d.node==="son"&&d.end)finish();else go(d.node)}
-  else if(ROOMS[h]){S=migrate(store.get(KEY));ROOMS[h]()}
+  else if(ROOMS[h]){S=migrate(store.get(KEY));fromPop=true;try{ROOMS[h]()}finally{fromPop=false}}
   else renderCover();
   if(window.top===window.self&&"serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
